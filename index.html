@@ -17,17 +17,17 @@
 <meta name="theme-color" content="#C9C2FF">
 <meta name="claude:search" content="연말 콘서트 공식 사이트. 라인업 공개 일정, 타임테이블, 타원형 공연장 좌석도와 좌석별 가격을 보고 좌석을 신청하거나 문의를 남길 수 있다. 밤하늘 남색과 라벤더 톤의 콘서트·페스티벌 홍보 페이지이며, 운영자용 판매·입장 관리 화면이 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/pretendard/pretendardvariable-dynamic-subset.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1E2158;--sf:#2A2E70;--sf2:#353A85;--ln:#454B9C;--lav:#C9C2FF;--vio:#9E92F5;--sky:#8FBBFF;--gold:#FFE08A;--ink:#F3F1FF;--mu:#C3BFEE;--serif:'Cormorant Garamond',serif;--num:'Outfit','Noto Sans KR',sans-serif;--kser:'Noto Serif KR',serif}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#1E2158;--sf:#2A2E70;--sf2:#353A85;--ln:#454B9C;--lav:#C9C2FF;--vio:#9E92F5;--sky:#8FBBFF;--gold:#FFE08A;--ink:#F3F1FF;--mu:#C3BFEE;--serif:'Cormorant Garamond',serif;--num:'Outfit','Noto Sans KR',sans-serif;--kser:'Gowun Batang','Noto Serif KR',serif;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:76px}
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;word-break:keep-all;background:var(--bg) radial-gradient(1100px 700px at 85% -5%,rgba(170,158,255,.28),transparent 70%) no-repeat;color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;word-break:keep-all;background:var(--bg) radial-gradient(1100px 700px at 85% -5%,rgba(170,158,255,.28),transparent 70%) no-repeat;color:var(--ink);font:16px/1.6 'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;overflow-x:clip}
 a{color:var(--lav)}button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .sec{padding:88px 0 0}
 .eb{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--mu)}
-h2{margin:6px 0 28px;font:600 clamp(30px,4vw,42px)/1.2 var(--kser);color:#fff}
+h2{margin:6px 0 28px;font:700 clamp(30px,4vw,42px)/1.25 'Pretendard Variable','Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.025em;color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #8D86D8;background:none;cursor:pointer;text-decoration:none;color:var(--ink)}
 .btn.pri{background:var(--lav);border-color:var(--lav);color:var(--bg);font-weight:700}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -259,7 +259,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
   <div id="salebanner" class="banner">불러오는 중…</div>
   <div class="seatwrap">
     <div class="card mapbox">
-      <div class="ftabs" id="ftabs"><button class="btn on" data-f="1">1층</button><button class="btn" data-f="2">2층</button><span class="small" id="fnote">1층 · 점선은 위에 겹쳐 있는 2층</span></div>
+      <div class="ftabs" id="ftabs"><button class="btn on" data-f="1">1층</button><button class="btn" data-f="2">2층</button></div>
       <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 1층 다섯 구역과 프리미엄석, 그 위로 겹쳐진 2층 구역"></svg>
       <div class="legend" id="legend"></div>
     </div>
@@ -381,7 +381,7 @@ dialog::backdrop{background:rgba(5,6,20,.7)}
 </style>
 <footer><div class="wrap">
   <div class="acro"><div>It's the last night of the year</div><div>Nothing but music on the moon</div><div>Stars come down to listen</div><div>Tonight, we sing together</div></div>
-  <div class="small" style="align-self:flex-end"><button type="button" id="creditbtn" class="btn" hidden style="min-height:34px;padding:0 14px;font-size:12px;letter-spacing:.2em;margin-right:12px">CREDITS</button><span id="copy">© 2026 LUNA ENTERTAINMENT</span></div>
+  <div class="small" style="align-self:flex-end"><button type="button" id="creditbtn" class="btn" hidden style="min-height:34px;padding:0 14px 0 calc(14px + .2em);font-size:12px;letter-spacing:.2em;line-height:1;margin-right:12px">CREDITS</button><span id="copy">© 2026 LUNA ENTERTAINMENT</span></div>
 </div></footer>
 
 <dialog id="logindlg"><form id="loginform"><div class="eb">ADMIN</div><b style="display:block;font-size:22px;color:#fff;margin:8px 0 16px">운영자 로그인</b>
@@ -596,7 +596,7 @@ function drawMap(){
   }
   $('#map').innerHTML=s;
   document.querySelectorAll('#ftabs button').forEach(b=>b.classList.toggle('on',+b.dataset.f===floor));
-  $('#fnote').textContent=f1?'1층 · 점선은 위에 겹쳐 있는 2층':'2층 · 1층 바깥쪽 위에 겹쳐 있습니다 (흐린 부분이 1층)';
+  
 }
 $('#ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){floor=+b.dataset.f;drawMap()}});
 $('#legend').innerHTML=Object.values(Z).map(z=>`<span style="--c:${z.c}">${z.name}</span>`).join('');
