@@ -16,7 +16,7 @@
 <style>
 :root{color-scheme:dark;--bg:#1E2158;--sf:#2A2E70;--sf2:#353A85;--ln:#454B9C;--lav:#C9C2FF;--vio:#9E92F5;--sky:#8FBBFF;--gold:#FFE08A;--ink:#F3F1FF;--mu:#C3BFEE;--serif:'Cormorant Garamond',serif;--num:'Outfit','Noto Sans KR',sans-serif;--kser:'Noto Serif KR',serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;word-break:keep-all;background:var(--bg) radial-gradient(1100px 700px at 85% -5%,rgba(170,158,255,.28),transparent 70%) no-repeat;color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip}
 a{color:var(--lav)}button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
@@ -96,8 +96,15 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .date{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:500 clamp(24px,2.8vw,32px) var(--num);color:#fff}
 .pill{font:700 14px 'Noto Sans KR';color:var(--bg);background:var(--lav);padding:6px 12px;border-radius:999px}
 .htxt p{margin:0;font:400 20px/1.7 var(--kser);color:#DCD7FF}
-.hpos{flex:1 1 320px;display:flex;justify-content:center}
-.hpos img{width:100%;max-width:400px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border:1px solid #4D53A6;box-shadow:0 30px 90px rgba(120,100,255,.35)}
+.hpos{flex:1 1 320px;display:flex;justify-content:center;padding:30px 0}
+.orbit{position:relative;width:100%;max-width:330px;perspective:1200px;margin-right:40px}
+@media(max-width:900px){.orbit{max-width:260px;margin:0 auto}}
+.orbit img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border:1px solid #6A70C4;box-shadow:0 30px 90px rgba(120,100,255,.45);transform:rotate(-8deg);animation:sway 9s ease-in-out infinite}
+.orbit svg{position:absolute;left:-26%;top:-12%;width:152%;height:124%;pointer-events:none;overflow:visible}
+.orbit .back{z-index:0}.orbit .front{z-index:2}
+.ring{animation:tilt 14s ease-in-out infinite;transform-origin:300px 350px}
+@keyframes sway{0%,100%{transform:rotate(-8deg) rotateY(0) translateY(0)}50%{transform:rotate(-5deg) rotateY(-10deg) translateY(-12px)}}
+@keyframes tilt{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-14deg)}}
 </style>
 <header id="top">
   <div class="hbgw" aria-hidden="true"><div class="hbg"></div><div class="hshade"></div></div>
@@ -111,7 +118,19 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
       <p>올해의 마지막을,<br>음악과 함께하는 특별한 밤</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><a class="btn pri" href="#seats">좌석 · 가격 보기</a><a class="btn" href="#lineup">라인업</a></div>
     </div>
-    <div class="hpos"><img src="poster.jpg" alt="루나 콘서트 포스터" id="poster"></div>
+    <div class="hpos"><div class="orbit">
+      <svg class="back" viewBox="0 0 600 700" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#8FBBFF" stop-opacity=".2"/><stop offset=".5" stop-color="#E4DEFF"/><stop offset="1" stop-color="#9E92F5" stop-opacity=".25"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3"/></filter></defs>
+        <g class="ring"><ellipse cx="300" cy="350" rx="290" ry="74" fill="none" stroke="url(#rg)" stroke-width="2" opacity=".55"/><ellipse cx="300" cy="350" rx="262" ry="60" fill="none" stroke="#C9C2FF" stroke-width="1" opacity=".3"/></g>
+      </svg>
+      <img src="poster.jpg" alt="루나 콘서트 포스터" id="poster">
+      <svg class="front" viewBox="0 0 600 700" aria-hidden="true">
+        <g class="ring"><path id="fa" d="M10 350 A290 74 0 0 0 590 350" fill="none" stroke="url(#rg)" stroke-width="7" opacity=".35" filter="url(#gl)"/><path d="M10 350 A290 74 0 0 0 590 350" fill="none" stroke="url(#rg)" stroke-width="2.5"/><path d="M38 350 A262 60 0 0 0 562 350" fill="none" stroke="#C9C2FF" stroke-width="1" opacity=".45"/>
+          <circle r="5" fill="#fff" filter="url(#gl)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#fa"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="7s" repeatCount="indefinite"/></circle>
+          <circle r="2.5" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#fa"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="7s" repeatCount="indefinite"/></circle>
+        </g>
+        <path d="M520 120 l5 -14 5 14 14 5 -14 5 -5 14 -5 -14 -14 -5z" fill="#E9E5FF" opacity=".85"/><path d="M70 560 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3z" fill="#E9E5FF" opacity=".7"/><circle cx="560" cy="470" r="2" fill="#fff" opacity=".7"/><circle cx="40" cy="200" r="1.6" fill="#fff" opacity=".6"/>
+      </svg>
+    </div></div>
   </div>
 </header>
 
