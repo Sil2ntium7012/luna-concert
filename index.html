@@ -349,18 +349,45 @@ footer{margin-top:100px;border-top:1px solid #30357E}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-block:34px 44px}
 .acro{font:italic 500 17px/1.7 var(--serif);color:#B3AFE3}
 dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--vio);border-radius:20px;background:var(--sf);color:var(--ink);padding:30px}
+#creditsdlg{max-width:min(94vw,560px);height:min(86vh,720px);padding:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,#353A85,#1E2158 70%)}
+.roll{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.rollin{text-align:center;padding:0 30px;animation:roll 38s linear infinite;transform:translateY(100%)}
+#creditsdlg:not([open]) .rollin{animation:none}
+@keyframes roll{from{transform:translateY(min(86vh,720px))}to{transform:translateY(-100%)}}
+.cm{width:56px;height:56px;margin:0 auto 22px;border-radius:50%;box-shadow:inset -15px 6px 0 0 var(--lav);transform:rotate(-20deg)}
+.ct{font:600 44px var(--serif);letter-spacing:.14em;color:#fff}
+.cs{font:500 14px var(--num);letter-spacing:.3em;color:var(--mu);margin:8px 0 60px}
+.cg{margin:0 0 44px}.cg span{display:block;font:500 13px var(--num);letter-spacing:.3em;color:var(--mu);margin-bottom:10px}.cg b{display:block;font:600 22px var(--kser);color:#fff;line-height:1.7}
+.ce{font:italic 500 22px/1.7 var(--serif);color:#DCD7FF;margin-top:70px}
 dialog.wide{max-width:min(94vw,640px);max-height:90vh;overflow:auto}
 dialog::backdrop{background:rgba(5,6,20,.7)}
 </style>
 <footer><div class="wrap">
   <div class="acro"><div>It's the last night of the year</div><div>Nothing but music on the moon</div><div>Stars come down to listen</div><div>Tonight, we sing together</div></div>
-  <div class="small" style="align-self:flex-end"><span id="copy">© 2026 LUNA ENTERTAINMENT</span></div>
+  <div class="small" style="align-self:flex-end"><button type="button" id="creditbtn" class="btn" hidden style="min-height:34px;padding:0 14px;font-size:12px;letter-spacing:.2em;margin-right:12px">CREDITS</button><span id="copy">© 2026 LUNA ENTERTAINMENT</span></div>
 </div></footer>
 
 <dialog id="logindlg"><form id="loginform"><div class="eb">ADMIN</div><b style="display:block;font-size:22px;color:#fff;margin:8px 0 16px">운영자 로그인</b>
 <input type="text" autocomplete="username" value="admin" hidden>
 <label for="apass">운영자 비밀번호</label><input id="apass" type="password" autocomplete="current-password" required>
 <div style="display:flex;gap:10px;margin-top:20px"><button class="btn pri" type="submit" style="flex:1">로그인</button><button class="btn" type="button" id="closelogin">닫기</button></div><p class="small" id="loginmsg" style="margin:12px 0 0"></p></form></dialog>
+<dialog id="creditsdlg" aria-label="크레딧">
+  <div class="roll"><div class="rollin">
+    <div class="cm" aria-hidden="true"></div>
+    <div class="ct">LUNA CONCERT</div><div class="cs">THE MOONLIGHT STAGE · 2026.12.27</div>
+    <div class="cg"><span>주최</span><b>LUNA ENTERTAINMENT</b></div>
+    <div class="cg"><span>기획</span><b>망고</b></div>
+    <div class="cg"><span>제작</span><b>망고</b></div>
+    <div class="cg"><span>무대 · 공연장</span><b>너굴마을 루나섬</b></div>
+    <div class="cg"><span>출연</span><b>LINEUP 01</b><b>LINEUP 02</b><b>LINEUP 03</b><b>LINEUP 04</b></div>
+    <div class="cg"><span>포스터 · 사이트</span><b>망고</b></div>
+    <div class="cg"><span>문의</span><b>sil2ntium7012</b></div>
+    <div class="cg"><span>Special Thanks</span><b>루나섬 섬원 여러분</b><b>그리고 이 밤을 함께한 모든 분</b></div>
+    <div class="ce">Stars come down to listen.<br>Tonight, we sing together.</div>
+    <div class="ct" style="font-size:28px;margin-top:40px">☾ LUNA ENT</div>
+  </div></div>
+  <button class="btn" type="button" id="creditclose" style="position:absolute;top:18px;right:18px;min-height:40px">닫기</button>
+</dialog>
 <dialog id="dlg"><div id="dlgbody"></div><button class="btn pri" type="button" id="dlgclose" style="width:100%;margin-top:22px">닫기</button></dialog>
 
 <script src="config.js"></script>
@@ -431,6 +458,12 @@ function startEffects(){
   let di=0;setInterval(()=>{if(document.hidden)return;di=(di+1)%DATES.length;flipTo($('#flip'),DATES[di])},10000);
   setInterval(()=>{if(document.hidden)return;const h=$('.htxt h1');h.classList.remove('in','glow');void h.offsetWidth;h.classList.add('glow')},9000);
 }
+/* credits (공개 전: config.js 의 showCredits 를 true 로 바꾸면 버튼이 보임) */
+if((window.LUNA_CONFIG||{}).showCredits)$("#creditbtn").hidden=false;
+const openCredits=()=>{if(!$('#creditsdlg').open)$('#creditsdlg').showModal()};
+$('#creditbtn').onclick=openCredits;$('#creditclose').onclick=()=>closeDlg($('#creditsdlg'));
+const hashCredits=()=>{if(location.hash==='#credits'){history.replaceState(null,'',location.pathname+location.search);openCredits()}};
+addEventListener('hashchange',hashCredits);setTimeout(hashCredits,2300);
 /* copy guard */
 {const ok=t=>t&&t.closest&&t.closest('input,textarea,select,#admin,code');
 ['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{const t=ev==='copy'||ev==='cut'?document.activeElement:e.target;if(!ok(t)&&!(ev==='copy'&&ok(e.target)))e.preventDefault()}));
