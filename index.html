@@ -370,7 +370,7 @@ const Z={
   inv:{name:'초청석',price:null,seats:0,c:'#7479C2',desc:'2층 좌우 구역 · 초대받은 분만 입장'}
 };
 const S1=[['gen',166,210,'1층 A'],['gen',117,161,'1층 B'],['vip1',68,112,'VIP'],['gen',19,63,'1층 D'],['gen',-30,14,'1층 E']];
-const S2=[['inv',22,46,'초청'],['inv',46,72,'초청'],['vip2',72,108,'VIP'],['inv',108,134,'초청'],['inv',134,158,'초청']];
+const S2=[['inv',-30,22,'초청'],['inv',22,68,'초청'],['vip2',68,112,'VIP'],['inv',112,158,'초청'],['inv',158,210,'초청']];
 const FL={prem:1,vip1:1,gen:1,vip2:2,inv:2};
 const CX=500,CY=300,RX=470,RY=258;
 const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
@@ -384,7 +384,7 @@ function drawMap(){
   const f1=floor===1;
   let s=`<ellipse cx="${CX}" cy="${CY}" rx="${RX+8}" ry="${RY+8}" fill="#2E3378" stroke="#8C92E0" stroke-width="6"/>`;
   s+=`<path d="M296 72 H704 L712 150 H288 Z" fill="#4A51A8" stroke="#8C92E0" stroke-width="2"/><text x="500" y="122" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="34" letter-spacing="14">STAGE</text>`;
-  s+=`<rect x="466" y="150" width="68" height="${CY+36-150}" fill="#6A71C6"/><circle cx="500" cy="${CY+36}" r="50" fill="#6A71C6"/><text x="500" y="${CY+42}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">런웨이</text>`;
+  s+=`<rect x="442" y="140" width="116" height="255" rx="12" fill="#242862" stroke="#D9D3FF" stroke-opacity=".85" stroke-width="3"/><path d="M456 372 V381 H544 V372" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>`;
   let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.47,.585,68,112,'PREMIUM');
   let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
   if(f1){
