@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUNA CONCERT</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="LUNA CONCERT · 2026.12.27 PM 8:00">
+<meta property="og:description" content="너굴마을 루나섬에서 열리는 루나 엔터테인먼트 연말 콘서트">
+<meta property="og:image" content="poster.jpg">
+<meta name="theme-color" content="#1E2158">
+<meta name="claude:search" content="연말 콘서트 공식 사이트. 라인업 공개 일정, 타임테이블, 타원형 공연장 좌석도와 좌석별 가격을 보고 좌석을 신청하거나 문의를 남길 수 있다. 밤하늘 남색과 라벤더 톤의 콘서트·페스티벌 홍보 페이지이며, 운영자용 판매·입장 관리 화면이 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1E2158;--sf:#2A2E70;--sf2:#353A85;--ln:#454B9C;--lav:#C9C2FF;--vio:#9E92F5;--sky:#8FBBFF;--gold:#FFE08A;--ink:#F3F1FF;--mu:#C3BFEE;--serif:'Cormorant Garamond',serif;--num:'Outfit','Noto Sans KR',sans-serif;--kser:'Noto Serif KR',serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;word-break:keep-all;background:var(--bg) radial-gradient(1100px 700px at 85% -5%,rgba(170,158,255,.28),transparent 70%) no-repeat;color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip}
+a{color:var(--lav)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.sec{padding:88px 0 0}
+.eb{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--mu)}
+h2{margin:6px 0 28px;font:600 clamp(30px,4vw,42px)/1.2 var(--kser);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #8D86D8;background:none;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--lav);border-color:var(--lav);color:var(--bg);font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:16px}
+label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+.hide{display:none!important}
+.small{font-size:13px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#intro.out{opacity:0;pointer-events:none}
+.logo{position:relative;font:500 clamp(72px,14vw,140px)/1 var(--serif);letter-spacing:.06em}
+.logo .base{color:#30357E}
+.logo .fill{position:absolute;inset:0;color:var(--lav);clip-path:inset(calc(100% - var(--p,0%)) 0 0 0);text-shadow:0 0 30px rgba(201,194,255,.45)}
+.moon{width:54px;height:54px;border-radius:50%;box-shadow:inset -14px 6px 0 0 var(--lav);transform:rotate(-20deg)}
+#pct{font:500 15px var(--num);letter-spacing:.08em;color:var(--mu);font-variant-numeric:tabular-nums}
+.gauge{width:min(70vw,320px);height:6px;border-radius:999px;background:#30357E;overflow:hidden}
+.gauge i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--vio),var(--lav));box-shadow:0 0 14px rgba(201,194,255,.6);border-radius:999px}
+</style>
+<div id="intro" aria-live="polite">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="logo" aria-label="LUNA"><span class="base">LUNA</span><span class="fill" id="fill" aria-hidden="true">LUNA</span></div>
+  <div class="gauge" role="progressbar" aria-label="불러오는 중" aria-valuemin="0" aria-valuemax="100" id="gauge"><i id="gbar"></i></div>
+  <div id="pct">0%</div>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(30,33,88,.88);backdrop-filter:blur(8px);border-bottom:1px solid #30357E}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:12px}
+.brand{font:600 24px var(--serif);letter-spacing:.12em;color:#fff;text-decoration:none}
+.brand small{font-size:13px;letter-spacing:.4em;color:var(--lav);margin-left:6px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px}
+.links a{text-decoration:none;padding:8px 0}
+.links .btn{min-height:40px;padding:0 16px}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top">LUNA<small>CONCERT</small></a>
+  <div class="links">
+    <a href="#lineup">라인업</a><a href="#timetable">타임테이블</a><a href="#seats">좌석 · 예매</a><a href="#refund">환불 규정</a><a href="#info">안내</a><a href="#ask">문의</a>
+    <a class="btn pri" href="#seats">좌석 신청</a>
+  </div>
+</div></nav>
+
+<style>
+#top{position:relative;overflow:hidden}
+.hbg{position:absolute;inset:-60px -60px 0;background:url(poster.jpg) center 30%/cover;filter:blur(40px) saturate(1.2) brightness(1.25);opacity:.6;-webkit-mask-image:linear-gradient(#000 45%,transparent 92%);mask-image:linear-gradient(#000 45%,transparent 92%)}
+.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,33,88,.15),rgba(30,33,88,.3) 60%,transparent)}
+.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:64px 20px 40px}
+.htxt{flex:999 1 460px;display:flex;flex-direction:column;gap:16px}
+.htxt h1{margin:0;font:500 clamp(84px,12vw,140px)/.9 var(--serif);color:#F2F0FF}
+.conc{font:500 clamp(26px,3.4vw,40px) var(--serif);letter-spacing:.45em;color:#DCD7FF}
+.date{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:500 clamp(24px,2.8vw,32px) var(--num);color:#fff}
+.pill{font:700 14px 'Noto Sans KR';color:var(--bg);background:var(--lav);padding:6px 12px;border-radius:999px}
+.htxt p{margin:0;font:400 20px/1.7 var(--kser);color:#DCD7FF}
+.hpos{flex:1 1 320px;display:flex;justify-content:center}
+.hpos img{width:100%;max-width:400px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border:1px solid #4D53A6;box-shadow:0 30px 90px rgba(120,100,255,.35)}
+</style>
+<header id="top">
+  <div class="hbg" aria-hidden="true"></div><div class="hshade" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div class="htxt">
+      <div class="eb">LUNA ENTERTAINMENT PRESENTS</div>
+      <h1>LUNA</h1>
+      <div class="conc">CONCERT</div>
+      <div class="eb">THE MOONLIGHT STAGE</div>
+      <div class="date">2026.12.27 (Sun) · PM 8:00 <span class="pill" id="dday"></span></div>
+      <p>올해의 마지막을,<br>음악과 함께하는 특별한 밤</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><a class="btn pri" href="#seats">좌석 · 가격 보기</a><a class="btn" href="#lineup">라인업</a></div>
+    </div>
+    <div class="hpos"><img src="poster.jpg" alt="루나 콘서트 포스터" id="poster"></div>
+  </div>
+</header>
+
+<style>
+.lgrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:6px}
+.lgrid::before{content:"";position:absolute;left:12.5%;right:12.5%;top:66px;height:2px;background:linear-gradient(90deg,var(--sky),var(--lav),var(--vio),var(--lav));box-shadow:0 0 12px rgba(201,194,255,.6)}
+.lc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 6px 10px;text-align:center}
+.lc .o{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sf);border:2px solid var(--lav);box-shadow:0 0 0 8px var(--bg),0 0 30px rgba(201,194,255,.35);font:600 46px var(--num);color:#fff;transition:transform .25s,box-shadow .25s}
+.lc:hover .o{transform:scale(1.06);box-shadow:0 0 0 8px var(--bg),0 0 44px rgba(201,194,255,.7)}
+.lc:focus-visible .o{outline:2px solid var(--gold);outline-offset:6px}
+.lc .n{font:600 14px var(--num);letter-spacing:.12em;color:var(--mu)}
+.lc .d{font:600 24px var(--num);color:var(--lav)}
+.lc .d small{display:block;font:500 13px 'Noto Sans KR';color:var(--mu);letter-spacing:0}
+@media(max-width:640px){.lgrid{grid-template-columns:minmax(0,1fr);gap:22px}.lgrid::before{left:59px;right:auto;top:60px;bottom:60px;width:2px;height:auto;background:linear-gradient(var(--sky),var(--lav),var(--vio))}.lc{flex-direction:row;text-align:left;gap:18px}.lc .o{width:92px;height:92px;font-size:38px;flex:none}}
+</style>
+<section class="sec" id="lineup"><div class="wrap">
+  <div class="eb">LINEUP</div>
+  <h2>달빛 무대의 주인공</h2>
+  <div class="lgrid" id="lgrid"></div>
+</div></section>
+
+<style>
+.tt{padding:32px 28px}
+.tthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}
+.tthead h3{margin:0;font:600 clamp(40px,5vw,56px)/1 var(--serif);color:#fff}
+.tthead .pill{font:600 22px var(--num);padding:8px 24px}
+.cols{display:flex;flex-wrap:wrap;gap:36px}
+.col{flex:1 1 360px;border-left:2px solid #4D53A6;padding-left:18px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:16px}
+.row .t{width:58px;flex:none;font:600 17px var(--num);padding-top:10px}
+.blk{flex:1;border-radius:6px;padding:12px 16px;color:var(--bg);display:flex;justify-content:space-between;gap:10px}
+.blk b{font-style:italic}.blk i{font-size:13px;font-weight:700;white-space:nowrap}
+</style>
+<section class="sec" id="timetable"><div class="wrap">
+  <div class="card tt">
+    <div class="tthead"><h3>TIME TABLE</h3><span class="pill">12/27 SUN</span></div>
+    <div class="cols" id="tt"></div>
+    <p class="small" style="text-align:right;margin:22px 0 0">※ 라인업 및 타임테이블은 변경될 수 있습니다.</p>
+  </div>
+</div></section>
+
+<style>
+.seatwrap{display:flex;flex-wrap:wrap;gap:24px}
+.mapbox{flex:3 1 520px;padding:18px}
+.mapbox svg{width:100%;height:auto;display:block}
+.zone{cursor:pointer;transition:opacity .2s}
+.zone:hover{opacity:.85}
+.zone.off{cursor:default}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 4px 12px}
+.ftabs button{min-height:40px;padding:0 18px}
+.ftabs button.on{background:var(--lav);color:var(--bg);border-color:var(--lav);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mu);padding:8px 6px 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.side{flex:2 1 340px;display:flex;flex-direction:column;gap:14px}
+.zl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);cursor:pointer;text-align:left;width:100%}
+.zl.on{border-color:var(--c);background:var(--sf2)}
+.zl .nm{font-weight:700;color:#fff}.zl .nm::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--c)}
+.zl .pr{font:600 20px var(--num);color:#fff;white-space:nowrap}
+.zl .lf{font-size:13px;color:var(--mu)}
+.panel{padding:22px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:14px 0}
+.st{min-height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer;font-size:14px}
+.st.sel{background:var(--lav);color:var(--bg);border-color:var(--lav);font-weight:700}
+.st:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.st.hold{opacity:.5;border-style:dashed}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.banner{padding:12px 16px;border-radius:12px;background:#363C8A;color:var(--lav);font-size:14px;margin-bottom:14px}
+.my{padding:20px 22px;border-color:var(--lav)}
+.stat{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--c,#4D53A6);color:var(--bg)}
+.timer{font:600 18px var(--num);color:var(--gold);font-variant-numeric:tabular-nums}
+</style>
+<section class="sec" id="seats"><div class="wrap">
+  <div class="eb">TICKETS</div>
+  <h2>좌석 안내 · 예매</h2>
+  <div id="salebanner" class="banner">불러오는 중…</div>
+  <div class="seatwrap">
+    <div class="card mapbox">
+      <div class="ftabs" id="ftabs"><button class="btn on" data-f="1">1층</button><button class="btn" data-f="2">2층</button><span class="small" id="fnote">1층 · 점선은 위에 겹쳐 있는 2층</span></div>
+      <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 1층 다섯 구역과 프리미엄석, 그 위로 겹쳐진 2층 구역"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side" id="zlist"></div>
+  </div>
+  <div id="mybook" style="margin-top:18px"></div>
+  <div class="card panel" id="pick" style="margin-top:18px"></div>
+</div></section>
+
+<style>
+.rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.rf div{padding:20px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
+.rf b{display:block;font:600 32px var(--num);color:#fff}
+.bar{height:8px;border-radius:4px;background:#30357E;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lav)}
+</style>
+<section class="sec" id="refund"><div class="wrap">
+  <div class="eb">REFUND POLICY</div>
+  <h2>취소 · 환불 규정</h2>
+  <p style="margin:-14px 0 22px;color:var(--mu)">구매한 좌석은 취소할 수 있어요. 취소 시점에 따라 수수료를 뺀 금액을 돌려드려요.</p>
+  <div class="rf" id="rf"></div>
+</div></section>
+
+<style>
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+.ig div{border-top:1px solid #4D53A6;padding-top:16px}
+.ig small{display:block;font-size:13px;color:var(--mu);margin-bottom:6px}
+.ig b{font-size:19px}
+</style>
+<section class="sec" id="info"><div class="wrap">
+  <div class="eb">INFORMATION</div>
+  <h2>공연 안내</h2>
+  <div class="ig">
+    <div><small>일시</small><b>12월 27일 (일)</b><br><span class="small">오후 8시 ~ 10시 · 이후 후열</span></div>
+    <div><small>장소</small><b>너굴마을 루나섬</b><br><span class="small">서버 주소 mcng.kr</span></div>
+    <div><small>입장</small><b>오후 7시 30분부터</b><br><span class="small">공연 30분 전부터</span></div>
+    <div><small>주최</small><b>루나 엔터테인먼트</b><br><span class="small">문의 · 디스코드 sil2ntium7012</span></div>
+  </div>
+</div></section>
+
+<style>
+.askw{display:flex;flex-wrap:wrap;gap:24px}
+.askf{flex:3 1 480px;padding:24px}
+.contact{flex:2 1 280px;display:flex;flex-direction:column;gap:14px}
+.contact .card{padding:20px}
+.contact b{display:block;font-size:18px;color:#fff;word-break:break-all}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}
+.chk input{width:20px;min-height:20px;height:20px}
+.qi{padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);margin-top:10px}
+.reply{margin-top:10px;padding:12px 14px;border-radius:10px;background:#363C8A;font-size:15px;white-space:pre-wrap}
+</style>
+<section class="sec" id="ask"><div class="wrap">
+  <div class="eb">CONTACT</div>
+  <h2>문의하기</h2>
+  <div class="askw">
+    <div class="card askf">
+      <p style="margin:0 0 16px;font-size:17px">좌석, 입금, 환불, 공연에 대해 궁금한 점을 남겨 주세요. 운영진이 확인한 뒤 답변드려요.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" type="button" id="openask">문의 작성하기</button></div>
+      <div id="myq"></div>
+    </div>
+    <div class="contact">
+      <div class="card"><span class="small">디스코드</span><b>sil2ntium7012</b><button class="btn" type="button" data-copy="sil2ntium7012" style="margin-top:10px;min-height:40px">복사</button></div>
+      <div class="card"><span class="small">인게임 귓속말</span><b>LNR_Sil2ntium</b><button class="btn" type="button" data-copy="/msg LNR_Sil2ntium " style="margin-top:10px;min-height:40px">귓속말 명령어 복사</button></div>
+    </div>
+  </div>
+</div></section>
+<dialog id="askdlg" class="wide">
+  <form id="askform">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:20px;color:#fff">문의 작성</b><button class="btn" type="button" id="closeask" style="min-height:40px">닫기</button></div>
+    <div class="fg">
+      <div><label for="qcat">카테고리</label><select id="qcat" required><option value="">선택</option><option>좌석 · 예매</option><option>입금 · 결제</option><option>취소 · 환불</option><option>공연 · 라인업</option><option>기타</option></select></div>
+      <div><label for="qmail">이메일</label><input id="qmail" type="email" required placeholder="name@example.com"></div>
+      <div><label for="qen">마크 닉네임 (영문)</label><input id="qen" required placeholder="Minecraft 닉네임"></div>
+      <div><label for="qkr">한글 닉네임 (있다면)</label><input id="qkr" placeholder="한글 닉네임"></div>
+    </div>
+    <label for="qtitle">제목</label><input id="qtitle" required maxlength="80">
+    <label for="qbody" style="margin-top:12px">내용</label><textarea id="qbody" rows="6" required maxlength="2000"></textarea>
+    <label class="chk"><input type="checkbox" id="qwant" checked> 답변 결과를 이메일로도 받을게요</label>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px"><button class="btn pri" type="submit">문의 보내기</button><span class="small" id="askmsg"></span></div>
+  </form>
+</dialog>
+
+<style>
+#admin{padding-bottom:20px}
+.atabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.atabs button.on{background:var(--lav);color:var(--bg);border-color:var(--lav);font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:middle}
+th{color:var(--mu);font-weight:500;white-space:nowrap}
+td .btn{min-height:38px;padding:0 12px;font-size:13px}
+.inl{display:flex;gap:6px}.inl input{min-height:38px;padding:6px 10px;font-size:14px;width:130px}
+.sw{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cnt{font:600 36px var(--num);color:#fff}
+</style>
+<section class="sec hide" id="admin"><div class="wrap">
+  <div class="eb">ADMIN</div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin-bottom:20px">운영자 관리</h2><button class="btn" type="button" id="logout">로그아웃</button></div>
+  <div id="adminbody" class="card panel"></div>
+</div></section>
+
+<style>
+footer{margin-top:100px;border-top:1px solid #30357E}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding-block:34px 44px}
+.acro{font:italic 500 17px/1.7 var(--serif);color:#B3AFE3}
+dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--vio);border-radius:20px;background:var(--sf);color:var(--ink);padding:30px}
+dialog.wide{max-width:min(94vw,640px);max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(5,6,20,.7)}
+</style>
+<footer><div class="wrap">
+  <div class="acro"><div>It's the last night of the year</div><div>Nothing but music on the moon</div><div>Stars come down to listen</div><div>Tonight, we sing together</div></div>
+  <div class="small" style="align-self:flex-end">© 2026 LUNA ENTERTAINMENT · <button class="btn" type="button" id="loginbtn" style="min-height:36px;padding:0 14px;font-size:13px">운영자 로그인</button></div>
+</div></footer>
+
+<dialog id="logindlg"><form id="loginform"><div class="eb">ADMIN</div><b style="display:block;font-size:22px;color:#fff;margin:8px 0 16px">운영자 로그인</b>
+<input type="text" autocomplete="username" value="admin" hidden>
+<label for="apass">운영자 비밀번호</label><input id="apass" type="password" autocomplete="current-password" required>
+<div style="display:flex;gap:10px;margin-top:20px"><button class="btn pri" type="submit" style="flex:1">로그인</button><button class="btn" type="button" id="closelogin">닫기</button></div><p class="small" id="loginmsg" style="margin:12px 0 0"></p></form></dialog>
+<dialog id="dlg"><div id="dlgbody"></div><form method="dialog" style="margin-top:22px"><button class="btn pri" style="width:100%">닫기</button></form></dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n===0?'무료':n==null?'초청':(n/10000).toLocaleString('ko-KR')+'만원';
+const HOLD_MS=5*60*1000;
+const SHOW=new Date(2026,11,27,20,0);
+
+/* intro */
+{
+  const fill=$('#fill'),pct=$('#pct'),intro=$('#intro'),img=$('#poster');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let ready=false;const mark=()=>ready=true;
+  if(img.complete)mark();else{img.addEventListener('load',mark);img.addEventListener('error',mark);}
+  setTimeout(mark,4000);
+  const t0=performance.now(),dur=reduce?200:1800;let p=0;
+  const step=now=>{
+    const target=Math.min(1,(now-t0)/dur)*(ready?100:90);
+    p=Math.max(p,Math.floor(target));
+    fill.style.setProperty('--p',p+'%');pct.textContent=p+'%';$('#gbar').style.setProperty('--p',p+'%');$('#gauge').setAttribute('aria-valuenow',p);
+    if(p>=100){setTimeout(()=>intro.classList.add('out'),250);setTimeout(()=>intro.remove(),900);return}
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* d-day */
+{
+  const today=new Date();today.setHours(0,0,0,0);
+  const d=Math.round((new Date(2026,11,27)-today)/864e5);
+  $('#dday').textContent=d>0?'D-'+d:d===0?'D-DAY':'THANK YOU';
+}
+
+/* lineup */
+const LINEUP=[
+  {no:'01',label:'LINEUP 01',q:'?',day:19},
+  {no:'02',label:'LINEUP 02',q:'?',day:21},
+  {no:'03',label:'LINEUP 03',q:'?',day:23},
+  {no:'04',label:'LINEUP 04',q:'?',day:25}
+];
+$('#lgrid').innerHTML=LINEUP.map((a,i)=>`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`).join('');
+$('#lgrid').addEventListener('click',e=>{
+  const b=e.target.closest('.lc');if(!b)return;
+  const a=LINEUP[+b.dataset.i];
+  const today=new Date();today.setHours(0,0,0,0);
+  const left=Math.round((new Date(2026,11,a.day)-today)/864e5);
+  $('#dlgbody').innerHTML=`<div class="eb">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았어요.':'곧 이곳에 소개가 올라와요.'}</p>`;
+  $('#dlg').showModal();
+});
+
+/* timetable */
+{
+  const L='#C9C2FF',V='#9E92F5',S='#8FBBFF',G='#FFE08A';
+  const cols=[
+    [['19:30','DOOR OPEN','입장 시작','','#5A60AE',44],['20:00','OPENING','오프닝','10 min',S,54],['20:10','LINEUP 01','?','25 min',L,96],['20:35','LINEUP 02','?','25 min',V,96]],
+    [['21:00','LINEUP 03','?','25 min',L,96],['21:25','LINEUP 04','?','35 min',V,128],['22:00','AFTER','후열','',G,54]]
+  ];
+  $('#tt').innerHTML=cols.map(c=>`<div class="col">${c.map(r=>`<div class="row"><div class="t">${r[0]}</div><div class="blk" style="background:${r[4]};min-height:${r[5]}px${r[4]==='#5A60AE'?';color:#fff':''}"><div><b>${r[1]}</b><div style="font-size:14px">${r[2]}</div></div><i>${r[3]}</i></div></div>`).join('')}</div>`).join('');
+}
+
+/* refund */
+$('#rf').innerHTML=[['공연 4일 전까지','0%','전액 환불',0],['2~3일 전','30%','수수료',30],['전날','50%','수수료',50],['공연 당일','80%','수수료',80]].map(r=>`<div><span class="small">${r[0]}</span><b>${r[1]}</b><span class="small">${r[2]}</span><div class="bar"><i style="width:${r[3]}%"></i></div></div>`).join('');
+
+/* zones & map */
+const Z={
+  prem:{name:'프리미엄석',price:80000000,seats:5,pre:'P',c:'#FFE08A',desc:'1층 가운데 구역 맨 앞 · 런웨이 바로 옆'},
+  vip1:{name:'VIP석 · 1층',price:20000000,seats:20,pre:'A',c:'#C9C2FF',desc:'1층 가운데 구역'},
+  vip2:{name:'VIP석 · 2층',price:30000000,seats:10,pre:'B',c:'#9E92F5',desc:'2층 가운데 구역 · 무대 전체가 한눈에'},
+  gen:{name:'일반석',price:0,seats:0,c:'#8FBBFF',desc:'1층 좌우 4개 구역 · 자유석'},
+  inv:{name:'초청석',price:null,seats:0,c:'#7479C2',desc:'2층 좌우 구역 · 초대받은 분만 입장'}
+};
+const S1=[['gen',166,210,'1층 A'],['gen',117,161,'1층 B'],['vip1',68,112,'VIP'],['gen',19,63,'1층 D'],['gen',-30,14,'1층 E']];
+const S2=[['inv',22,46,'초청'],['inv',46,72,'초청'],['vip2',72,108,'VIP'],['inv',108,134,'초청'],['inv',134,158,'초청']];
+const FL={prem:1,vip1:1,gen:1,vip2:2,inv:2};
+const CX=500,CY=300,RX=470,RY=258;
+const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
+const sector=(r0,r1,a0,a1)=>{const p=[],n=24;for(let i=0;i<=n;i++)p.push(pt(r1,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)p.push(pt(r0,a0+(a1-a0)*i/n));return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'};
+let selZone='prem',floor=1;
+function zp(z,r0,r1,a0,a1,lb){
+  const zz=Z[z],on=z===selZone,m=pt((r0+r1)/2,(a0+a1)/2);
+  return`<path class="zone${z==='inv'?' off':''}" data-z="${z}" d="${sector(r0,r1,a0,a1)}" fill="${zz.c}" fill-opacity="${on?1:.7}" stroke="${on?'#fff':'#1E2158'}" stroke-width="${on?3:1.5}"><title>${zz.name}</title></path>`+(lb?`<text x="${m[0].toFixed(0)}" y="${(m[1]+6).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2158" pointer-events="none">${lb}</text>`:'');
+}
+function drawMap(){
+  const f1=floor===1;
+  let s=`<ellipse cx="${CX}" cy="${CY}" rx="${RX+8}" ry="${RY+8}" fill="#2E3378" stroke="#8C92E0" stroke-width="6"/>`;
+  s+=`<path d="M296 72 H704 L712 150 H288 Z" fill="#4A51A8" stroke="#8C92E0" stroke-width="2"/><text x="500" y="122" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="34" letter-spacing="14">STAGE</text>`;
+  s+=`<rect x="466" y="150" width="68" height="${CY+36-150}" fill="#6A71C6"/><circle cx="500" cy="${CY+36}" r="50" fill="#6A71C6"/><text x="500" y="${CY+42}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">런웨이</text>`;
+  let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.47,.585,68,112,'PREMIUM');
+  let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
+  if(f1){
+    s+=`<g>${g1}</g>`;
+    s+=S2.map(r=>`<path d="${sector(.78,1,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
+  }else{
+    s+=`<g opacity=".22" pointer-events="none">${g1}</g><g>${g2}</g>`;
+  }
+  $('#map').innerHTML=s;
+  document.querySelectorAll('#ftabs button').forEach(b=>b.classList.toggle('on',+b.dataset.f===floor));
+  $('#fnote').textContent=f1?'1층 · 점선은 위에 겹쳐 있는 2층':'2층 · 1층 바깥쪽 위에 겹쳐 있어요 (흐린 부분이 1층)';
+}
+$('#ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){floor=+b.dataset.f;drawMap()}});
+$('#legend').innerHTML=Object.values(Z).map(z=>`<span style="--c:${z.c}">${z.name}</span>`).join('');
+$('#map').addEventListener('click',e=>{const p=e.target.closest('.zone');if(p){selZone=p.dataset.z;floor=FL[selZone];renderAll();$('#pick').scrollIntoView({block:'nearest'})}});
+
+/* data */
+const CFG=window.LUNA_CONFIG||{};
+const API=CFG.api?String(CFG.api).replace(/\/$/,''):(location.protocol.startsWith('http')&&!location.hostname.endsWith('github.io')?'':null);
+let offline=false;
+const sb=API===null?null:true;
+const call=async(path,body,auth)=>{const h={'Content-Type':'application/json','ngrok-skip-browser-warning':'1'};if(auth)h.Authorization='Bearer '+auth;const r=await fetch(API+path,{method:body===undefined?'GET':'POST',headers:h,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}return r.json()};
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let token=store.get('luna-token');
+if(!token||!/^[0-9a-f-]{36}$/.test(token)){token=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)));store.set('luna-token',token)}
+const rpc=(fn,args)=>call('/api/rpc/'+fn,args||{});
+let session=null;try{session=sessionStorage.getItem('luna-admin-s')}catch(e){}
+const now=()=>Date.now();
+let saleOpen=null,taken=[],genCount=0,my=null,isAdmin=false,adminRows=[],adminInq=[],atab='book';
+const ERR={closed:'지금은 신청을 받지 않아요.',taken:'다른 사람이 먼저 잡은 좌석이에요.',already:'이미 신청한 좌석이 있어요.',expired:'잡아 둔 5분이 지났어요. 좌석을 다시 골라 주세요.',nick:'마크 닉네임은 영문·숫자·_ 3~16자로 적어 주세요.',seat:'없는 좌석이에요.',zone:'신청할 수 없는 구역이에요.',invalid:'입력한 내용을 다시 확인해 주세요.',toomany:'잠시 후 다시 보내 주세요.'};
+const mineHolding=()=>my&&my.stage==='hold'&&new Date(my.hold_until).getTime()>now();
+const usedCount=z=>taken.filter(t=>t.zone===z).length;
+const seatInfo=(z,s)=>taken.find(t=>t.zone===z&&t.seat===s);
+
+function renderZones(){
+  $('#zlist').innerHTML=Object.entries(Z).map(([k,z])=>{
+    let lf=z.desc;
+    if(z.seats)lf=`${z.desc}<br>잔여 ${Math.max(0,z.seats-usedCount(k))} / ${z.seats}석`;
+    return`<button class="zl${k===selZone?' on':''}" style="--c:${z.c}" data-z="${k}"><div><div class="nm">${z.name}</div><div class="lf">${lf}</div></div><div class="pr">${won(z.price)}</div></button>`}).join('');
+}
+$('#zlist').addEventListener('click',e=>{const b=e.target.closest('.zl');if(b){selZone=b.dataset.z;floor=FL[selZone];renderAll()}});
+
+function banner(){
+  const el=$('#salebanner');
+  if(!sb){el.textContent='좌석 신청 준비 중이에요. 좌석도와 가격은 지금도 볼 수 있어요.';return}
+  if(offline){el.textContent='지금은 신청 서버가 잠시 쉬고 있어요. 조금 뒤에 다시 확인해 주세요.';return}
+  if(saleOpen===null){el.textContent='판매 상태를 불러오는 중…';return}
+  el.textContent=saleOpen?'지금 좌석 신청을 받고 있어요. 좌석을 고르면 5분 동안 그 자리가 잡혀요.':'아직 좌석 신청을 받고 있지 않아요. 오픈되면 이곳에서 바로 신청할 수 있어요.';
+}
+
+function renderMy(){
+  const box=$('#mybook');
+  if(!my||my.stage!=='applied'){box.innerHTML=sb?`<div class="small" style="text-align:right"><button class="btn" type="button" id="loadcode" style="min-height:38px;font-size:13px">다른 기기에서 한 신청 불러오기</button></div>`:'';return}
+  const z=Z[my.zone],gen=my.zone==='gen';
+  const lab=gen?['참가 확정','#8FBBFF']:my.status==='approved'?['승인 완료','#9BE3B0']:['입금 대기','#FFE08A'];
+  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''} <span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div><button class="btn" id="mycancel">신청 취소</button></div>${!gen&&my.status!=='approved'?`<p style="margin:12px 0 0;font-size:15px">인게임에서 <b>LNR_Sil2ntium</b>에게 <b>${won(z.price)}</b>을 보내 주세요. 입금이 확인되면 승인으로 바뀌어요. 페이지를 나가도 신청서는 그대로 남아 있어요.</p>`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요해요.</p></div>`;
+}
+$('#mybook').addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.id==='mycancel'){
+    if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='한 번 더 누르면 취소돼요';return}
+    try{await rpc('cancel_booking',{p_token:token});await refresh()}catch(err){t.textContent='취소 실패, 다시 시도'}
+  }
+  if(t.id==='loadcode'){
+    t.outerHTML=`<span class="inl" style="justify-content:flex-end"><input id="codein" placeholder="신청 코드 붙여넣기" style="width:300px"><button class="btn" type="button" id="codego">불러오기</button></span>`;
+  }
+  if(t.id==='codego'){
+    const v=$('#codein').value.trim().toLowerCase();
+    if(!/^[0-9a-f-]{36}$/.test(v)){$('#codein').value='';$('#codein').placeholder='코드 형식이 맞지 않아요';return}
+    token=v;store.set('luna-token',v);await refresh();
+  }
+});
+
+let tick=null;
+function renderPick(){
+  const el=$('#pick'),z=Z[selZone];
+  const applied=my&&my.stage==='applied';
+  let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><div style="font-size:22px;font-weight:700;color:#fff">${z.name}</div><div style="font:600 24px var(--num)">${won(z.price)}</div></div><p class="small" style="margin:4px 0 0">${z.desc}</p>`;
+  clearInterval(tick);
+  if(selZone==='inv'){el.innerHTML=h+'<p style="margin:14px 0 0">초청석은 따로 판매하지 않아요. 초대받은 분께 개별로 안내드려요.</p>';return}
+  if(applied){el.innerHTML=h+'<p style="margin:14px 0 0">이미 신청한 좌석이 있어요. 다른 좌석으로 바꾸려면 위의 내 신청서를 먼저 취소해 주세요.</p>';return}
+  if(!sb||!saleOpen){el.innerHTML=h+`<p style="margin:14px 0 0;color:var(--mu)">좌석 신청이 열리면 여기서 고를 수 있어요.</p>`;return}
+  const holding=mineHolding()&&my.zone===selZone;
+  if(z.seats){
+    const left=z.seats-usedCount(selZone);
+    h+=`<div class="sgrid">${Array.from({length:z.seats},(_,i)=>{const sn=z.pre+(i+1);const me=holding&&my.seat===sn;const t=me?null:seatInfo(selZone,sn);return`<button class="st${me?' sel':''}${t&&t.stage==='hold'?' hold':''}" data-s="${sn}" ${t?'disabled':''} aria-label="${sn}${t?(t.stage==='hold'?' 구매 중':' 판매됨'):''}">${sn}</button>`}).join('')}</div><p class="small" style="margin:0">점선 좌석은 다른 사람이 구매 중이에요. 5분 안에 신청하지 않으면 다시 풀려요. 남은 좌석 ${Math.max(0,left)}석</p>`;
+  }
+  if(holding||selZone==='gen'){
+    h+=`${holding?`<p style="margin:16px 0 0">좌석 <b>${esc(my.seat)}</b>을 잡아 뒀어요. <span class="timer" id="timer"></span> 안에 신청서를 보내 주세요.</p>`:''}
+    <form id="bform"><div class="fg"><div><label for="bn">마크 닉네임 (영문)</label><input id="bn" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" title="영문, 숫자, _ 3~16자"></div><div><label for="bk">한글 닉네임 (있다면)</label><input id="bk" maxlength="20"></div></div>
+    <button class="btn pri" type="submit">${selZone==='gen'?'일반석 참가 신청 (무료)':'신청서 보내기'}</button> <span class="small" id="bmsg"></span></form>`;
+  }else if(z.seats)h+=`<p class="small" style="margin:12px 0 0">좌석을 누르면 5분 동안 그 자리가 잡혀요.</p>`;
+  el.innerHTML=h;
+  if(holding){const end=new Date(my.hold_until).getTime();const up=()=>{const s=Math.max(0,Math.ceil((end-now())/1000));const t=$('#timer');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tick);refresh()}};up();tick=setInterval(up,1000)}
+}
+$('#pick').addEventListener('click',async e=>{
+  const s=e.target.closest('.st');if(!s||s.disabled)return;
+  s.disabled=true;
+  try{const r=await rpc('hold_seat',{p_token:token,p_zone:selZone,p_seat:s.dataset.s});if(!r.ok)flash(ERR[r.err]||'다시 시도해 주세요.');await refresh()}catch(err){s.disabled=false;flash('연결이 불안정해요. 다시 시도해 주세요.')}
+});
+$('#pick').addEventListener('submit',async e=>{
+  if(e.target.id!=='bform')return;e.preventDefault();
+  const msg=$('#bmsg');msg.textContent='보내는 중…';
+  try{
+    const r=await rpc('submit_booking',{p_token:token,p_zone:selZone,p_nick:$('#bn').value.trim(),p_kr:$('#bk').value.trim()});
+    if(!r.ok){msg.textContent=ERR[r.err]||'다시 시도해 주세요.';if(r.err==='expired')await refresh();return}
+    await refresh();$('#mybook').scrollIntoView({block:'center',behavior:'smooth'});
+  }catch(err){msg.textContent='저장하지 못했어요. 다시 시도해 주세요.'}
+});
+function flash(t){const b=$('#salebanner');b.textContent=t;setTimeout(banner,4000)}
+
+/* inquiries */
+async function loadMyQ(){
+  if(!sb)return;
+  let items=[];try{items=await rpc('my_inquiries',{p_token:token})||[]}catch(e){}
+  $('#myq').innerHTML=items.length?`<div style="margin-top:22px"><span class="small">내 문의 내역</span>${items.map(q=>`<div class="qi"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>[${esc(q.cat)}] ${esc(q.title)}</b><span class="stat" style="--c:${q.reply?'#9BE3B0':'#FFE08A'}">${q.reply?'답변 완료':'확인 중'}</span></div>${q.reply?`<div class="reply">${esc(q.reply)}</div>`:''}</div>`).join('')}</div>`:'';
+}
+$('#askform').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('#askmsg');
+  if(!sb){m.textContent='지금은 디스코드나 귓속말로 문의해 주세요.';return}
+  m.textContent='보내는 중…';
+  try{
+    const r=await rpc('submit_inquiry',{p_token:token,p_cat:$('#qcat').value,p_nick_en:$('#qen').value.trim(),p_nick_kr:$('#qkr').value.trim(),p_title:$('#qtitle').value.trim(),p_body:$('#qbody').value.trim(),p_email:$('#qmail').value.trim(),p_want:$('#qwant').checked});
+    if(!r.ok){m.textContent=ERR[r.err]||'다시 시도해 주세요.';return}
+    m.textContent='';['#qtitle','#qbody'].forEach(s=>$(s).value='');$('#askdlg').close();await loadMyQ();$('#myq').scrollIntoView({block:'nearest',behavior:'smooth'});
+  }catch(err){m.textContent='보내지 못했어요. 디스코드나 귓속말로 문의해 주세요.'}
+});
+$('#openask').onclick=()=>{$('#askmsg').textContent='';$('#askdlg').showModal()};
+$('#closeask').onclick=()=>$('#askdlg').close();
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch(err){b.textContent='직접 복사해 주세요'}});
+
+/* admin */
+async function loadAdmin(){
+  if(!isAdmin)return;
+  let d;try{d=await call('/api/admin/data',undefined,session)}catch(e){if(e.status===401)logout();return}
+  adminRows=d.bookings||[];adminInq=d.inquiries||[];saleOpen=!!d.sale_open;
+  if(!document.activeElement?.closest?.('#adminbody'))renderAdmin();
+}
+function renderAdmin(){
+  const sec=$('#admin');
+  if(!isAdmin){sec.classList.add('hide');return}
+  sec.classList.remove('hide');
+  const fmt=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  let h=`<div class="sw" style="margin-bottom:18px"><span style="font-weight:700">좌석 신청</span><button class="btn ${saleOpen?'pri':''}" id="toggleSale">${saleOpen?'신청 받는 중 · 끄기':'신청 닫힘 · 켜기'}</button></div>
+  <div class="atabs">${[['book','구매 목록'],['att','인원 체크'],['inq','문의']].map(t=>`<button class="btn ${atab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  if(atab==='book'){
+    h+=`<div class="scroll"><table><thead><tr><th>신청</th><th>닉네임</th><th>좌석</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${adminRows.map(b=>{const z=Z[b.zone];return`<tr><td>${fmt(b.created_at)}</td><td>${esc(b.nick)}${b.kr?'<br><span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(z.name)}${b.seat?' '+esc(b.seat):''}</td><td>${won(z.price)}</td><td>${b.status==='free'?'참가':b.status==='approved'?'승인':'입금 대기'}</td><td><div class="inl" style="flex-wrap:wrap">${b.status==='pending'?`<button class="btn pri" data-ap="${esc(b.id)}">승인</button>`:''}${b.status==='approved'?`<button class="btn" data-un="${esc(b.id)}">대기로</button>`:''}<button class="btn" data-del="${esc(b.id)}">취소</button><input placeholder="새 닉네임" data-nn="${esc(b.id)}" aria-label="양도할 닉네임"><button class="btn" data-tr="${esc(b.id)}">변경</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="small">아직 신청이 없어요.</td></tr>'}</tbody></table></div>`;
+  }else if(atab==='att'){
+    const list=adminRows.filter(b=>b.status!=='pending');
+    const n=list.filter(b=>b.attended).length;
+    h+=`<div class="sw" style="margin-bottom:12px"><span class="cnt">${n} / ${list.length}</span><span class="small">입장 완료</span><input id="attq" placeholder="닉네임 검색" style="max-width:240px"></div><div class="scroll"><table><thead><tr><th>입장</th><th>닉네임</th><th>좌석</th></tr></thead><tbody>${list.map(b=>`<tr data-row="${esc((b.nick+' '+(b.kr||'')).toLowerCase())}"><td><label class="chk" style="margin:0"><input type="checkbox" data-att="${esc(b.id)}" ${b.attended?'checked':''}> ${b.attended?'왔음':'아직'}</label></td><td>${esc(b.nick)} ${b.kr?'<span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(Z[b.zone].name)}${b.seat?' '+esc(b.seat):''}</td></tr>`).join('')||'<tr><td colspan="3" class="small">확정된 인원이 없어요.</td></tr>'}</tbody></table></div>`;
+  }else{
+    h+=adminInq.map(q=>`<div class="qi"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>[${esc(q.cat)}] ${esc(q.title)}</b><span class="small">${fmt(q.created_at)}</span></div><div class="small">${esc(q.nick_en)}${q.nick_kr?' / '+esc(q.nick_kr):''} · ${esc(q.email)} <button class="btn" type="button" data-copy="${esc(q.email)}" style="min-height:30px;padding:0 10px;font-size:12px">메일 복사</button> · 이메일 회신 ${q.want_email?'원함':'원하지 않음'}</div><p style="white-space:pre-wrap;margin:10px 0">${esc(q.body)}</p><textarea rows="3" data-rp="${esc(q.id)}" placeholder="답변 작성">${esc(q.reply||'')}</textarea><button class="btn pri" style="margin-top:8px" data-rs="${esc(q.id)}">답변 저장</button></div>`).join('')||'<p class="small">문의가 없어요.</p>';
+  }
+  $('#adminbody').innerHTML=h;
+}
+$('#adminbody').addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t||t.dataset.copy)return;const d=t.dataset;
+  const bk=(id,action,value)=>call('/api/admin/booking',{id,action,value},session);
+  try{
+    if(t.id==='toggleSale')await call('/api/admin/sale',{open:!saleOpen},session);
+    else if(d.tab){atab=d.tab;renderAdmin();return}
+    else if(d.ap)await bk(d.ap,'approve');
+    else if(d.un)await bk(d.un,'pending');
+    else if(d.del){if(d.sure!=='1'){d.sure='1';t.textContent='한 번 더';return}await bk(d.del,'delete')}
+    else if(d.tr){const v=document.querySelector(`[data-nn="${CSS.escape(d.tr)}"]`).value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){t.textContent='닉네임 확인';return}await bk(d.tr,'nick',v)}
+    else if(d.rs){const v=document.querySelector(`[data-rp="${CSS.escape(d.rs)}"]`).value;await call('/api/admin/reply',{id:d.rs,reply:v},session);t.textContent='저장됨'}
+    t.blur();await loadAdmin();await refresh();
+  }catch(err){if(err.status===401)logout();else t.textContent='실패'}
+});
+$('#adminbody').addEventListener('change',async e=>{const c=e.target.closest('[data-att]');if(!c)return;try{await call('/api/admin/booking',{id:c.dataset.att,action:'attend',value:c.checked},session);c.blur();loadAdmin()}catch(err){c.checked=!c.checked}});
+$('#adminbody').addEventListener('input',e=>{if(e.target.id!=='attq')return;const q=e.target.value.toLowerCase();document.querySelectorAll('[data-row]').forEach(r=>r.style.display=r.dataset.row.includes(q)?'':'none')});
+
+$('#loginbtn').onclick=()=>{if(isAdmin){$('#admin').scrollIntoView({behavior:'smooth'});return}$('#loginmsg').textContent='';$('#logindlg').showModal()};
+$('#closelogin').onclick=()=>$('#logindlg').close();
+$('#loginform').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('#loginmsg');
+  if(!sb){m.textContent='서버에 연결되어 있지 않아요.';return}
+  m.textContent='로그인 중…';
+  try{const r=await call('/api/admin/login',{password:$('#apass').value});session=r.session;try{sessionStorage.setItem('luna-admin-s',session)}catch(e){}}
+  catch(err){m.textContent=err.status===429?'잠시 후 다시 시도해 주세요.':'비밀번호가 맞지 않아요.';return}
+  $('#apass').value='';$('#logindlg').close();await enterAdmin(true);
+});
+async function enterAdmin(scroll){isAdmin=true;await loadAdmin();if(isAdmin&&scroll)$('#admin').scrollIntoView({behavior:'smooth'})}
+function logout(){isAdmin=false;session=null;try{sessionStorage.removeItem('luna-admin-s')}catch(e){}renderAdmin()}
+$('#logout').onclick=()=>{logout();scrollTo({top:0})};
+
+async function refresh(){
+  if(!sb)return;
+  try{const p=await rpc('get_public');saleOpen=!!p.sale_open;taken=p.taken||[];genCount=p.gen_count||0;offline=false}catch(e){offline=true;saleOpen=false}
+  try{my=await rpc('my_booking',{p_token:token})}catch(e){}
+  renderAll();
+}
+function renderAll(){drawMap();renderZones();banner();renderMy();renderPick()}
+renderAll();
+if(sb){
+  refresh();loadMyQ();
+  setInterval(()=>{if(!document.hidden&&!document.activeElement?.closest?.('#pick form'))refresh()},8000);
+  setInterval(()=>{if(isAdmin&&!document.hidden)loadAdmin()},10000);
+  if(session)enterAdmin(false);
+}
+}
+</script>
+</body>
+</html>
