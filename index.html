@@ -171,11 +171,11 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .lc:focus-visible .o{outline:2px solid var(--gold);outline-offset:6px}
 .lc .n{font:600 14px var(--num);letter-spacing:.12em;color:var(--mu)}
 .lc .d{font:600 24px var(--num);color:var(--lav)}
-.lc.mc .o{position:relative;border-color:var(--sky);overflow:hidden;background:radial-gradient(circle at 50% 35%,#4A50A8,#262A6A 70%)}
-.lc.mc .o::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,transparent 55%,rgba(20,22,60,.55));pointer-events:none}
+.lc.mc .o{position:relative;border:3px solid transparent;overflow:hidden;background:radial-gradient(circle at 50% 38%,#6B63D8,#2B2C78 72%) padding-box,linear-gradient(140deg,#FFB3E6,#C9C2FF 45%,#8FBBFF) border-box;box-shadow:0 0 0 8px var(--bg),0 0 34px rgba(255,170,230,.45),0 0 60px rgba(150,140,255,.35)}
+.lc.mc .o::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,transparent 62%,rgba(20,22,60,.35));pointer-events:none}
 .lc.mc .d{color:#fff;font:600 19px var(--kser)}
 .duo{position:absolute;inset:0;pointer-events:none}
-.duo canvas{position:absolute;top:9%;width:66%!important;height:100%!important}.duo canvas:first-child{left:-8%}.duo canvas:last-child{right:-8%}
+.duo canvas{position:absolute;top:6%;width:66.6%!important;height:100%!important;filter:saturate(1.18) contrast(1.06)}.duo canvas:first-child{left:-9%}.duo canvas:last-child{right:-9%}
 .duobig canvas{position:absolute;bottom:0;width:60%!important;height:100%!important}.duobig canvas:first-child{left:0}.duobig canvas:last-child{right:0}
 .duobig{background:radial-gradient(ellipse at 50% 30%,rgba(140,128,255,.25),transparent 70%)}
 .duo img{position:absolute;bottom:0;height:92%}.duo img:first-child{left:8%}.duo img:last-child{right:8%}
@@ -505,7 +505,7 @@ $('#lgrid').addEventListener('click',e=>{
 });
 
 /* MC skins (skinview3d) */
-const MCS=[{name:'nuburi8711',pose:'cross',ry:.5},{name:'m00myoung',pose:'wave',ry:-.5}];
+const MCS=[{name:'nuburi8711',pose:'cross',ry:.28},{name:'m00myoung',pose:'wave',ry:-.28}];
 const skinUrls=n=>[`https://mc-heads.net/skin/${n}`,`https://minotar.net/skin/${n}`];
 let sv3=null;
 const loadSV=()=>sv3||(sv3=new Promise((ok,no)=>{if(window.skinview3d)return ok();const sc=document.createElement('script');sc.src='lib/skinview3d.bundle.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
@@ -519,14 +519,15 @@ function pose(p,kind,t){
 async function renderDuo(box,big){
   if(!box||box.dataset.done)return;box.dataset.done='1';
   try{await loadSV()}catch(e){box.innerHTML=MCS.map(m=>`<img alt="" src="https://mc-heads.net/body/${m.name}/240">`).join('');return}
-  const W=big?220:150,H=big?300:150;
+  const W=big?220:120,H=big?300:180;
   for(const m of MCS){
     const c=document.createElement('canvas');box.appendChild(c);
-    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.9:1.5,fov:big?36:30,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
+    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.9:1.4,fov:big?36:24,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
     v.controls.enableRotate=false;v.controls.enableZoom=false;v.controls.enablePan=false;
-    v.globalLight.intensity=2.4;v.cameraLight.intensity=1.4;
-    const rim=v.cameraLight.clone();rim.color.set(0xb7a6ff);rim.intensity=2.5;rim.position.set(m.ry>0?-40:40,30,-30);v.scene.add(rim);
-    if(!big){v.controls.target.set(0,8,0);v.camera.position.y+=8;v.controls.update()}
+    v.globalLight.intensity=2.7;v.cameraLight.intensity=.55;
+    const key=v.cameraLight.clone();key.intensity=.9;key.position.set(m.ry>0?-30:30,40,40);v.scene.add(key);
+    const rim=v.cameraLight.clone();rim.color.set(0xd8b8ff);rim.intensity=1.2;rim.position.set(m.ry>0?-40:40,20,-40);v.scene.add(rim);
+    if(!big){v.controls.target.set(0,9,0);v.camera.position.y+=9;v.controls.update()}
     v.playerObject.rotation.y=m.ry;
     let ok=false;for(const u of skinUrls(m.name)){try{await v.loadSkin(u);ok=true;break}catch(e){}}
     if(!ok)try{await v.loadSkin(`https://mc-heads.net/skin/MHF_Steve`)}catch(e){}
