@@ -163,18 +163,24 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 </header>
 
 <style>
-.lgrid{--o:clamp(78px,8.4vw,116px);position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:6px}
-.lgrid::before{content:"";position:absolute;left:8.33%;right:8.33%;top:calc(6px + var(--o)/2 - 1px);height:2px;background:linear-gradient(90deg,var(--sky),var(--lav),var(--vio),var(--lav));box-shadow:0 0 12px rgba(201,194,255,.6)}
+.lgrid{--o:clamp(84px,9vw,124px);--pt:calc(var(--o)*.62);position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:var(--pt)}
+.lgrid::before{content:"";position:absolute;left:10%;right:10%;top:calc(var(--pt) + var(--o)/2 - 1px);height:2px;background:linear-gradient(90deg,var(--sky),var(--lav),var(--vio),var(--lav));box-shadow:0 0 12px rgba(201,194,255,.6)}
 .lc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 6px 10px;text-align:center}
 .lc .o{width:var(--o);height:var(--o);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sf);border:2px solid var(--lav);box-shadow:0 0 0 8px var(--bg),0 0 30px rgba(201,194,255,.35);font:600 46px var(--num);color:#fff;transition:transform .25s,box-shadow .25s}
 .lc:hover .o{transform:scale(1.06);box-shadow:0 0 0 8px var(--bg),0 0 44px rgba(201,194,255,.7)}
 .lc:focus-visible .o{outline:2px solid var(--gold);outline-offset:6px}
 .lc .n{font:600 14px var(--num);letter-spacing:.12em;color:var(--mu)}
 .lc .d{font:600 24px var(--num);color:var(--lav)}
-.lc.mc .o{border-color:var(--sky);font-size:calc(var(--o)*.3);letter-spacing:.04em}
-.lc.mc .d{color:var(--sky);font-size:18px}
+.lc.mc .o{position:relative;border-color:var(--sky);overflow:visible}
+.lc.mc .d{color:#fff;font:600 19px var(--kser)}
+.duo{position:absolute;left:50%;bottom:-2%;width:200%;height:190%;transform:translateX(-50%);pointer-events:none}
+.duo canvas,.duobig canvas{position:absolute;bottom:0;width:60%!important;height:100%!important}
+.duo canvas:first-child,.duobig canvas:first-child{left:0}.duo canvas:last-child,.duobig canvas:last-child{right:0}
+.duo img{position:absolute;bottom:0;height:92%}.duo img:first-child{left:8%}.duo img:last-child{right:8%}
+.lc.mc .o .mcq{font:600 calc(var(--o)*.26) var(--num);color:var(--sky);opacity:.0}
+.duobig{position:relative;height:300px;margin:6px 0 10px}
 .lc .d small{display:block;font:500 13px 'Noto Sans KR';color:var(--mu);letter-spacing:0}
-@media(max-width:640px){.lgrid{grid-template-columns:minmax(0,1fr);gap:22px}.lgrid::before{left:59px;right:auto;top:60px;bottom:60px;width:2px;height:auto;background:linear-gradient(var(--sky),var(--lav),var(--vio))}.lc{flex-direction:row;text-align:left;gap:18px}.lc .o{width:92px;height:92px;font-size:38px;flex:none}}
+@media(max-width:640px){.lgrid{--pt:0px;grid-template-columns:minmax(0,1fr);gap:22px}.lc.mc{margin:70px 0 10px}.lgrid::before{left:59px;right:auto;top:60px;bottom:60px;width:2px;height:auto;background:linear-gradient(var(--sky),var(--lav),var(--vio))}.lc{flex-direction:row;text-align:left;gap:18px}.lc .o{width:92px;height:92px;font-size:38px;flex:none}}
 </style>
 <section class="sec" id="lineup"><div class="wrap">
   <div class="eb">LINEUP</div>
@@ -381,7 +387,7 @@ dialog::backdrop{background:rgba(5,6,20,.7)}
     <div class="cg"><span>기획</span><b>망고</b></div>
     <div class="cg"><span>제작</span><b>망고</b></div>
     <div class="cg"><span>무대 · 공연장</span><b>너굴마을 루나섬</b></div>
-    <div class="cg"><span>진행</span><b>MC 01</b><b>MC 02</b></div>
+    <div class="cg"><span>진행</span><b>강하</b><b>무명</b></div>
     <div class="cg"><span>출연</span><b>LINEUP 01</b><b>LINEUP 02</b><b>LINEUP 03</b><b>LINEUP 04</b></div>
     <div class="cg"><span>포스터 · 사이트</span><b>망고</b></div>
     <div class="cg"><span>Special Thanks</span><b>루나섬 섬원 여러분</b><b>그리고 이 밤을 함께한 모든 분</b></div>
@@ -476,28 +482,61 @@ document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('cancel',e=>{
 $('#dlgclose').onclick=()=>closeDlg($('#dlg'));
 /* lineup */
 const LINEUP=[
-  {no:'MC1',label:'MC 01',q:'MC',day:null,mc:true},
-  {no:'MC2',label:'MC 02',q:'MC',day:null,mc:true},
+  {no:'MC',label:'MC',q:'',day:null,mc:true,names:'강하 · 무명'},
   {no:'01',label:'LINEUP 01',q:'?',day:19},
   {no:'02',label:'LINEUP 02',q:'?',day:21},
   {no:'03',label:'LINEUP 03',q:'?',day:23},
   {no:'04',label:'LINEUP 04',q:'?',day:25}
 ];
-$('#lgrid').innerHTML=LINEUP.map((a,i)=>`<button class="lc${a.mc?' mc':''}" data-i="${i}" aria-label="${a.label}, ${a.day?'12월 '+a.day+'일 공개':'추후 공개'}"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">${a.day?'12.'+a.day:'추후 공개'}<small>${a.mc?'진행':'공개 예정'}</small></div></div></button>`).join('');
+$('#lgrid').innerHTML=LINEUP.map((a,i)=>a.mc?`<button class="lc mc" data-i="${i}" aria-label="MC 강하, 무명"><div class="o"><div class="duo" id="duo"></div></div><div><div class="n">MC</div><div class="d">${a.names}<small>진행</small></div></div></button>`:`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`).join('');
 $('#lgrid').addEventListener('click',e=>{
   const b=e.target.closest('.lc');if(!b)return;
   const a=LINEUP[+b.dataset.i];
+  if(a.mc){
+    $('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">MC</div><div class="duobig" id="duobig"></div><div style="display:flex;justify-content:space-around;text-align:center"><div><b style="font:600 24px var(--kser);color:#fff">강하</b><div class="small" style="font-family:var(--num)">nuburi8711</div></div><div><b style="font:600 24px var(--kser);color:#fff">무명</b><div class="small" style="font-family:var(--num)">m00myoung</div></div></div><p style="margin:16px 0 0;font:400 17px/1.7 var(--kser);text-align:center">이날의 무대를 이끌어 갈 두 진행자입니다.</p>`;
+    $('#dlg').showModal();renderDuo($('#duobig'),true);return;
+  }
   const today=new Date();today.setHours(0,0,0,0);
   const left=a.day?Math.round((new Date(2026,11,a.day)-today)/864e5):null;
-  $('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">${a.mc?'이날의 무대를 이끌어 갈 진행자입니다.':'12월 '+a.day+'일에 공개됩니다.'}</p><p class="small" style="margin:8px 0 0">${a.mc?'추후 공개됩니다.':left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
+  $('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
   $('#dlg').showModal();
 });
 
+/* MC skins (skinview3d) */
+const MCS=[{name:'nuburi8711',pose:'cross',ry:.5},{name:'m00myoung',pose:'wave',ry:-.5}];
+const skinUrls=n=>[`https://mc-heads.net/skin/${n}`,`https://minotar.net/skin/${n}`];
+let sv3=null;
+const loadSV=()=>sv3||(sv3=new Promise((ok,no)=>{if(window.skinview3d)return ok();const sc=document.createElement('script');sc.src='lib/skinview3d.bundle.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
+function pose(p,kind,t){
+  const s=p.skin,b=Math.sin(t*2)*.05;
+  s.leftLeg.rotation.z=-.12;s.rightLeg.rotation.z=.12;s.leftLeg.rotation.x=s.rightLeg.rotation.x=0;
+  if(kind==='cross'){s.rightArm.rotation.x=-1.0;s.rightArm.rotation.z=.62;s.leftArm.rotation.x=-1.0;s.leftArm.rotation.z=-.62;s.head.rotation.y=.12+b;s.head.rotation.x=-.08;s.body.rotation.y=0}
+  else{s.leftArm.rotation.x=-.15;s.leftArm.rotation.z=2.55+Math.sin(t*4)*.2;s.rightArm.rotation.x=.1;s.rightArm.rotation.z=.45+b*.5;s.head.rotation.y=-.12;s.head.rotation.z=-.05}
+  p.position.y=Math.sin(t*1.6)*.35;
+}
+async function renderDuo(box,big){
+  if(!box||box.dataset.done)return;box.dataset.done='1';
+  try{await loadSV()}catch(e){box.innerHTML=MCS.map(m=>`<img alt="" src="https://mc-heads.net/body/${m.name}/240">`).join('');return}
+  const W=big?220:170,H=big?300:230;
+  for(const m of MCS){
+    const c=document.createElement('canvas');box.appendChild(c);
+    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.9:.92,fov:36,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
+    v.controls.enableRotate=false;v.controls.enableZoom=false;v.controls.enablePan=false;
+    v.globalLight.intensity=2.6;v.cameraLight.intensity=1.2;
+    v.playerObject.rotation.y=m.ry;
+    let ok=false;for(const u of skinUrls(m.name)){try{await v.loadSkin(u);ok=true;break}catch(e){}}
+    if(!ok)try{await v.loadSkin(`https://mc-heads.net/skin/MHF_Steve`)}catch(e){}
+    v.animation=new skinview3d.FunctionAnimation((p,prog)=>pose(p,m.pose,prog));
+    if(RM)v.animation.paused=true;
+  }
+}
+const duoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){duoIO.disconnect();renderDuo($('#duo'),false)}}),{rootMargin:'200px'});
+duoIO.observe($('#lgrid'));
 /* timetable */
 {
   const L='#C9C2FF',V='#9E92F5',S='#8FBBFF',G='#FFE08A';
   const cols=[
-    [['19:30','DOOR OPEN','입장 시작','','#5A60AE',44],['20:00','OPENING','오프닝 · MC','10 min',S,54],['20:10','LINEUP 01','?','25 min',L,96],['20:35','LINEUP 02','?','25 min',V,96]],
+    [['19:30','DOOR OPEN','입장 시작','','#5A60AE',44],['20:00','OPENING','오프닝 · MC 강하, 무명','10 min',S,54],['20:10','LINEUP 01','?','25 min',L,96],['20:35','LINEUP 02','?','25 min',V,96]],
     [['21:00','LINEUP 03','?','25 min',L,96],['21:25','LINEUP 04','?','35 min',V,128],['22:00','AFTER','후열','',G,54]]
   ];
   $('#tt').innerHTML=cols.map(c=>`<div class="col">${c.map(r=>`<div class="row"><div class="t">${r[0]}</div><div class="blk" style="background:${r[4]};min-height:${r[5]}px${r[4]==='#5A60AE'?';color:#fff':''}"><div><b>${r[1]}</b><div style="font-size:14px">${r[2]}</div></div><i>${r[3]}</i></div></div>`).join('')}</div>`).join('');
