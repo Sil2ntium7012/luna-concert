@@ -413,7 +413,7 @@ if(!token||!/^[0-9a-f-]{36}$/.test(token)){token=(crypto.randomUUID?crypto.rando
 const rpc=(fn,args)=>call('/api/rpc/'+fn,args||{});
 let session=null;try{session=sessionStorage.getItem('luna-admin-s')}catch(e){}
 const now=()=>Date.now();
-let saleOpen=null,taken=[],genCount=0,my=null,isAdmin=false,adminRows=[],adminInq=[],atab='book';
+let tunnelUrl=null,saleOpen=null,taken=[],genCount=0,my=null,isAdmin=false,adminRows=[],adminInq=[],atab='book';
 const ERR={closed:'지금은 신청을 받지 않아요.',taken:'다른 사람이 먼저 잡은 좌석이에요.',already:'이미 신청한 좌석이 있어요.',expired:'잡아 둔 5분이 지났어요. 좌석을 다시 골라 주세요.',nick:'마크 닉네임은 영문·숫자·_ 3~16자로 적어 주세요.',seat:'없는 좌석이에요.',zone:'신청할 수 없는 구역이에요.',invalid:'입력한 내용을 다시 확인해 주세요.',toomany:'잠시 후 다시 보내 주세요.'};
 const mineHolding=()=>my&&my.stage==='hold'&&new Date(my.hold_until).getTime()>now();
 const usedCount=z=>taken.filter(t=>t.zone===z).length;
@@ -520,7 +520,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 async function loadAdmin(){
   if(!isAdmin)return;
   let d;try{d=await call('/api/admin/data',undefined,session)}catch(e){if(e.status===401)logout();return}
-  adminRows=d.bookings||[];adminInq=d.inquiries||[];saleOpen=!!d.sale_open;
+  adminRows=d.bookings||[];adminInq=d.inquiries||[];saleOpen=!!d.sale_open;tunnelUrl=d.tunnel_url||null;
   if(!document.activeElement?.closest?.('#adminbody'))renderAdmin();
 }
 function renderAdmin(){
@@ -529,6 +529,7 @@ function renderAdmin(){
   sec.classList.remove('hide');
   const fmt=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
   let h=`<div class="sw" style="margin-bottom:18px"><span style="font-weight:700">좌석 신청</span><button class="btn ${saleOpen?'pri':''}" id="toggleSale">${saleOpen?'신청 받는 중 · 끄기':'신청 닫힘 · 켜기'}</button></div>
+  <p class="small" style="margin:-6px 0 16px">PC 서버 바깥 주소 · ${tunnelUrl?`<code>${esc(tunnelUrl)}</code> <button class="btn" type="button" data-copy="${esc(tunnelUrl)}" style="min-height:30px;padding:0 10px;font-size:12px">복사</button>`:'연결 중이거나 꺼져 있어요'}</p>
   <div class="atabs">${[['book','구매 목록'],['att','인원 체크'],['inq','문의']].map(t=>`<button class="btn ${atab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   if(atab==='book'){
     h+=`<div class="scroll"><table><thead><tr><th>신청</th><th>닉네임</th><th>좌석</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${adminRows.map(b=>{const z=Z[b.zone];return`<tr><td>${fmt(b.created_at)}</td><td>${esc(b.nick)}${b.kr?'<br><span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(z.name)}${b.seat?' '+esc(b.seat):''}</td><td>${won(z.price)}</td><td>${b.status==='free'?'참가':b.status==='approved'?'승인':'입금 대기'}</td><td><div class="inl" style="flex-wrap:wrap">${b.status==='pending'?`<button class="btn pri" data-ap="${esc(b.id)}">승인</button>`:''}${b.status==='approved'?`<button class="btn" data-un="${esc(b.id)}">대기로</button>`:''}<button class="btn" data-del="${esc(b.id)}">취소</button><input placeholder="새 닉네임" data-nn="${esc(b.id)}" aria-label="양도할 닉네임"><button class="btn" data-tr="${esc(b.id)}">변경</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="small">아직 신청이 없어요.</td></tr>'}</tbody></table></div>`;
