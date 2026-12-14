@@ -163,7 +163,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 </header>
 
 <style>
-.lgrid{--o:clamp(84px,9vw,124px);--pt:calc(var(--o)*.62);position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:var(--pt)}
+.lgrid{--o:clamp(84px,9vw,124px);--pt:6px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:var(--pt)}
 .lgrid::before{content:"";position:absolute;left:10%;right:10%;top:calc(var(--pt) + var(--o)/2 - 1px);height:2px;background:linear-gradient(90deg,var(--sky),var(--lav),var(--vio),var(--lav));box-shadow:0 0 12px rgba(201,194,255,.6)}
 .lc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 6px 10px;text-align:center}
 .lc .o{width:var(--o);height:var(--o);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sf);border:2px solid var(--lav);box-shadow:0 0 0 8px var(--bg),0 0 30px rgba(201,194,255,.35);font:600 46px var(--num);color:#fff;transition:transform .25s,box-shadow .25s}
@@ -171,16 +171,18 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .lc:focus-visible .o{outline:2px solid var(--gold);outline-offset:6px}
 .lc .n{font:600 14px var(--num);letter-spacing:.12em;color:var(--mu)}
 .lc .d{font:600 24px var(--num);color:var(--lav)}
-.lc.mc .o{position:relative;border-color:var(--sky);overflow:visible}
+.lc.mc .o{position:relative;border-color:var(--sky);overflow:hidden;background:radial-gradient(circle at 50% 35%,#4A50A8,#262A6A 70%)}
+.lc.mc .o::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,transparent 55%,rgba(20,22,60,.55));pointer-events:none}
 .lc.mc .d{color:#fff;font:600 19px var(--kser)}
-.duo{position:absolute;left:50%;bottom:-2%;width:200%;height:190%;transform:translateX(-50%);pointer-events:none}
-.duo canvas,.duobig canvas{position:absolute;bottom:0;width:60%!important;height:100%!important}
-.duo canvas:first-child,.duobig canvas:first-child{left:0}.duo canvas:last-child,.duobig canvas:last-child{right:0}
+.duo{position:absolute;inset:0;pointer-events:none}
+.duo canvas{position:absolute;top:9%;width:66%!important;height:100%!important}.duo canvas:first-child{left:-8%}.duo canvas:last-child{right:-8%}
+.duobig canvas{position:absolute;bottom:0;width:60%!important;height:100%!important}.duobig canvas:first-child{left:0}.duobig canvas:last-child{right:0}
+.duobig{background:radial-gradient(ellipse at 50% 30%,rgba(140,128,255,.25),transparent 70%)}
 .duo img{position:absolute;bottom:0;height:92%}.duo img:first-child{left:8%}.duo img:last-child{right:8%}
 .lc.mc .o .mcq{font:600 calc(var(--o)*.26) var(--num);color:var(--sky);opacity:.0}
 .duobig{position:relative;height:300px;margin:6px 0 10px}
 .lc .d small{display:block;font:500 13px 'Noto Sans KR';color:var(--mu);letter-spacing:0}
-@media(max-width:640px){.lgrid{--pt:0px;grid-template-columns:minmax(0,1fr);gap:22px}.lc.mc{margin:70px 0 10px}.lgrid::before{left:59px;right:auto;top:60px;bottom:60px;width:2px;height:auto;background:linear-gradient(var(--sky),var(--lav),var(--vio))}.lc{flex-direction:row;text-align:left;gap:18px}.lc .o{width:92px;height:92px;font-size:38px;flex:none}}
+@media(max-width:640px){.lgrid{--pt:0px;grid-template-columns:minmax(0,1fr);gap:22px}.lgrid::before{left:59px;right:auto;top:60px;bottom:60px;width:2px;height:auto;background:linear-gradient(var(--sky),var(--lav),var(--vio))}.lc{flex-direction:row;text-align:left;gap:18px}.lc .o{width:92px;height:92px;font-size:38px;flex:none}}
 </style>
 <section class="sec" id="lineup"><div class="wrap">
   <div class="eb">LINEUP</div>
@@ -512,17 +514,19 @@ function pose(p,kind,t){
   s.leftLeg.rotation.z=-.12;s.rightLeg.rotation.z=.12;s.leftLeg.rotation.x=s.rightLeg.rotation.x=0;
   if(kind==='cross'){s.rightArm.rotation.x=-1.0;s.rightArm.rotation.z=.62;s.leftArm.rotation.x=-1.0;s.leftArm.rotation.z=-.62;s.head.rotation.y=.12+b;s.head.rotation.x=-.08;s.body.rotation.y=0}
   else{s.leftArm.rotation.x=-.15;s.leftArm.rotation.z=2.55+Math.sin(t*4)*.2;s.rightArm.rotation.x=.1;s.rightArm.rotation.z=.45+b*.5;s.head.rotation.y=-.12;s.head.rotation.z=-.05}
-  p.position.y=Math.sin(t*1.6)*.35;
+  p.position.y=Math.sin(t*1.6)*.18;
 }
 async function renderDuo(box,big){
   if(!box||box.dataset.done)return;box.dataset.done='1';
   try{await loadSV()}catch(e){box.innerHTML=MCS.map(m=>`<img alt="" src="https://mc-heads.net/body/${m.name}/240">`).join('');return}
-  const W=big?220:170,H=big?300:230;
+  const W=big?220:150,H=big?300:150;
   for(const m of MCS){
     const c=document.createElement('canvas');box.appendChild(c);
-    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.9:.92,fov:36,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
+    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.9:1.5,fov:big?36:30,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
     v.controls.enableRotate=false;v.controls.enableZoom=false;v.controls.enablePan=false;
-    v.globalLight.intensity=2.6;v.cameraLight.intensity=1.2;
+    v.globalLight.intensity=2.4;v.cameraLight.intensity=1.4;
+    const rim=v.cameraLight.clone();rim.color.set(0xb7a6ff);rim.intensity=2.5;rim.position.set(m.ry>0?-40:40,30,-30);v.scene.add(rim);
+    if(!big){v.controls.target.set(0,8,0);v.camera.position.y+=8;v.controls.update()}
     v.playerObject.rotation.y=m.ry;
     let ok=false;for(const u of skinUrls(m.name)){try{await v.loadSkin(u);ok=true;break}catch(e){}}
     if(!ok)try{await v.loadSkin(`https://mc-heads.net/skin/MHF_Steve`)}catch(e){}
