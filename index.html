@@ -307,7 +307,7 @@ dialog::backdrop{background:rgba(5,6,20,.7)}
 </style>
 <footer><div class="wrap">
   <div class="acro"><div>It's the last night of the year</div><div>Nothing but music on the moon</div><div>Stars come down to listen</div><div>Tonight, we sing together</div></div>
-  <div class="small" style="align-self:flex-end">© 2026 LUNA ENTERTAINMENT · <button class="btn" type="button" id="loginbtn" style="min-height:36px;padding:0 14px;font-size:13px">운영자 로그인</button></div>
+  <div class="small" style="align-self:flex-end"><span id="copy">© 2026 LUNA ENTERTAINMENT</span></div>
 </div></footer>
 
 <dialog id="logindlg"><form id="loginform"><div class="eb">ADMIN</div><b style="display:block;font-size:22px;color:#fff;margin:8px 0 16px">운영자 로그인</b>
@@ -589,7 +589,12 @@ $('#adminbody').addEventListener('click',async e=>{
 $('#adminbody').addEventListener('change',async e=>{const c=e.target.closest('[data-att]');if(!c)return;try{await call('/api/admin/booking',{id:c.dataset.att,action:'attend',value:c.checked},session);c.blur();loadAdmin()}catch(err){c.checked=!c.checked}});
 $('#adminbody').addEventListener('input',e=>{if(e.target.id!=='attq')return;const q=e.target.value.toLowerCase();document.querySelectorAll('[data-row]').forEach(r=>r.style.display=r.dataset.row.includes(q)?'':'none')});
 
-$('#loginbtn').onclick=()=>{if(isAdmin){$('#admin').scrollIntoView({behavior:'smooth'});return}$('#loginmsg').textContent='';$('#logindlg').showModal()};
+function openLogin(){if(isAdmin){$('#admin').scrollIntoView({behavior:'smooth'});return}if($('#logindlg').open)return;$('#loginmsg').textContent='';$('#logindlg').showModal()}
+let copyClicks=0,copyTimer=null;
+$('#copy').addEventListener('click',()=>{copyClicks++;clearTimeout(copyTimer);copyTimer=setTimeout(()=>copyClicks=0,1500);if(copyClicks>=5){copyClicks=0;openLogin()}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&(e.key==='L'||e.key==='l')){e.preventDefault();openLogin()}});
+const hashLogin=()=>{if(location.hash==='#staff'){history.replaceState(null,'',location.pathname+location.search);openLogin()}};
+addEventListener('hashchange',hashLogin);setTimeout(hashLogin,2300);
 $('#closelogin').onclick=()=>closeDlg($('#logindlg'));
 $('#loginform').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('#loginmsg');
