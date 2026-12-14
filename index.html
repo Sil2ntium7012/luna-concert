@@ -196,7 +196,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 <section class="sec" id="refund"><div class="wrap">
   <div class="eb">REFUND POLICY</div>
   <h2>취소 · 환불 규정</h2>
-  <p style="margin:-14px 0 22px;color:var(--mu)">구매한 좌석은 취소할 수 있어요. 취소 시점에 따라 수수료를 뺀 금액을 돌려드려요.</p>
+  <p style="margin:-14px 0 22px;color:var(--mu)">구매한 좌석은 취소할 수 있습니다. 취소 시점에 따라 수수료를 뺀 금액을 돌려드립니다.</p>
   <div class="rf" id="rf"></div>
 </div></section>
 
@@ -233,7 +233,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
   <h2>문의하기</h2>
   <div class="askw">
     <div class="card askf">
-      <p style="margin:0 0 16px;font-size:17px">좌석, 입금, 환불, 공연에 대해 궁금한 점을 남겨 주세요. 운영진이 확인한 뒤 답변드려요.</p>
+      <p style="margin:0 0 16px;font-size:17px">좌석, 입금, 환불, 공연에 대해 궁금한 점을 남겨 주십시오. 운영진이 확인한 뒤 답변드립니다.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" type="button" id="openask">문의 작성하기</button></div>
       <div id="myq"></div>
     </div>
@@ -254,7 +254,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
     </div>
     <label for="qtitle">제목</label><input id="qtitle" required maxlength="80">
     <label for="qbody" style="margin-top:12px">내용</label><textarea id="qbody" rows="6" required maxlength="2000"></textarea>
-    <label class="chk"><input type="checkbox" id="qwant" checked> 답변 결과를 이메일로도 받을게요</label>
+    <label class="chk"><input type="checkbox" id="qwant" checked> 답변 결과를 이메일로도 받겠습니다</label>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px"><button class="btn pri" type="submit">문의 보내기</button><span class="small" id="askmsg"></span></div>
   </form>
 </dialog>
@@ -344,7 +344,7 @@ $('#lgrid').addEventListener('click',e=>{
   const a=LINEUP[+b.dataset.i];
   const today=new Date();today.setHours(0,0,0,0);
   const left=Math.round((new Date(2026,11,a.day)-today)/864e5);
-  $('#dlgbody').innerHTML=`<div class="eb">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았어요.':'곧 이곳에 소개가 올라와요.'}</p>`;
+  $('#dlgbody').innerHTML=`<div class="eb">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
   $('#dlg').showModal();
 });
 
@@ -397,7 +397,7 @@ function drawMap(){
   }
   $('#map').innerHTML=s;
   document.querySelectorAll('#ftabs button').forEach(b=>b.classList.toggle('on',+b.dataset.f===floor));
-  $('#fnote').textContent=f1?'1층 · 점선은 위에 겹쳐 있는 2층':'2층 · 1층 바깥쪽 위에 겹쳐 있어요 (흐린 부분이 1층)';
+  $('#fnote').textContent=f1?'1층 · 점선은 위에 겹쳐 있는 2층':'2층 · 1층 바깥쪽 위에 겹쳐 있습니다 (흐린 부분이 1층)';
 }
 $('#ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){floor=+b.dataset.f;drawMap()}});
 $('#legend').innerHTML=Object.values(Z).map(z=>`<span style="--c:${z.c}">${z.name}</span>`).join('');
@@ -416,7 +416,7 @@ const rpc=(fn,args)=>call('/api/rpc/'+fn,args||{});
 let session=null;try{session=sessionStorage.getItem('luna-admin-s')}catch(e){}
 const now=()=>Date.now();
 let tunnelUrl=null,saleOpen=null,taken=[],genCount=0,my=null,isAdmin=false,adminRows=[],adminInq=[],atab='book';
-const ERR={closed:'지금은 신청을 받지 않아요.',taken:'다른 사람이 먼저 잡은 좌석이에요.',already:'이미 신청한 좌석이 있어요.',expired:'잡아 둔 5분이 지났어요. 좌석을 다시 골라 주세요.',nick:'마크 닉네임은 영문·숫자·_ 3~16자로 적어 주세요.',seat:'없는 좌석이에요.',zone:'신청할 수 없는 구역이에요.',invalid:'입력한 내용을 다시 확인해 주세요.',toomany:'잠시 후 다시 보내 주세요.'};
+const ERR={closed:'지금은 신청을 받지 않습니다.',taken:'다른 사람이 먼저 잡은 좌석입니다.',already:'이미 신청한 좌석이 있습니다.',expired:'잡아 둔 5분이 지났습니다. 좌석을 다시 골라 주십시오.',nick:'마크 닉네임은 영문·숫자·_ 3~16자로 적어 주십시오.',seat:'없는 좌석입니다.',zone:'신청할 수 없는 구역입니다.',invalid:'입력한 내용을 다시 확인해 주십시오.',toomany:'잠시 후 다시 보내 주십시오.'};
 const mineHolding=()=>my&&my.stage==='hold'&&new Date(my.hold_until).getTime()>now();
 const usedCount=z=>taken.filter(t=>t.zone===z).length;
 const seatInfo=(z,s)=>taken.find(t=>t.zone===z&&t.seat===s);
@@ -431,10 +431,10 @@ $('#zlist').addEventListener('click',e=>{const b=e.target.closest('.zl');if(b){s
 
 function banner(){
   const el=$('#salebanner');
-  if(!sb){el.textContent='좌석 신청 준비 중이에요. 좌석도와 가격은 지금도 볼 수 있어요.';return}
-  if(offline){el.textContent='지금은 신청 서버가 잠시 쉬고 있어요. 조금 뒤에 다시 확인해 주세요.';return}
+  if(!sb){el.textContent='좌석 신청 준비 중입니다. 좌석도와 가격은 지금도 볼 수 있습니다.';return}
+  if(offline){el.textContent='지금은 신청 서버가 잠시 쉬고 있습니다. 조금 뒤에 다시 확인해 주십시오.';return}
   if(saleOpen===null){el.textContent='판매 상태를 불러오는 중…';return}
-  el.textContent=saleOpen?'지금 좌석 신청을 받고 있어요. 좌석을 고르면 5분 동안 그 자리가 잡혀요.':'아직 좌석 신청을 받고 있지 않아요. 오픈되면 이곳에서 바로 신청할 수 있어요.';
+  el.textContent=saleOpen?'지금 좌석 신청을 받고 있습니다. 좌석을 고르면 5분 동안 그 자리가 잡힙니다.':'아직 좌석 신청을 받고 있지 않습니다. 오픈되면 이곳에서 바로 신청할 수 있습니다.';
 }
 
 function renderMy(){
@@ -442,12 +442,12 @@ function renderMy(){
   if(!my||my.stage!=='applied'){box.innerHTML=sb?`<div class="small" style="text-align:right"><button class="btn" type="button" id="loadcode" style="min-height:38px;font-size:13px">다른 기기에서 한 신청 불러오기</button></div>`:'';return}
   const z=Z[my.zone],gen=my.zone==='gen';
   const lab=gen?['참가 확정','#8FBBFF']:my.status==='approved'?['승인 완료','#9BE3B0']:['입금 대기','#FFE08A'];
-  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''} <span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div><button class="btn" id="mycancel">신청 취소</button></div>${!gen&&my.status!=='approved'?`<p style="margin:12px 0 0;font-size:15px">인게임에서 <b>LNR_Sil2ntium</b>에게 <b>${won(z.price)}</b>을 보내 주세요. 입금이 확인되면 승인으로 바뀌어요. 페이지를 나가도 신청서는 그대로 남아 있어요.</p>`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요해요.</p></div>`;
+  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''} <span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div><button class="btn" id="mycancel">신청 취소</button></div>${!gen&&my.status!=='approved'?`<p style="margin:12px 0 0;font-size:15px">인게임에서 <b>LNR_Sil2ntium</b>에게 <b>${won(z.price)}</b>을 보내 주십시오. 입금이 확인되면 승인으로 바뀝니다. 페이지를 나가도 신청서는 그대로 남아 있습니다.</p>`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요합니다.</p></div>`;
 }
 $('#mybook').addEventListener('click',async e=>{
   const t=e.target;
   if(t.id==='mycancel'){
-    if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='한 번 더 누르면 취소돼요';return}
+    if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='한 번 더 누르면 취소됩니다';return}
     try{await rpc('cancel_booking',{p_token:token});await refresh()}catch(err){t.textContent='취소 실패, 다시 시도'}
   }
   if(t.id==='loadcode'){
@@ -455,7 +455,7 @@ $('#mybook').addEventListener('click',async e=>{
   }
   if(t.id==='codego'){
     const v=$('#codein').value.trim().toLowerCase();
-    if(!/^[0-9a-f-]{36}$/.test(v)){$('#codein').value='';$('#codein').placeholder='코드 형식이 맞지 않아요';return}
+    if(!/^[0-9a-f-]{36}$/.test(v)){$('#codein').value='';$('#codein').placeholder='코드 형식이 맞지 않습니다';return}
     token=v;store.set('luna-token',v);await refresh();
   }
 });
@@ -466,35 +466,35 @@ function renderPick(){
   const applied=my&&my.stage==='applied';
   let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><div style="font-size:22px;font-weight:700;color:#fff">${z.name}</div><div style="font:600 24px var(--num)">${won(z.price)}</div></div><p class="small" style="margin:4px 0 0">${z.desc}</p>`;
   clearInterval(tick);
-  if(selZone==='inv'){el.innerHTML=h+'<p style="margin:14px 0 0">초청석은 따로 판매하지 않아요. 초대받은 분께 개별로 안내드려요.</p>';return}
-  if(applied){el.innerHTML=h+'<p style="margin:14px 0 0">이미 신청한 좌석이 있어요. 다른 좌석으로 바꾸려면 위의 내 신청서를 먼저 취소해 주세요.</p>';return}
-  if(!sb||!saleOpen){el.innerHTML=h+`<p style="margin:14px 0 0;color:var(--mu)">좌석 신청이 열리면 여기서 고를 수 있어요.</p>`;return}
+  if(selZone==='inv'){el.innerHTML=h+'<p style="margin:14px 0 0">초청석은 따로 판매하지 않습니다. 초대받은 분께 개별로 안내드립니다.</p>';return}
+  if(applied){el.innerHTML=h+'<p style="margin:14px 0 0">이미 신청한 좌석이 있습니다. 다른 좌석으로 바꾸려면 위의 내 신청서를 먼저 취소해 주십시오.</p>';return}
+  if(!sb||!saleOpen){el.innerHTML=h+`<p style="margin:14px 0 0;color:var(--mu)">좌석 신청이 열리면 여기서 고를 수 있습니다.</p>`;return}
   const holding=mineHolding()&&my.zone===selZone;
   if(z.seats){
     const left=z.seats-usedCount(selZone);
-    h+=`<div class="sgrid">${Array.from({length:z.seats},(_,i)=>{const sn=z.pre+(i+1);const me=holding&&my.seat===sn;const t=me?null:seatInfo(selZone,sn);return`<button class="st${me?' sel':''}${t&&t.stage==='hold'?' hold':''}" data-s="${sn}" ${t?'disabled':''} aria-label="${sn}${t?(t.stage==='hold'?' 구매 중':' 판매됨'):''}">${sn}</button>`}).join('')}</div><p class="small" style="margin:0">점선 좌석은 다른 사람이 구매 중이에요. 5분 안에 신청하지 않으면 다시 풀려요. 남은 좌석 ${Math.max(0,left)}석</p>`;
+    h+=`<div class="sgrid">${Array.from({length:z.seats},(_,i)=>{const sn=z.pre+(i+1);const me=holding&&my.seat===sn;const t=me?null:seatInfo(selZone,sn);return`<button class="st${me?' sel':''}${t&&t.stage==='hold'?' hold':''}" data-s="${sn}" ${t?'disabled':''} aria-label="${sn}${t?(t.stage==='hold'?' 구매 중':' 판매됨'):''}">${sn}</button>`}).join('')}</div><p class="small" style="margin:0">점선 좌석은 다른 사람이 구매 중입니다. 5분 안에 신청하지 않으면 다시 풀립니다. 남은 좌석 ${Math.max(0,left)}석</p>`;
   }
   if(holding||selZone==='gen'){
-    h+=`${holding?`<p style="margin:16px 0 0">좌석 <b>${esc(my.seat)}</b>을 잡아 뒀어요. <span class="timer" id="timer"></span> 안에 신청서를 보내 주세요.</p>`:''}
+    h+=`${holding?`<p style="margin:16px 0 0">좌석 <b>${esc(my.seat)}</b>을 잡아 두었습니다. <span class="timer" id="timer"></span> 안에 신청서를 보내 주십시오.</p>`:''}
     <form id="bform"><div class="fg"><div><label for="bn">마크 닉네임 (영문)</label><input id="bn" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" title="영문, 숫자, _ 3~16자"></div><div><label for="bk">한글 닉네임 (있다면)</label><input id="bk" maxlength="20"></div></div>
     <button class="btn pri" type="submit">${selZone==='gen'?'일반석 참가 신청 (무료)':'신청서 보내기'}</button> <span class="small" id="bmsg"></span></form>`;
-  }else if(z.seats)h+=`<p class="small" style="margin:12px 0 0">좌석을 누르면 5분 동안 그 자리가 잡혀요.</p>`;
+  }else if(z.seats)h+=`<p class="small" style="margin:12px 0 0">좌석을 누르면 5분 동안 그 자리가 잡힙니다.</p>`;
   el.innerHTML=h;
   if(holding){const end=new Date(my.hold_until).getTime();const up=()=>{const s=Math.max(0,Math.ceil((end-now())/1000));const t=$('#timer');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tick);refresh()}};up();tick=setInterval(up,1000)}
 }
 $('#pick').addEventListener('click',async e=>{
   const s=e.target.closest('.st');if(!s||s.disabled)return;
   s.disabled=true;
-  try{const r=await rpc('hold_seat',{p_token:token,p_zone:selZone,p_seat:s.dataset.s});if(!r.ok)flash(ERR[r.err]||'다시 시도해 주세요.');await refresh()}catch(err){s.disabled=false;flash('연결이 불안정해요. 다시 시도해 주세요.')}
+  try{const r=await rpc('hold_seat',{p_token:token,p_zone:selZone,p_seat:s.dataset.s});if(!r.ok)flash(ERR[r.err]||'다시 시도해 주십시오.');await refresh()}catch(err){s.disabled=false;flash('연결이 불안정합니다. 다시 시도해 주십시오.')}
 });
 $('#pick').addEventListener('submit',async e=>{
   if(e.target.id!=='bform')return;e.preventDefault();
   const msg=$('#bmsg');msg.textContent='보내는 중…';
   try{
     const r=await rpc('submit_booking',{p_token:token,p_zone:selZone,p_nick:$('#bn').value.trim(),p_kr:$('#bk').value.trim()});
-    if(!r.ok){msg.textContent=ERR[r.err]||'다시 시도해 주세요.';if(r.err==='expired')await refresh();return}
+    if(!r.ok){msg.textContent=ERR[r.err]||'다시 시도해 주십시오.';if(r.err==='expired')await refresh();return}
     await refresh();$('#mybook').scrollIntoView({block:'center',behavior:'smooth'});
-  }catch(err){msg.textContent='저장하지 못했어요. 다시 시도해 주세요.'}
+  }catch(err){msg.textContent='저장하지 못했습니다. 다시 시도해 주십시오.'}
 });
 function flash(t){const b=$('#salebanner');b.textContent=t;setTimeout(banner,4000)}
 
@@ -506,17 +506,17 @@ async function loadMyQ(){
 }
 $('#askform').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('#askmsg');
-  if(!sb){m.textContent='지금은 디스코드나 귓속말로 문의해 주세요.';return}
+  if(!sb){m.textContent='지금은 디스코드나 귓속말로 문의해 주십시오.';return}
   m.textContent='보내는 중…';
   try{
     const r=await rpc('submit_inquiry',{p_token:token,p_cat:$('#qcat').value,p_nick_en:$('#qen').value.trim(),p_nick_kr:$('#qkr').value.trim(),p_title:$('#qtitle').value.trim(),p_body:$('#qbody').value.trim(),p_email:$('#qmail').value.trim(),p_want:$('#qwant').checked});
-    if(!r.ok){m.textContent=ERR[r.err]||'다시 시도해 주세요.';return}
+    if(!r.ok){m.textContent=ERR[r.err]||'다시 시도해 주십시오.';return}
     m.textContent='';['#qtitle','#qbody'].forEach(s=>$(s).value='');$('#askdlg').close();await loadMyQ();$('#myq').scrollIntoView({block:'nearest',behavior:'smooth'});
-  }catch(err){m.textContent='보내지 못했어요. 디스코드나 귓속말로 문의해 주세요.'}
+  }catch(err){m.textContent='보내지 못했습니다. 디스코드나 귓속말로 문의해 주십시오.'}
 });
 $('#openask').onclick=()=>{$('#askmsg').textContent='';$('#askdlg').showModal()};
 $('#closeask').onclick=()=>$('#askdlg').close();
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch(err){b.textContent='직접 복사해 주세요'}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch(err){b.textContent='직접 복사해 주십시오'}});
 
 /* admin */
 async function loadAdmin(){
@@ -531,16 +531,16 @@ function renderAdmin(){
   sec.classList.remove('hide');
   const fmt=t=>new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
   let h=`<div class="sw" style="margin-bottom:18px"><span style="font-weight:700">좌석 신청</span><button class="btn ${saleOpen?'pri':''}" id="toggleSale">${saleOpen?'신청 받는 중 · 끄기':'신청 닫힘 · 켜기'}</button></div>
-  <p class="small" style="margin:-6px 0 16px">PC 서버 바깥 주소 · ${tunnelUrl?`<code>${esc(tunnelUrl)}</code> <button class="btn" type="button" data-copy="${esc(tunnelUrl)}" style="min-height:30px;padding:0 10px;font-size:12px">복사</button>`:'연결 중이거나 꺼져 있어요'}</p>
+  <p class="small" style="margin:-6px 0 16px">PC 서버 바깥 주소 · ${tunnelUrl?`<code>${esc(tunnelUrl)}</code> <button class="btn" type="button" data-copy="${esc(tunnelUrl)}" style="min-height:30px;padding:0 10px;font-size:12px">복사</button>`:'연결 중이거나 꺼져 있습니다'}</p>
   <div class="atabs">${[['book','구매 목록'],['att','인원 체크'],['inq','문의']].map(t=>`<button class="btn ${atab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   if(atab==='book'){
-    h+=`<div class="scroll"><table><thead><tr><th>신청</th><th>닉네임</th><th>좌석</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${adminRows.map(b=>{const z=Z[b.zone];return`<tr><td>${fmt(b.created_at)}</td><td>${esc(b.nick)}${b.kr?'<br><span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(z.name)}${b.seat?' '+esc(b.seat):''}</td><td>${won(z.price)}</td><td>${b.status==='free'?'참가':b.status==='approved'?'승인':'입금 대기'}</td><td><div class="inl" style="flex-wrap:wrap">${b.status==='pending'?`<button class="btn pri" data-ap="${esc(b.id)}">승인</button>`:''}${b.status==='approved'?`<button class="btn" data-un="${esc(b.id)}">대기로</button>`:''}<button class="btn" data-del="${esc(b.id)}">취소</button><input placeholder="새 닉네임" data-nn="${esc(b.id)}" aria-label="양도할 닉네임"><button class="btn" data-tr="${esc(b.id)}">변경</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="small">아직 신청이 없어요.</td></tr>'}</tbody></table></div>`;
+    h+=`<div class="scroll"><table><thead><tr><th>신청</th><th>닉네임</th><th>좌석</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${adminRows.map(b=>{const z=Z[b.zone];return`<tr><td>${fmt(b.created_at)}</td><td>${esc(b.nick)}${b.kr?'<br><span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(z.name)}${b.seat?' '+esc(b.seat):''}</td><td>${won(z.price)}</td><td>${b.status==='free'?'참가':b.status==='approved'?'승인':'입금 대기'}</td><td><div class="inl" style="flex-wrap:wrap">${b.status==='pending'?`<button class="btn pri" data-ap="${esc(b.id)}">승인</button>`:''}${b.status==='approved'?`<button class="btn" data-un="${esc(b.id)}">대기로</button>`:''}<button class="btn" data-del="${esc(b.id)}">취소</button><input placeholder="새 닉네임" data-nn="${esc(b.id)}" aria-label="양도할 닉네임"><button class="btn" data-tr="${esc(b.id)}">변경</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="small">아직 신청이 없습니다.</td></tr>'}</tbody></table></div>`;
   }else if(atab==='att'){
     const list=adminRows.filter(b=>b.status!=='pending');
     const n=list.filter(b=>b.attended).length;
-    h+=`<div class="sw" style="margin-bottom:12px"><span class="cnt">${n} / ${list.length}</span><span class="small">입장 완료</span><input id="attq" placeholder="닉네임 검색" style="max-width:240px"></div><div class="scroll"><table><thead><tr><th>입장</th><th>닉네임</th><th>좌석</th></tr></thead><tbody>${list.map(b=>`<tr data-row="${esc((b.nick+' '+(b.kr||'')).toLowerCase())}"><td><label class="chk" style="margin:0"><input type="checkbox" data-att="${esc(b.id)}" ${b.attended?'checked':''}> ${b.attended?'왔음':'아직'}</label></td><td>${esc(b.nick)} ${b.kr?'<span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(Z[b.zone].name)}${b.seat?' '+esc(b.seat):''}</td></tr>`).join('')||'<tr><td colspan="3" class="small">확정된 인원이 없어요.</td></tr>'}</tbody></table></div>`;
+    h+=`<div class="sw" style="margin-bottom:12px"><span class="cnt">${n} / ${list.length}</span><span class="small">입장 완료</span><input id="attq" placeholder="닉네임 검색" style="max-width:240px"></div><div class="scroll"><table><thead><tr><th>입장</th><th>닉네임</th><th>좌석</th></tr></thead><tbody>${list.map(b=>`<tr data-row="${esc((b.nick+' '+(b.kr||'')).toLowerCase())}"><td><label class="chk" style="margin:0"><input type="checkbox" data-att="${esc(b.id)}" ${b.attended?'checked':''}> ${b.attended?'왔음':'아직'}</label></td><td>${esc(b.nick)} ${b.kr?'<span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(Z[b.zone].name)}${b.seat?' '+esc(b.seat):''}</td></tr>`).join('')||'<tr><td colspan="3" class="small">확정된 인원이 없습니다.</td></tr>'}</tbody></table></div>`;
   }else{
-    h+=adminInq.map(q=>`<div class="qi"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>[${esc(q.cat)}] ${esc(q.title)}</b><span class="small">${fmt(q.created_at)}</span></div><div class="small">${esc(q.nick_en)}${q.nick_kr?' / '+esc(q.nick_kr):''} · ${esc(q.email)} <button class="btn" type="button" data-copy="${esc(q.email)}" style="min-height:30px;padding:0 10px;font-size:12px">메일 복사</button> · 이메일 회신 ${q.want_email?'원함':'원하지 않음'}</div><p style="white-space:pre-wrap;margin:10px 0">${esc(q.body)}</p><textarea rows="3" data-rp="${esc(q.id)}" placeholder="답변 작성">${esc(q.reply||'')}</textarea><button class="btn pri" style="margin-top:8px" data-rs="${esc(q.id)}">답변 저장</button></div>`).join('')||'<p class="small">문의가 없어요.</p>';
+    h+=adminInq.map(q=>`<div class="qi"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>[${esc(q.cat)}] ${esc(q.title)}</b><span class="small">${fmt(q.created_at)}</span></div><div class="small">${esc(q.nick_en)}${q.nick_kr?' / '+esc(q.nick_kr):''} · ${esc(q.email)} <button class="btn" type="button" data-copy="${esc(q.email)}" style="min-height:30px;padding:0 10px;font-size:12px">메일 복사</button> · 이메일 회신 ${q.want_email?'원함':'원하지 않음'}</div><p style="white-space:pre-wrap;margin:10px 0">${esc(q.body)}</p><textarea rows="3" data-rp="${esc(q.id)}" placeholder="답변 작성">${esc(q.reply||'')}</textarea><button class="btn pri" style="margin-top:8px" data-rs="${esc(q.id)}">답변 저장</button></div>`).join('')||'<p class="small">문의가 없습니다.</p>';
   }
   $('#adminbody').innerHTML=h;
 }
@@ -565,10 +565,10 @@ $('#loginbtn').onclick=()=>{if(isAdmin){$('#admin').scrollIntoView({behavior:'sm
 $('#closelogin').onclick=()=>$('#logindlg').close();
 $('#loginform').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('#loginmsg');
-  if(!sb){m.textContent='서버에 연결되어 있지 않아요.';return}
+  if(!sb){m.textContent='서버에 연결되어 있지 않습니다.';return}
   m.textContent='로그인 중…';
   try{const r=await call('/api/admin/login',{password:$('#apass').value});session=r.session;try{sessionStorage.setItem('luna-admin-s',session)}catch(e){}}
-  catch(err){m.textContent=err.status===429?'잠시 후 다시 시도해 주세요.':'비밀번호가 맞지 않아요.';return}
+  catch(err){m.textContent=err.status===429?'잠시 후 다시 시도해 주십시오.':'비밀번호가 맞지 않습니다.';return}
   $('#apass').value='';$('#logindlg').close();await enterAdmin(true);
 });
 async function enterAdmin(scroll){isAdmin=true;await loadAdmin();if(isAdmin&&scroll)$('#admin').scrollIntoView({behavior:'smooth'})}
