@@ -32,6 +32,18 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius
 label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
 .hide{display:none!important}
 .small{font-size:13px;color:var(--mu)}
+dialog[open]{animation:dlgIn .32s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:bdIn .32s ease}
+dialog.closing{animation:dlgOut .2s ease forwards}
+dialog.closing::backdrop{animation:bdOut .2s ease forwards}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.95)}}
+@keyframes dlgOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes bdIn{from{opacity:0}}@keyframes bdOut{to{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.swap{animation:fadeUp .35s cubic-bezier(.2,.8,.2,1)}
+.btn{transition:background-color .25s,color .25s,border-color .25s,transform .15s,box-shadow .25s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(150,140,255,.22)}
+.btn:active:not(:disabled){transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -73,7 +85,8 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 </div></nav>
 
 <style>
-#top{position:relative;overflow:hidden}
+#top{position:relative;overflow:visible}
+.hbgw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hbg{position:absolute;inset:-60px -60px 0;background:url(poster.jpg) center 30%/cover;filter:blur(40px) saturate(1.2) brightness(1.25);opacity:.6;-webkit-mask-image:linear-gradient(#000 45%,transparent 92%);mask-image:linear-gradient(#000 45%,transparent 92%)}
 .hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,33,88,.15),rgba(30,33,88,.3) 60%,transparent)}
 .hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:64px 20px 40px}
@@ -87,7 +100,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .hpos img{width:100%;max-width:400px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border:1px solid #4D53A6;box-shadow:0 30px 90px rgba(120,100,255,.35)}
 </style>
 <header id="top">
-  <div class="hbg" aria-hidden="true"></div><div class="hshade" aria-hidden="true"></div>
+  <div class="hbgw" aria-hidden="true"><div class="hbg"></div><div class="hshade"></div></div>
   <div class="wrap hero">
     <div class="htxt">
       <div class="eb">LUNA ENTERTAINMENT PRESENTS</div>
@@ -144,7 +157,10 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .seatwrap{display:flex;flex-wrap:wrap;gap:24px}
 .mapbox{flex:3 1 520px;padding:18px}
 .mapbox svg{width:100%;height:auto;display:block}
-.zone{cursor:pointer;transition:opacity .2s}
+.zone{cursor:pointer;fill-opacity:.7;stroke:#1E2158;stroke-width:1.5;transition:fill-opacity .3s,stroke .3s,stroke-width .3s,opacity .2s}
+.zone.on{fill-opacity:1;stroke:#fff;stroke-width:3}
+#map .fl{animation:mapIn .4s ease}
+@keyframes mapIn{from{opacity:0}}
 .zone:hover{opacity:.85}
 .zone.off{cursor:default}
 .ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 4px 12px}
@@ -153,14 +169,17 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mu);padding:8px 6px 0}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
 .side{flex:2 1 340px;display:flex;flex-direction:column;gap:14px}
-.zl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);cursor:pointer;text-align:left;width:100%}
+.zl{transition:background-color .25s,border-color .25s,transform .2s;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:var(--sf);border:1px solid var(--ln);cursor:pointer;text-align:left;width:100%}
+.zl:hover{transform:translateX(3px)}
 .zl.on{border-color:var(--c);background:var(--sf2)}
 .zl .nm{font-weight:700;color:#fff}.zl .nm::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--c)}
 .zl .pr{font:600 20px var(--num);color:#fff;white-space:nowrap}
 .zl .lf{font-size:13px;color:var(--mu)}
 .panel{padding:22px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:14px 0}
-.st{min-height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer;font-size:14px}
+.st{transition:background-color .2s,color .2s,border-color .2s,transform .15s;min-height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer;font-size:14px}
+.st:hover:not(:disabled){border-color:var(--lav)}
+.st:active:not(:disabled){transform:scale(.94)}
 .st.sel{background:var(--lav);color:var(--bg);border-color:var(--lav);font-weight:700}
 .st:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .st.hold{opacity:.5;border-style:dashed}
@@ -295,7 +314,7 @@ dialog::backdrop{background:rgba(5,6,20,.7)}
 <input type="text" autocomplete="username" value="admin" hidden>
 <label for="apass">운영자 비밀번호</label><input id="apass" type="password" autocomplete="current-password" required>
 <div style="display:flex;gap:10px;margin-top:20px"><button class="btn pri" type="submit" style="flex:1">로그인</button><button class="btn" type="button" id="closelogin">닫기</button></div><p class="small" id="loginmsg" style="margin:12px 0 0"></p></form></dialog>
-<dialog id="dlg"><div id="dlgbody"></div><form method="dialog" style="margin-top:22px"><button class="btn pri" style="width:100%">닫기</button></form></dialog>
+<dialog id="dlg"><div id="dlgbody"></div><button class="btn pri" type="button" id="dlgclose" style="width:100%;margin-top:22px">닫기</button></dialog>
 
 <script src="config.js"></script>
 <script>
@@ -331,6 +350,10 @@ const SHOW=new Date(2026,11,27,20,0);
   $('#dday').textContent=d>0?'D-'+d:d===0?'D-DAY':'THANK YOU';
 }
 
+/* dialogs */
+function closeDlg(d){if(!d.open||d.classList.contains('closing'))return;d.classList.add('closing');const done=()=>{d.classList.remove('closing');d.close()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)done();else d.addEventListener('animationend',done,{once:true})}
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDlg(d)});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg(d)}})});
+$('#dlgclose').onclick=()=>closeDlg($('#dlg'));
 /* lineup */
 const LINEUP=[
   {no:'01',label:'LINEUP 01',q:'?',day:19},
@@ -344,7 +367,7 @@ $('#lgrid').addEventListener('click',e=>{
   const a=LINEUP[+b.dataset.i];
   const today=new Date();today.setHours(0,0,0,0);
   const left=Math.round((new Date(2026,11,a.day)-today)/864e5);
-  $('#dlgbody').innerHTML=`<div class="eb">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
+  $('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
   $('#dlg').showModal();
 });
 
@@ -378,9 +401,12 @@ const sector=(r0,r1,a0,a1)=>{const p=[],n=24;for(let i=0;i<=n;i++)p.push(pt(r1,a
 let selZone='prem',floor=1;
 function zp(z,r0,r1,a0,a1,lb){
   const zz=Z[z],on=z===selZone,m=pt((r0+r1)/2,(a0+a1)/2);
-  return`<path class="zone${z==='inv'?' off':''}" data-z="${z}" d="${sector(r0,r1,a0,a1)}" fill="${zz.c}" fill-opacity="${on?1:.7}" stroke="${on?'#fff':'#1E2158'}" stroke-width="${on?3:1.5}"><title>${zz.name}</title></path>`+(lb?`<text x="${m[0].toFixed(0)}" y="${(m[1]+6).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2158" pointer-events="none">${lb}</text>`:'');
+  return`<path class="zone${z==='inv'?' off':''}${on?' on':''}" data-z="${z}" d="${sector(r0,r1,a0,a1)}" fill="${zz.c}"><title>${zz.name}</title></path>`+(lb?`<text x="${m[0].toFixed(0)}" y="${(m[1]+6).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2158" pointer-events="none">${lb}</text>`:'');
 }
+let lastFloor=null;
 function drawMap(){
+  if(lastFloor===floor&&$('#map').childElementCount){document.querySelectorAll('#map .zone').forEach(p=>p.classList.toggle('on',p.dataset.z===selZone));return}
+  const anim=lastFloor!==null;lastFloor=floor;
   const f1=floor===1;
   let s=`<ellipse cx="${CX}" cy="${CY}" rx="${RX+8}" ry="${RY+8}" fill="#2E3378" stroke="#8C92E0" stroke-width="6"/>`;
   {const FY=160,a0=180+Math.asin((CY-FY)/RY)*180/Math.PI,a1=360-Math.asin((CY-FY)/RY)*180/Math.PI,pts=[];for(let i=0;i<=40;i++)pts.push(pt(1,a0+(a1-a0)*i/40));
@@ -390,10 +416,10 @@ function drawMap(){
   let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.47,.585,68,112,'PREMIUM');
   let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
   if(f1){
-    s+=`<g>${g1}</g>`;
+    s+=`<g class="${anim?'fl':''}">${g1}</g>`;
     s+=S2.map(r=>`<path d="${sector(.78,1,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
   }else{
-    s+=`<g opacity=".22" pointer-events="none">${g1}</g><g>${g2}</g>`;
+    s+=`<g opacity=".22" pointer-events="none">${g1}</g><g class="${anim?'fl':''}">${g2}</g>`;
   }
   $('#map').innerHTML=s;
   document.querySelectorAll('#ftabs button').forEach(b=>b.classList.toggle('on',+b.dataset.f===floor));
@@ -460,9 +486,11 @@ $('#mybook').addEventListener('click',async e=>{
   }
 });
 
-let tick=null;
+let tick=null,lastPick=null;
+const swap=el=>{el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')};
 function renderPick(){
   const el=$('#pick'),z=Z[selZone];
+  if(lastPick!==null&&lastPick!==selZone)swap(el);lastPick=selZone;
   const applied=my&&my.stage==='applied';
   let h=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><div style="font-size:22px;font-weight:700;color:#fff">${z.name}</div><div style="font:600 24px var(--num)">${won(z.price)}</div></div><p class="small" style="margin:4px 0 0">${z.desc}</p>`;
   clearInterval(tick);
@@ -511,11 +539,11 @@ $('#askform').addEventListener('submit',async e=>{
   try{
     const r=await rpc('submit_inquiry',{p_token:token,p_cat:$('#qcat').value,p_nick_en:$('#qen').value.trim(),p_nick_kr:$('#qkr').value.trim(),p_title:$('#qtitle').value.trim(),p_body:$('#qbody').value.trim(),p_email:$('#qmail').value.trim(),p_want:$('#qwant').checked});
     if(!r.ok){m.textContent=ERR[r.err]||'다시 시도해 주십시오.';return}
-    m.textContent='';['#qtitle','#qbody'].forEach(s=>$(s).value='');$('#askdlg').close();await loadMyQ();$('#myq').scrollIntoView({block:'nearest',behavior:'smooth'});
+    m.textContent='';['#qtitle','#qbody'].forEach(s=>$(s).value='');closeDlg($('#askdlg'));await loadMyQ();$('#myq').scrollIntoView({block:'nearest',behavior:'smooth'});
   }catch(err){m.textContent='보내지 못했습니다. 디스코드나 귓속말로 문의해 주십시오.'}
 });
 $('#openask').onclick=()=>{$('#askmsg').textContent='';$('#askdlg').showModal()};
-$('#closeask').onclick=()=>$('#askdlg').close();
+$('#closeask').onclick=()=>closeDlg($('#askdlg'));
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch(err){b.textContent='직접 복사해 주십시오'}});
 
 /* admin */
@@ -549,7 +577,7 @@ $('#adminbody').addEventListener('click',async e=>{
   const bk=(id,action,value)=>call('/api/admin/booking',{id,action,value},session);
   try{
     if(t.id==='toggleSale')await call('/api/admin/sale',{open:!saleOpen},session);
-    else if(d.tab){atab=d.tab;renderAdmin();return}
+    else if(d.tab){atab=d.tab;renderAdmin();swap($('#adminbody'));return}
     else if(d.ap)await bk(d.ap,'approve');
     else if(d.un)await bk(d.un,'pending');
     else if(d.del){if(d.sure!=='1'){d.sure='1';t.textContent='한 번 더';return}await bk(d.del,'delete')}
@@ -562,14 +590,14 @@ $('#adminbody').addEventListener('change',async e=>{const c=e.target.closest('[d
 $('#adminbody').addEventListener('input',e=>{if(e.target.id!=='attq')return;const q=e.target.value.toLowerCase();document.querySelectorAll('[data-row]').forEach(r=>r.style.display=r.dataset.row.includes(q)?'':'none')});
 
 $('#loginbtn').onclick=()=>{if(isAdmin){$('#admin').scrollIntoView({behavior:'smooth'});return}$('#loginmsg').textContent='';$('#logindlg').showModal()};
-$('#closelogin').onclick=()=>$('#logindlg').close();
+$('#closelogin').onclick=()=>closeDlg($('#logindlg'));
 $('#loginform').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('#loginmsg');
   if(!sb){m.textContent='서버에 연결되어 있지 않습니다.';return}
   m.textContent='로그인 중…';
   try{const r=await call('/api/admin/login',{password:$('#apass').value});session=r.session;try{sessionStorage.setItem('luna-admin-s',session)}catch(e){}}
   catch(err){m.textContent=err.status===429?'잠시 후 다시 시도해 주십시오.':'비밀번호가 맞지 않습니다.';return}
-  $('#apass').value='';$('#logindlg').close();await enterAdmin(true);
+  $('#apass').value='';closeDlg($('#logindlg'));await enterAdmin(true);
 });
 async function enterAdmin(scroll){isAdmin=true;await loadAdmin();if(isAdmin&&scroll)$('#admin').scrollIntoView({behavior:'smooth'})}
 function logout(){isAdmin=false;session=null;try{sessionStorage.removeItem('luna-admin-s')}catch(e){}renderAdmin()}
