@@ -177,7 +177,12 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .duo{position:absolute;inset:0;pointer-events:none}
 .duo canvas{position:absolute;top:6%;width:66.6%!important;height:100%!important;filter:saturate(1.18) contrast(1.06)}.duo canvas:first-child{left:-9%}.duo canvas:last-child{right:-9%}
 .duobig canvas{position:absolute;bottom:0;width:60%!important;height:100%!important}.duobig canvas:first-child{left:0}.duobig canvas:last-child{right:0}
-.duobig{background:radial-gradient(ellipse at 50% 30%,rgba(140,128,255,.25),transparent 70%)}
+.duobig{border-radius:18px;overflow:hidden;background:
+ radial-gradient(ellipse 46% 9% at 50% 93%,rgba(255,200,240,.55),transparent 70%),
+ conic-gradient(from 180deg at 50% -10%,transparent 160deg,rgba(255,220,250,.22) 172deg,rgba(255,255,255,.32) 180deg,rgba(255,220,250,.22) 188deg,transparent 200deg),
+ radial-gradient(ellipse 80% 70% at 50% 40%,#5C55C9,#2C2C7A 60%,#1E2158);box-shadow:inset 0 0 0 1px rgba(201,194,255,.35)}
+.duobig::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 82% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 70% 30%,#fff,transparent),radial-gradient(1px 1px at 25% 45%,#fff,transparent),radial-gradient(1.4px 1.4px at 90% 55%,#fff,transparent),radial-gradient(1px 1px at 8% 70%,#fff,transparent),radial-gradient(1.3px 1.3px at 40% 10%,#fff,transparent);opacity:.8;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.35}}
 .duo img{position:absolute;bottom:0;height:92%}.duo img:first-child{left:8%}.duo img:last-child{right:8%}
 .lc.mc .o .mcq{font:600 calc(var(--o)*.26) var(--num);color:var(--sky);opacity:.0}
 .duobig{position:relative;height:300px;margin:6px 0 10px}
@@ -505,15 +510,15 @@ $('#lgrid').addEventListener('click',e=>{
 });
 
 /* MC skins (skinview3d) */
-const MCS=[{name:'nuburi8711',pose:'cross',ry:.28},{name:'m00myoung',pose:'wave',ry:-.28}];
+const MCS=[{name:'nuburi8711',pose:'up',ry:.28},{name:'m00myoung',pose:'wave',ry:-.28}];
 const skinUrls=n=>[`https://mc-heads.net/skin/${n}`,`https://minotar.net/skin/${n}`];
 let sv3=null;
 const loadSV=()=>sv3||(sv3=new Promise((ok,no)=>{if(window.skinview3d)return ok();const sc=document.createElement('script');sc.src='lib/skinview3d.bundle.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
 function pose(p,kind,t){
   const s=p.skin,b=Math.sin(t*2)*.05;
   s.leftLeg.rotation.z=-.12;s.rightLeg.rotation.z=.12;s.leftLeg.rotation.x=s.rightLeg.rotation.x=0;
-  if(kind==='cross'){s.rightArm.rotation.x=-1.0;s.rightArm.rotation.z=.62;s.leftArm.rotation.x=-1.0;s.leftArm.rotation.z=-.62;s.head.rotation.y=.12+b;s.head.rotation.x=-.08;s.body.rotation.y=0}
-  else{s.leftArm.rotation.x=-.15;s.leftArm.rotation.z=2.55+Math.sin(t*4)*.2;s.rightArm.rotation.x=.1;s.rightArm.rotation.z=.45+b*.5;s.head.rotation.y=-.12;s.head.rotation.z=-.05}
+  if(kind==='up'){s.rightArm.rotation.x=-2.65+b;s.rightArm.rotation.z=.14;s.leftArm.rotation.x=.05;s.leftArm.rotation.z=-.28;s.head.rotation.y=.1;s.head.rotation.x=-.05}
+  else{s.leftArm.rotation.x=-.05;s.leftArm.rotation.z=2.05+Math.sin(t*4)*.12;s.rightArm.rotation.x=.05;s.rightArm.rotation.z=.28;s.head.rotation.y=-.1;s.head.rotation.z=-.04}
   p.position.y=Math.sin(t*1.6)*.18;
 }
 async function renderDuo(box,big){
