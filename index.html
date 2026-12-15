@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LUNA ENT">
 <meta property="og:title" content="☾ LUNA CONCERT : THE MOONLIGHT STAGE">
-<meta property="og:description" content="12월 27일 일요일 오후 8시, 너굴마을 루나섬에서 열리는 루나 엔터테인먼트 연말 콘서트입니다. 라인업은 12월 19일부터 순차 공개됩니다.">
+<meta property="og:description" content="12월 27일 일요일 오후 8시, 너굴마을 루나섬에서 열리는 루나 엔터테인먼트 연말 콘서트입니다. 라인업은 12월 20일부터 순차 공개됩니다.">
 <meta property="og:url" content="https://sil2ntium7012.github.io/luna-concert/">
 <meta property="og:image" content="https://sil2ntium7012.github.io/luna-concert/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -492,10 +492,10 @@ $('#dlgclose').onclick=()=>closeDlg($('#dlg'));
 /* lineup */
 const LINEUP=[
   {no:'MC',label:'MC',q:'',day:null,mc:true,names:'강하 · 무명'},
-  {no:'01',label:'LINEUP 01',q:'?',day:19},
+  {no:'01',label:'LINEUP 01',q:'?',day:20},
   {no:'02',label:'LINEUP 02',q:'?',day:21},
-  {no:'03',label:'LINEUP 03',q:'?',day:23},
-  {no:'04',label:'LINEUP 04',q:'?',day:25}
+  {no:'03',label:'LINEUP 03',q:'?',day:22},
+  {no:'04',label:'LINEUP 04',q:'?',day:23}
 ];
 $('#lgrid').innerHTML=LINEUP.map((a,i)=>a.mc?`<button class="lc mc" data-i="${i}" aria-label="MC 강하, 무명"><div class="o"><div class="mcbg"></div><div class="duo" id="duo"></div></div><div><div class="n">MC</div><div class="d">${a.names}<small>진행</small></div></div></button>`:`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`).join('');
 $('#lgrid').addEventListener('click',e=>{
