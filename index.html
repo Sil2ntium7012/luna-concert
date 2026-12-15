@@ -526,16 +526,16 @@ function pose(p,kind,t){
 async function renderDuo(box,big){
   if(!box||box.dataset.done)return;box.dataset.done='1';
   try{await loadSV()}catch(e){box.innerHTML=MCS.map(m=>`<img alt="" src="https://mc-heads.net/body/${m.name}/240">`).join('');return}
-  const W=big?220:120,H=big?300:180;
+  const W=big?Math.max(160,Math.round(box.clientWidth*.6)):120,H=big?(box.clientHeight||300):180;
   for(const m of MCS){
     const c=document.createElement('canvas');box.appendChild(c);
     let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.78:1.4,fov:big?36:24,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
     v.controls.enableRotate=false;v.controls.enableZoom=false;v.controls.enablePan=false;
-    v.globalLight.intensity=2.7;v.cameraLight.intensity=.55;
-    const key=v.cameraLight.clone();key.intensity=.9;key.position.set(m.ry>0?-30:30,40,40);v.scene.add(key);
+    v.globalLight.intensity=big?1.25:2.7;v.cameraLight.intensity=big?.35:.55;
+    const key=v.cameraLight.clone();key.intensity=big?2.6:.9;key.position.set(m.ry>0?-45:45,35,30);v.scene.add(key);
     const rim=v.cameraLight.clone();rim.color.set(0xd8b8ff);rim.intensity=1.2;rim.position.set(m.ry>0?-40:40,20,-40);v.scene.add(rim);
     if(!big){v.controls.target.set(0,9,0);v.camera.position.y+=9;v.controls.update()}
-    v.playerObject.rotation.y=m.ry;
+    v.playerObject.rotation.y=big?m.ry*1.6:m.ry;
     let ok=false;for(const u of skinUrls(m.name)){try{await v.loadSkin(u);ok=true;break}catch(e){}}
     if(!ok)try{await v.loadSkin(`https://mc-heads.net/skin/MHF_Steve`)}catch(e){}
     v.animation=new skinview3d.FunctionAnimation((p,prog)=>pose(p,m.pose,prog));
