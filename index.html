@@ -77,6 +77,25 @@ dialog.closing::backdrop{animation:bdOut .2s ease forwards}
 </style>
 </head>
 <body>
+<style>
+#gate{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(900px 600px at 50% 40%,#262a6e,#0c0d2a 75%);color:#EDEAFF;text-align:center;padding:20px;transition:opacity .9s}
+#gate.out{opacity:0;pointer-events:none}
+#gate .gm{width:64px;height:64px;border-radius:50%;box-shadow:inset -16px 7px 0 0 #FFD877;transform:rotate(-20deg);filter:drop-shadow(0 0 18px rgba(255,216,119,.45))}
+#gate .gt{font:500 clamp(20px,3.2vw,30px) 'Outfit','Pretendard Variable',sans-serif;letter-spacing:.12em}
+#gate .gc{font:500 clamp(28px,5vw,46px) 'Outfit',sans-serif;letter-spacing:.08em;color:#C9C2FF;font-variant-numeric:tabular-nums}
+#gate .gs{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 78% 30%,#fff9,transparent),radial-gradient(1.4px 1.4px at 34% 72%,#fff7,transparent),radial-gradient(1px 1px at 62% 12%,#fff8,transparent),radial-gradient(1.2px 1.2px at 88% 80%,#fff6,transparent),radial-gradient(1px 1px at 22% 48%,#fff7,transparent),radial-gradient(1px 1px at 54% 58%,#fff5,transparent),radial-gradient(1.3px 1.3px at 92% 52%,#fff7,transparent)}
+html.gated,html.gated body{overflow:hidden}
+</style>
+<div id="gate" hidden><div class="gs"></div><div class="gm" aria-hidden="true"></div><div class="gt">[ʟᴜɴᴀ] ᴄᴏᴍɪɴɢ ꜱᴏᴏɴ — 12.18 00:00 ᴋꜱᴛ</div><div class="gc" id="gcount"></div></div>
+<script>
+(()=>{const REVEAL=Date.parse('2026-12-18T00:00:00+09:00');let pv=false;try{pv=localStorage.getItem('luna-preview')==='1'}catch(e){}
+  const g=document.getElementById('gate');if(pv||Date.now()>=REVEAL)return;
+  g.hidden=false;document.documentElement.classList.add('gated');
+  const open=()=>{clearInterval(iv);g.classList.add('out');document.documentElement.classList.remove('gated');setTimeout(()=>g.remove(),1000)};
+  window.lunaUngate=()=>{try{localStorage.setItem('luna-preview','1')}catch(e){}open()};
+  const tick=()=>{const d=REVEAL-Date.now();if(d<=0){open();return}const el=document.getElementById('gcount');if(!el)return;const s=Math.floor(d/1000),p=n=>String(n).padStart(2,'0');el.textContent=(s>=86400?Math.floor(s/86400)+'D ':'')+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)};
+  let iv=0;tick();iv=setInterval(tick,1000);})();
+</script>
 
 <style>
 #intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
@@ -646,13 +665,12 @@ const Z={
   prem:{name:'프리미엄석',price:80000000,seats:5,pre:'P',c:'#FFE08A',desc:'1층 가운데 구역 맨 앞 · 런웨이 바로 옆'},
   vip1:{name:'VIP석 · 1층',price:20000000,seats:20,pre:'A',c:'#C9C2FF',desc:'1층 가운데 구역'},
   vip2:{name:'VIP석 · 2층',price:30000000,seats:10,pre:'B',c:'#9E92F5',desc:'2층 가운데 구역 · 무대 전체가 한눈에'},
-  test:{name:'테스트석',price:10000,seats:1,pre:'T',c:'#9BE3B0',desc:'결제 테스트용 좌석 (좌석도에는 없음)'},
   gen:{name:'일반석',price:0,seats:0,c:'#8FBBFF',desc:'1층 좌우 4개 구역 · 자유석'},
   inv:{name:'초청석',price:null,seats:0,c:'#7479C2',desc:'2층 좌우 구역 · 초대받은 분만 입장'}
 };
 const S1=[['gen',166,210,'1층 A'],['gen',117,161,'1층 B'],['vip1',68,112,'VIP'],['gen',19,63,'1층 D'],['gen',-30,14,'1층 E']];
 const S2=[['inv',-30,22,'초청'],['inv',22,68,'초청'],['vip2',68,112,'VIP'],['inv',112,158,'초청'],['inv',158,210,'초청']];
-const FL={prem:1,vip1:1,gen:1,vip2:2,inv:2,test:1};
+const FL={prem:1,vip1:1,gen:1,vip2:2,inv:2};
 const CX=500,CY=300,RX=470,RY=258;
 const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
 const sector=(r0,r1,a0,a1)=>{const p=[],n=24;for(let i=0;i<=n;i++)p.push(pt(r1,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)p.push(pt(r0,a0+(a1-a0)*i/n));return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'};
@@ -906,7 +924,7 @@ $('#loginform').addEventListener('submit',async e=>{
   catch(err){m.textContent=err.status===429?'로그인 시도가 너무 많습니다. 10분 뒤 다시 시도해 주십시오.':err.status===401?'비밀번호가 맞지 않습니다.':'서버에 연결하지 못했습니다. 잠시 후 새로고침해 주십시오.';return}
   $('#apass').value='';closeDlg($('#logindlg'));await enterAdmin(true);
 });
-async function enterAdmin(scroll){isAdmin=true;await loadAdmin();if(isAdmin&&scroll)$('#admin').scrollIntoView({behavior:'smooth'})}
+async function enterAdmin(scroll){isAdmin=true;if(window.lunaUngate)window.lunaUngate();await loadAdmin();if(isAdmin&&scroll)$('#admin').scrollIntoView({behavior:'smooth'})}
 function logout(){isAdmin=false;session=null;try{sessionStorage.removeItem('luna-admin-s')}catch(e){}renderAdmin()}
 $('#logout').onclick=()=>{logout();scrollTo({top:0})};
 
