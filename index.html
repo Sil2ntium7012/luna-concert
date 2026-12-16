@@ -560,7 +560,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','u','p']
       else{v=0;const tg=Math.round(a/180)*180,back=Math.round(tg/180)%2!==0;
         a+=(tg-a)*Math.min(1,.1*dt);
         if(back&&t-idleT>4000)go(t,180*dir,1100);
-        else if(!back&&!RM&&t-idleT>9000){dir=1;go(t,360,2000)}}
+        else if(!back&&!RM&&t-idleT>30000){dir=1;go(t,360,2000)}}
     }
     wf+=((drag||spin||Math.abs(v)>.25?0:1)-wf)*Math.min(1,.05*dt);
     const w=RM?0:Math.sin(t/9000*2*Math.PI)*9*wf;
