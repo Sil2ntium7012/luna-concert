@@ -204,6 +204,10 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .tthead .pill{font:600 22px var(--num);padding:8px 24px}
 .cols{display:flex;flex-wrap:wrap;gap:36px}
 .col{flex:1 1 360px;border-left:2px solid #4D53A6;padding-left:18px;display:flex;flex-direction:column;gap:16px}
+.part{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid #4D53A6;margin-bottom:4px}
+.part .pe{font:600 13px var(--num);letter-spacing:.25em;color:var(--mu)}
+.part b{font:700 26px 'Pretendard Variable','Pretendard',sans-serif;color:#fff}
+.part .pt{margin-left:auto;font:500 15px var(--num);color:var(--lav)}
 .row{display:flex;gap:16px}
 .row .t{width:58px;flex:none;font:600 17px var(--num);padding-top:10px}
 .blk{flex:1;border-radius:6px;padding:12px 16px;color:var(--bg);display:flex;justify-content:space-between;gap:10px}
@@ -551,7 +555,8 @@ duoIO.observe($('#lgrid'));
     [['19:30','DOOR OPEN','입장 시작','','#5A60AE',44],['20:00','OPENING','오프닝 · MC 강하, 무명','10 min',S,54],['20:10','LINEUP 01','?','20 min',L,84],['20:35','LINEUP 02','?','20 min',V,84]],
     [['21:00','EVENT','이벤트','15 min',S,66],['21:15','LINEUP 03','?','20 min',L,84],['21:40','LINEUP 04','?','20 min',V,84],['22:00','CLOSING','공연 폐막식','',G,54]]
   ];
-  $('#tt').innerHTML=cols.map(c=>`<div class="col">${c.map(r=>`<div class="row"><div class="t">${r[0]}</div><div class="blk" style="background:${r[4]};min-height:${r[5]}px${(r[4]==='#5A60AE'||r[4]==='#3E4494')?';color:#fff':''}"><div><b>${r[1]}</b><div style="font-size:14px">${r[2]}</div></div><i>${r[3]}</i></div></div>`).join('')}</div>`).join('');
+  const PARTS=[['PART 1','1부','20:00 – 20:55'],['PART 2','2부','21:00 – 22:00']];
+  $('#tt').innerHTML=cols.map((c,ci)=>`<div class="col"><div class="part"><span class="pe">${PARTS[ci][0]}</span><b>${PARTS[ci][1]}</b><span class="pt">${PARTS[ci][2]}</span></div>${c.map(r=>`<div class="row"><div class="t">${r[0]}</div><div class="blk" style="background:${r[4]};min-height:${r[5]}px${(r[4]==='#5A60AE'||r[4]==='#3E4494')?';color:#fff':''}"><div><b>${r[1]}</b><div style="font-size:14px">${r[2]}</div></div><i>${r[3]}</i></div></div>`).join('')}</div>`).join('');
 }
 
 /* refund */
