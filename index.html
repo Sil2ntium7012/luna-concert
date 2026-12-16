@@ -886,7 +886,7 @@ $('#adminbody').addEventListener('click',async e=>{
     else if(d.tr){const v=document.querySelector(`[data-nn="${CSS.escape(d.tr)}"]`).value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){t.textContent='닉네임 확인';return}await bk(d.tr,'nick',v)}
     else if(d.rs){const v=document.querySelector(`[data-rp="${CSS.escape(d.rs)}"]`).value;await call('/api/admin/reply',{id:d.rs,reply:v},session);t.textContent='저장됨'}
     t.blur();await loadAdmin();await refresh();
-  }catch(err){if(err.status===401)logout();else t.textContent='실패'}
+  }catch(err){if(err.status===401)logout();else if(err.status===404){t.textContent='이미 없어진 신청';setTimeout(loadAdmin,1200)}else t.textContent='처리 못함 · 다시 시도'}
 });
 $('#adminbody').addEventListener('change',async e=>{const c=e.target.closest('[data-att]');if(!c)return;try{await call('/api/admin/booking',{id:c.dataset.att,action:'attend',value:c.checked},session);c.blur();loadAdmin()}catch(err){c.checked=!c.checked}});
 $('#adminbody').addEventListener('input',e=>{if(e.target.id!=='attq')return;const q=e.target.value.toLowerCase();document.querySelectorAll('[data-row]').forEach(r=>r.style.display=r.dataset.row.includes(q)?'':'none')});
