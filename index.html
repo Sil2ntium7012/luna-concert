@@ -90,6 +90,8 @@ html.gated,html.gated body{overflow:hidden}
 <script>
 (()=>{const REVEAL=Date.parse('2026-12-18T00:00:00+09:00');let pv=false;try{pv=localStorage.getItem('luna-preview')==='1'}catch(e){}
   const g=document.getElementById('gate');if(pv||Date.now()>=REVEAL)return;
+  const PH='91ad6df99405d3c2561b4da3d63a9ad28295bff1d4606f74ec122257fc13b25f',hm=location.hash.match(/^#pass=([\w-]{4,40})$/);
+  if(hm&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(hm[1])).then(b=>{const h=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');if(h===PH){history.replaceState(null,'',location.pathname+location.search);window.lunaUngate&&window.lunaUngate()}})}
   g.hidden=false;document.documentElement.classList.add('gated');
   const open=()=>{clearInterval(iv);g.classList.add('out');document.documentElement.classList.remove('gated');setTimeout(()=>g.remove(),1000)};
   window.lunaUngate=()=>{try{localStorage.setItem('luna-preview','1')}catch(e){}open()};
