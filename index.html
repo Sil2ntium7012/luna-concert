@@ -902,8 +902,8 @@ $('#loginform').addEventListener('submit',async e=>{
   e.preventDefault();const m=$('#loginmsg');
   if(!sb){m.textContent='서버에 연결되어 있지 않습니다.';return}
   m.textContent='로그인 중…';
-  try{const r=await call('/api/admin/login',{password:$('#apass').value});session=r.session;try{sessionStorage.setItem('luna-admin-s',session)}catch(e){}}
-  catch(err){m.textContent=err.status===429?'잠시 후 다시 시도해 주십시오.':'비밀번호가 맞지 않습니다.';return}
+  try{const r=await call('/api/admin/login',{password:$('#apass').value.trim()});session=r.session;try{sessionStorage.setItem('luna-admin-s',session)}catch(e){}}
+  catch(err){m.textContent=err.status===429?'로그인 시도가 너무 많습니다. 10분 뒤 다시 시도해 주십시오.':err.status===401?'비밀번호가 맞지 않습니다.':'서버에 연결하지 못했습니다. 잠시 후 새로고침해 주십시오.';return}
   $('#apass').value='';closeDlg($('#logindlg'));await enterAdmin(true);
 });
 async function enterAdmin(scroll){isAdmin=true;await loadAdmin();if(isAdmin&&scroll)$('#admin').scrollIntoView({behavior:'smooth'})}
