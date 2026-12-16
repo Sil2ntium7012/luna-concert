@@ -68,8 +68,9 @@ dialog.closing::backdrop{animation:bdOut .2s ease forwards}
 .lgrid::before{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .2s}
 .lgrid.in::before{transform:none}
 @media(max-width:640px){.lgrid::before{transform:scaleY(0);transform-origin:top}.lgrid.in::before{transform:none}}
-.rvon .rf .bar i{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .3s)}
-.rvon .rf .in .bar i{transform:none}
+.rf .bar i{transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .3s}
+.rf.wait .bar i{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .3s)}
+
 .pill.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -281,7 +282,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
 .banner{padding:12px 16px;border-radius:12px;background:#363C8A;color:var(--lav);font-size:14px;margin-bottom:14px}
 .my{padding:20px 22px;border-color:var(--lav)}
-.stat{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--c,#4D53A6);color:var(--bg)}
+.stat{display:inline-block;vertical-align:middle;position:relative;top:-2px;line-height:1.4;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--c,#4D53A6);color:var(--bg)}
 .timer{font:600 18px var(--num);color:var(--gold);font-variant-numeric:tabular-nums}
 </style>
 <section class="sec" id="seats"><div class="wrap">
@@ -302,7 +303,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 
 <style>
 .rf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.rf div{padding:20px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
+.rf>div{padding:20px;border-radius:14px;background:var(--sf);border:1px solid var(--ln)}
 .rf b{display:block;font:600 32px var(--num);color:#fff}
 .bar{height:8px;border-radius:4px;background:#30357E;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--lav)}
@@ -310,7 +311,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 <section class="sec" id="refund"><div class="wrap">
   <div class="eb">REFUND POLICY</div>
   <h2>취소 · 환불 규정</h2>
-  <p style="margin:-14px 0 22px;color:var(--mu)">구매한 좌석은 취소할 수 있습니다. 취소 시점에 따라 수수료를 뺀 금액을 돌려드립니다.</p>
+  <p style="margin:-14px 0 22px;color:var(--mu)">입금을 마친 좌석의 취소·환불은 문의로 접수합니다. 취소 시점에 따라 수수료를 뺀 금액을 돌려드립니다.</p>
   <div class="rf" id="rf"></div>
 </div></section>
 
@@ -638,6 +639,7 @@ duoIO.observe($('#lgrid'));
 
 /* refund */
 $('#rf').innerHTML=[['공연 4일 전까지','0%','전액 환불',0],['2~3일 전','30%','수수료',30],['전날','50%','수수료',50],['공연 당일','80%','수수료',80]].map(r=>`<div><span class="small">${r[0]}</span><b>${r[1]}</b><span class="small">${r[2]}</span><div class="bar"><i style="width:${r[3]}%"></i></div></div>`).join('');
+(()=>{const rf=$('#rf');rf.querySelectorAll('.bar i').forEach((x,i)=>x.style.transitionDelay=(.3+i*.12)+'s');if(RM||!('IntersectionObserver' in window))return;rf.classList.add('wait');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){rf.classList.remove('wait');io.disconnect()}},{threshold:.3});io.observe(rf)})();
 
 /* zones & map */
 const Z={
@@ -732,7 +734,7 @@ function renderMy(){
   if(!my||my.stage!=='applied'){clearInterval(payTick);box.innerHTML=sb?`<div class="small" style="text-align:right"><button class="btn" type="button" id="loadcode" style="min-height:38px;font-size:13px">다른 기기에서 한 신청 불러오기</button></div>`:'';return}
   const z=Z[my.zone],gen=my.zone==='gen';
   const lab=gen?['참가 확정','#8FBBFF']:my.status==='approved'?['승인 완료','#9BE3B0']:['입금 대기','#FFE08A'];
-  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''} <span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div><button class="btn" id="mycancel">신청 취소</button></div>${!gen&&my.status!=='approved'?`<p style="margin:12px 0 10px;font-size:15px">인게임에서 아래 명령어로 <b>${won(z.price)}</b>을 보내 주십시오. 입금이 확인되면 승인으로 바뀝니다. <b>5분 안에 입금</b>하지 않으면 신청이 취소되고 좌석이 풀립니다.${my.pay_until?` <b>남은 시간 <span class="timer" id="paytimer"></span></b>`:''}</p>${cmdBox(my.pay_note&&my.pay_note.t==='short'?my.pay_note.need-my.pay_note.got:z.price)}<button class="btn" type="button" id="openpay" style="margin-top:10px;min-height:38px;font-size:13px">입금 안내 창 열기</button>${my.pay_note&&my.pay_note.t==='short'?`<p style="margin:8px 0 0;font-size:15px;color:#FFB4B4">보내신 금액이 부족합니다. 지금까지 <b>${won(my.pay_note.got)}</b> 받았고 <b>${won(my.pay_note.need-my.pay_note.got)}</b>이 더 필요합니다. 닉네임(<b>${esc(my.nick)}</b>)이 맞는지 확인하고 위 명령어로 모자란 금액을 더 보내 주십시오.</p>`:''}`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요합니다.</p></div>`;
+  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''} <span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div>${my.status==="approved"||gen?`<button class="btn" type="button" id="myrefund">취소 · 환불 문의</button>`:`<button class="btn" id="mycancel">신청 취소</button>`}</div>${!gen&&my.status!=='approved'?`<p style="margin:12px 0 10px;font-size:15px">인게임에서 아래 명령어로 <b>${won(z.price)}</b>을 보내 주십시오. 입금이 확인되면 승인으로 바뀝니다. <b>5분 안에 입금</b>하지 않으면 신청이 취소되고 좌석이 풀립니다.${my.pay_until?` <b>남은 시간 <span class="timer" id="paytimer"></span></b>`:''}</p>${cmdBox(my.pay_note&&my.pay_note.t==='short'?my.pay_note.need-my.pay_note.got:z.price)}<button class="btn" type="button" id="openpay" style="margin-top:10px;min-height:38px;font-size:13px">입금 안내 창 열기</button>${my.pay_note&&my.pay_note.t==='short'?`<p style="margin:8px 0 0;font-size:15px;color:#FFB4B4">보내신 금액이 부족합니다. 지금까지 <b>${won(my.pay_note.got)}</b> 받았고 <b>${won(my.pay_note.need-my.pay_note.got)}</b>이 더 필요합니다. 닉네임(<b>${esc(my.nick)}</b>)이 맞는지 확인하고 위 명령어로 모자란 금액을 더 보내 주십시오.</p>`:''}`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요합니다.</p></div>`;
   clearInterval(payTick);
   if(my.status==='approved'&&$('#bookdlg').open)closeDlg($('#bookdlg'));
   if(my.pay_until&&my.status!=='approved'){const end=new Date(my.pay_until).getTime();const up=()=>{const sec=Math.max(0,Math.ceil((end-now())/1000));const v=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');const t=$('#paytimer');if(t)t.textContent=v;if(bkStep==='pay'){const b=$('#bktimer');if(b)b.textContent=v}if(sec<=0){clearInterval(payTick);closeDlg($('#bookdlg'));refresh()}};up();payTick=setInterval(up,1000)}
@@ -742,6 +744,13 @@ $('#mybook').addEventListener('click',async e=>{
   if(t.id==='mycancel'){
     if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='한 번 더 누르면 취소됩니다';return}
     try{await rpc('cancel_booking',{p_token:token});await refresh()}catch(err){t.textContent='취소 실패, 다시 시도'}
+  }
+  if(t.id==='myrefund'){
+    $('#askmsg').textContent='';$('#qcat').value='취소 · 환불';
+    if(!$('#qen').value)$('#qen').value=my.nick||'';
+    const ti=$('#qtitle');if(ti&&!ti.value)ti.value=`${Z[my.zone].name}${my.seat?' '+my.seat:''} 취소 · 환불 요청`;
+    const bd=$('#qbody');if(bd&&!bd.value)bd.value=`신청 코드: ${token}\n닉네임: ${my.nick}\n좌석: ${Z[my.zone].name}${my.seat?' · '+my.seat:''}\n\n취소 사유: `;
+    $('#askdlg').showModal();
   }
   if(t.id==='loadcode'){
     t.outerHTML=`<span class="inl" style="justify-content:flex-end"><input id="codein" placeholder="신청 코드 붙여넣기" style="width:300px"><button class="btn" type="button" id="codego">불러오기</button></span>`;
