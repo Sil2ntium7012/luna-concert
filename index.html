@@ -127,8 +127,14 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .hpos{flex:1 1 320px;display:flex;justify-content:center;padding:30px 0}
 .orbit{position:relative;width:100%;max-width:330px;perspective:1200px;margin-right:40px}
 @media(max-width:900px){.orbit{max-width:260px;margin:0 auto}}
-.orbit img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border:1px solid #6A70C4;box-shadow:0 30px 90px rgba(120,100,255,.45);transform:rotate(-8deg);animation:sway 9s ease-in-out infinite}
-.orbit svg{position:absolute;left:-26%;top:-12%;width:152%;height:124%;pointer-events:none;overflow:visible}
+.pcard{position:relative;z-index:1;transform:rotate(-8deg);animation:bob 9s ease-in-out infinite;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.pcard.grab{cursor:grabbing}
+.pcin{position:relative;transform-style:preserve-3d;will-change:transform}
+.pface{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;border:1px solid #6A70C4;box-shadow:0 30px 90px rgba(120,100,255,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box}
+.pback{position:absolute;inset:0;transform:rotateY(180deg);overflow:hidden;background:#0b0b0e;border-color:#3a3320;box-shadow:0 30px 90px rgba(255,214,120,.25)}
+.pback svg{position:absolute;inset:0;width:100%;height:100%;left:0;top:0}
+@keyframes bob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
+.orbit>svg{position:absolute;left:-26%;top:-12%;width:152%;height:124%;pointer-events:none;overflow:visible}
 .orbit .back{z-index:0}.orbit .front{z-index:2}
 .ring{animation:tilt 14s ease-in-out infinite;transform-origin:300px 350px}
 @keyframes sway{0%,100%{transform:rotate(-8deg) rotateY(0) translateY(0)}50%{transform:rotate(-5deg) rotateY(-10deg) translateY(-12px)}}
@@ -150,7 +156,32 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
       <svg class="back" viewBox="0 0 600 700" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#8FBBFF" stop-opacity=".2"/><stop offset=".5" stop-color="#E4DEFF"/><stop offset="1" stop-color="#9E92F5" stop-opacity=".25"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3"/></filter></defs>
         <g class="ring"><ellipse cx="300" cy="350" rx="290" ry="74" fill="none" stroke="url(#rg)" stroke-width="2" opacity=".55"/><ellipse cx="300" cy="350" rx="262" ry="60" fill="none" stroke="#C9C2FF" stroke-width="1" opacity=".3"/></g>
       </svg>
-      <img src="poster.jpg" alt="루나 콘서트 포스터" id="poster">
+      <div class="pcard" id="pcard" title="잡고 돌려 보십시오"><div class="pcin" id="pcin">
+        <img src="poster.jpg" alt="루나 콘서트 포스터" id="poster" class="pface" draggable="false">
+        <div class="pface pback" aria-hidden="true"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <filter id="grit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/></filter>
+            <filter id="brush" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .5" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+            <filter id="ig"><feGaussianBlur stdDeviation="10"/></filter>
+            <radialGradient id="bg2" cx=".5" cy=".46" r=".6"><stop offset="0" stop-color="#26232a"/><stop offset="1" stop-color="#08080a"/></radialGradient>
+            <linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#8a6a24"/><stop offset=".5" stop-color="#ffd877"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
+          </defs>
+          <rect width="400" height="600" fill="url(#bg2)"/>
+          <rect width="400" height="600" filter="url(#grit)"/>
+          <g stroke="#fff" stroke-opacity=".05" stroke-width="1"><path d="M-40 160 L440 60M-40 520 L440 420M-40 600 L200 0"/></g>
+          <rect x="14" y="14" width="372" height="572" fill="none" stroke="url(#gd)" stroke-width="1.2" opacity=".75"/>
+          <rect x="22" y="22" width="356" height="556" fill="none" stroke="#c9a55a" stroke-width=".6" opacity=".35"/>
+          <text x="200" y="118" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" letter-spacing="4" fill="#bdb8a8">BEATS · IDEAS · INSPIRATION</text>
+          <text x="200" y="196" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="7" fill="#e9c56b">SPECIAL GUEST</text>
+          <path d="M70 318 C140 300 260 302 334 312 C300 322 170 326 82 330 Z" fill="url(#gd)" opacity=".9" filter="url(#brush)"/>
+          <text x="204" y="318" text-anchor="middle" font-family="Impact,'Arial Black','Outfit',sans-serif" font-weight="900" font-size="128" fill="#ffd877" opacity=".35" filter="url(#ig)" transform="skewX(-10) translate(56 0)">INST</text>
+          <text x="204" y="318" text-anchor="middle" font-family="Impact,'Arial Black','Outfit',sans-serif" font-weight="900" font-size="128" fill="#f6f4ee" filter="url(#brush)" transform="skewX(-10) translate(56 0)">INST</text>
+          <text x="200" y="378" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="13" letter-spacing="6" fill="#e9c56b">MAKE. CREATE. INSPIRE.</text>
+          <path d="M200 440 l4 -11 4 11 11 4 -11 4 -4 11 -4 -11 -11 -4z" fill="#e9c56b" opacity=".8" transform="translate(-4 0)"/>
+          <text x="200" y="520" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" letter-spacing="5" fill="#8d8878">2026.12.27 · LUNA CONCERT</text>
+          <text x="200" y="548" text-anchor="middle" font-family="Gowun Batang,serif" font-size="10" fill="#6d6a60">찾으셨군요.</text>
+        </svg></div>
+      </div></div>
       <svg class="front" viewBox="0 0 600 700" aria-hidden="true">
         <g class="ring"><path id="fa" d="M10 350 A290 74 0 0 0 590 350" fill="none" stroke="url(#rg)" stroke-width="7" opacity=".35" filter="url(#gl)"/><path d="M10 350 A290 74 0 0 0 590 350" fill="none" stroke="url(#rg)" stroke-width="2.5"/><path d="M38 350 A262 60 0 0 0 562 350" fill="none" stroke="#C9C2FF" stroke-width="1" opacity=".45"/>
           <circle r="5" fill="#fff" filter="url(#gl)"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#fa"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="7s" repeatCount="indefinite"/></circle>
@@ -513,6 +544,30 @@ addEventListener('hashchange',hashCredits);setTimeout(hashCredits,2300);
 ['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{const t=ev==='copy'||ev==='cut'?document.activeElement:e.target;if(!ok(t)&&!(ev==='copy'&&ok(e.target)))e.preventDefault()}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','u','p'].includes(e.key.toLowerCase())&&!e.shiftKey)e.preventDefault()});}
 /* dialogs */
+/* poster spin */
+(()=>{const card=$('#pcard'),inn=$('#pcin');if(!card||!inn)return;
+  let a=0,v=0,drag=false,moved=0,lx=0,lt=0,last=performance.now(),idleT=last,spin=null,wf=1,dir=1;
+  const go=(t,da,d)=>{spin={t0:t,d,a0:a,da}};
+  card.addEventListener('pointerdown',e=>{if(e.button)return;drag=true;spin=null;moved=0;lx=e.clientX;lt=performance.now();v=0;try{card.setPointerCapture(e.pointerId)}catch(_){}card.classList.add('grab')});
+  card.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,t=performance.now();moved+=Math.abs(dx);a+=dx*.65;v=dx*.65/Math.max(8,t-lt)*16.7;if(dx)dir=Math.sign(dx);lx=e.clientX;lt=t});
+  const up=()=>{if(!drag)return;drag=false;card.classList.remove('grab');const t=performance.now();if(t-lt>90)v=0;idleT=t;if(moved<5)go(t,180*dir,900)};
+  card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+  const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  function frame(t){const dt=Math.min(50,t-last)/16.67;last=t;
+    if(!drag){
+      if(spin){const k=Math.min(1,(t-spin.t0)/spin.d);a=spin.a0+spin.da*ease(k);if(k>=1){spin=null;idleT=t}}
+      else if(Math.abs(v)>.25){a+=v*dt;v*=Math.pow(.955,dt);idleT=t}
+      else{v=0;const tg=Math.round(a/180)*180,back=Math.round(tg/180)%2!==0;
+        a+=(tg-a)*Math.min(1,.1*dt);
+        if(back&&t-idleT>4000)go(t,180*dir,1100);
+        else if(!back&&!RM&&t-idleT>9000){dir=1;go(t,360,2000)}}
+    }
+    wf+=((drag||spin||Math.abs(v)>.25?0:1)-wf)*Math.min(1,.05*dt);
+    const w=RM?0:Math.sin(t/9000*2*Math.PI)*9*wf;
+    inn.style.transform=`perspective(1100px) rotateY(${(a+w).toFixed(2)}deg)`;
+    requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+})();
 function closeDlg(d){if(!d.open||d.classList.contains('closing'))return;d.classList.add('closing');const done=()=>{d.classList.remove('closing');d.close()};if(matchMedia('(prefers-reduced-motion:reduce)').matches)done();else d.addEventListener('animationend',done,{once:true})}
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDlg(d)});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDlg(d)}})});
 $('#dlgclose').onclick=()=>closeDlg($('#dlg'));
@@ -575,8 +630,8 @@ duoIO.observe($('#lgrid'));
 {
   const L='#C9C2FF',V='#9E92F5',S='#8FBBFF',G='#FFE08A';
   const cols=[
-    [['19:30','DOOR OPEN','입장 시작','','#5A60AE',44],['20:00','OPENING','오프닝 · MC 강하, 무명','10 min',S,54],['20:10','LINEUP 01','?','20 min',L,84],['20:35','LINEUP 02','?','20 min',V,84]],
-    [['21:00','EVENT','이벤트','15 min',S,66],['21:15','LINEUP 03','?','20 min',L,84],['21:40','LINEUP 04','?','20 min',V,84],['22:00','CLOSING','공연 폐막식','',G,54]]
+    [['19:30','DOOR OPEN','입장 시작','','#5A60AE',44],['20:00','OPENING','오프닝 · MC 강하, 무명','10 min',S,54],['20:10','PART 1','1부 공연','45 min',L,150]],
+    [['21:00','EVENT','이벤트','15 min',S,66],['21:15','PART 2','2부 공연','45 min',V,150],['22:00','CLOSING','공연 폐막식','',G,54]]
   ];
   $('#tt').innerHTML=cols.map(c=>`<div class="col">${c.map(r=>`<div class="row"><div class="t">${r[0]}</div><div class="blk" style="background:${r[4]};min-height:${r[5]}px${(r[4]==='#5A60AE'||r[4]==='#3E4494')?';color:#fff':''}"><div><b>${r[1]}</b><div style="font-size:14px">${r[2]}</div></div><i>${r[3]}</i></div></div>`).join('')}</div>`).join('');
 }
