@@ -376,6 +376,10 @@ dialog{max-width:min(92vw,440px);width:100%;border:1px solid var(--vio);border-r
 .cs{font:500 14px var(--num);letter-spacing:.3em;color:var(--mu);margin:8px 0 60px}
 .cg{margin:0 0 44px}.cg span{display:block;font:500 13px var(--num);letter-spacing:.3em;color:var(--mu);margin-bottom:10px}.cg b{display:block;font:600 22px var(--kser);color:#fff;line-height:1.7}
 .ce{font:italic 500 22px/1.7 var(--serif);color:#DCD7FF;margin-top:70px}
+input,select,textarea{box-sizing:border-box;max-width:100%}
+#bmsg:empty{display:none}
+.bkinfo{margin:18px 0 16px;padding:16px 18px;border:1px solid var(--vio);border-radius:14px;background:rgba(255,255,255,.04);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.bkinfo span{color:var(--mu)}.bkinfo b{color:#fff;text-align:right}
 dialog.wide{max-width:min(94vw,640px);max-height:90vh;overflow:auto}
 dialog::backdrop{background:rgba(5,6,20,.7)}
 </style>
@@ -384,6 +388,15 @@ dialog::backdrop{background:rgba(5,6,20,.7)}
   <div class="small" style="align-self:flex-end"><button type="button" id="creditbtn" class="btn" hidden style="min-height:34px;padding:0 14px 0 calc(14px + .2em);font-size:12px;letter-spacing:.2em;line-height:1;margin-right:12px">CREDITS</button><span id="copy">© 2026 LUNA ENTERTAINMENT</span></div>
 </div></footer>
 
+<dialog id="bookdlg" aria-label="좌석 신청서">
+  <form id="bform">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="eb">APPLICATION</div><b style="display:block;font-size:22px;color:#fff;margin-top:6px">좌석 신청서</b></div><button class="btn" type="button" id="closebk" style="min-height:40px">닫기</button></div>
+    <div class="bkinfo" id="bkinfo"></div>
+    <label for="bn">마크 닉네임 (영문)</label><input id="bn" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" title="영문, 숫자, _ 3~16자" placeholder="Minecraft 닉네임" autocomplete="off">
+    <button class="btn pri" type="submit" id="bksub" style="width:100%;margin-top:18px"></button>
+    <p class="small" id="bmsg" style="margin:10px 0 0;text-align:center;min-height:1em"></p>
+  </form>
+</dialog>
 <dialog id="logindlg"><form id="loginform"><div class="eb">ADMIN</div><b style="display:block;font-size:22px;color:#fff;margin:8px 0 16px">운영자 로그인</b>
 <input type="text" autocomplete="username" value="admin" hidden>
 <label for="apass">운영자 비밀번호</label><input id="apass" type="password" autocomplete="current-password" required>
@@ -681,26 +694,37 @@ function renderPick(){
     h+=`<div class="sgrid">${Array.from({length:z.seats},(_,i)=>{const sn=z.pre+(i+1);const me=holding&&my.seat===sn;const t=me?null:seatInfo(selZone,sn);return`<button class="st${me?' sel':''}${t&&t.stage==='hold'?' hold':''}" data-s="${sn}" ${t?'disabled':''} aria-label="${sn}${t?(t.stage==='hold'?' 구매 중':' 판매됨'):''}">${sn}</button>`}).join('')}</div><p class="small" style="margin:0">점선 좌석은 다른 사람이 구매 중입니다. 5분 안에 신청하지 않으면 다시 풀립니다. 남은 좌석 ${Math.max(0,left)}석</p>`;
   }
   if(holding||selZone==='gen'){
-    h+=`${holding?`<p style="margin:16px 0 0">좌석 <b>${esc(my.seat)}</b>을 잡아 두었습니다. <span class="timer" id="timer"></span> 안에 신청서를 보내 주십시오.</p>`:''}
-    <form id="bform"><div class="fg"><div><label for="bn">마크 닉네임 (영문)</label><input id="bn" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" title="영문, 숫자, _ 3~16자"></div><div><label for="bk">한글 닉네임 (있다면)</label><input id="bk" maxlength="20"></div></div>
-    <button class="btn pri" type="submit">${selZone==='gen'?'일반석 참가 신청 (무료)':'신청서 보내기'}</button> <span class="small" id="bmsg"></span></form>`;
+    h+=`${holding?`<p style="margin:16px 0 0">좌석 <b>${esc(my.seat)}</b>을 잡아 두었습니다. <span class="timer" id="timer"></span> 안에 신청서를 보내 주십시오.</p>`:''}<button class="btn pri" type="button" id="openbk" style="margin-top:14px">${selZone==='gen'?'일반석 참가 신청 (무료)':'신청서 작성하기'}</button>`;
   }else if(z.seats)h+=`<p class="small" style="margin:12px 0 0">좌석을 누르면 5분 동안 그 자리가 잡힙니다.</p>`;
   el.innerHTML=h;
-  if(holding){const end=new Date(my.hold_until).getTime();const up=()=>{const s=Math.max(0,Math.ceil((end-now())/1000));const t=$('#timer');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(tick);refresh()}};up();tick=setInterval(up,1000)}
+  if(holding){const end=new Date(my.hold_until).getTime();const up=()=>{const s=Math.max(0,Math.ceil((end-now())/1000));const v=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');const t=$('#timer');if(t)t.textContent=v;const b=$('#bktimer');if(b)b.textContent=v;if(s<=0){clearInterval(tick);closeDlg($('#bookdlg'));refresh()}};up();tick=setInterval(up,1000)}
+  else if($('#bookdlg').open&&selZone!=='gen')closeDlg($('#bookdlg'));
 }
 $('#pick').addEventListener('click',async e=>{
   const s=e.target.closest('.st');if(!s||s.disabled)return;
   s.disabled=true;
-  try{const r=await rpc('hold_seat',{p_token:token,p_zone:selZone,p_seat:s.dataset.s});if(!r.ok)flash(ERR[r.err]||'다시 시도해 주십시오.');await refresh()}catch(err){s.disabled=false;flash('연결이 불안정합니다. 다시 시도해 주십시오.')}
+  try{const r=await rpc('hold_seat',{p_token:token,p_zone:selZone,p_seat:s.dataset.s});if(!r.ok)flash(ERR[r.err]||'다시 시도해 주십시오.');await refresh();if(r.ok&&mineHolding())openBook()}catch(err){s.disabled=false;flash('연결이 불안정합니다. 다시 시도해 주십시오.')}
 });
-$('#pick').addEventListener('submit',async e=>{
-  if(e.target.id!=='bform')return;e.preventDefault();
-  const msg=$('#bmsg');msg.textContent='보내는 중…';
+function openBook(){
+  const z=Z[selZone],gen=selZone==='gen';
+  $('#bkinfo').innerHTML=`<span>구역</span><b>${esc(z.name)}</b>${!gen&&my&&my.seat?`<span>좌석</span><b>${esc(my.seat)}</b>`:''}<span>금액</span><b>${gen?'무료':won(z.price)}</b>${!gen?`<span>남은 시간</span><b class="timer" id="bktimer"></b>`:''}`;
+  $('#bksub').textContent=gen?'참가 신청하기':'신청서 보내기';$('#bmsg').textContent='';
+  if(!$('#bookdlg').open)$('#bookdlg').showModal();
+  const t=$('#timer');if(t&&$('#bktimer'))$('#bktimer').textContent=t.textContent;
+  setTimeout(()=>$('#bn').focus(),50);
+}
+$('#pick').addEventListener('click',e=>{if(e.target.closest('#openbk'))openBook()});
+$('#closebk').onclick=()=>closeDlg($('#bookdlg'));
+$('#bform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=$('#bmsg'),btn=$('#bksub');msg.textContent='보내는 중…';btn.disabled=true;
   try{
-    const r=await rpc('submit_booking',{p_token:token,p_zone:selZone,p_nick:$('#bn').value.trim(),p_kr:$('#bk').value.trim()});
-    if(!r.ok){msg.textContent=ERR[r.err]||'다시 시도해 주십시오.';if(r.err==='expired')await refresh();return}
+    const r=await rpc('submit_booking',{p_token:token,p_zone:selZone,p_nick:$('#bn').value.trim(),p_kr:''});
+    if(!r.ok){msg.textContent=ERR[r.err]||'다시 시도해 주십시오.';if(r.err==='expired'){closeDlg($('#bookdlg'));await refresh()}return}
+    closeDlg($('#bookdlg'));$('#bn').value='';
     await refresh();$('#mybook').scrollIntoView({block:'center',behavior:'smooth'});
   }catch(err){msg.textContent='저장하지 못했습니다. 다시 시도해 주십시오.'}
+  finally{btn.disabled=false}
 });
 function flash(t){const b=$('#salebanner');b.textContent=t;setTimeout(banner,4000)}
 
