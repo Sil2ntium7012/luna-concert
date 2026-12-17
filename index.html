@@ -314,7 +314,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
   <div class="seatwrap">
     <div class="card mapbox">
       <div class="ftabs" id="ftabs"><button class="btn on" data-f="1">1층</button><button class="btn" data-f="2">2층</button></div>
-      <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 1층 다섯 구역(가운데 VIP, 좌우 초청석)과 프리미엄석, 그 위로 겹쳐진 2층 다섯 구역(가운데 VIP, 좌우 일반석)"></svg>
+      <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 무대 양옆 자유석, 그 안쪽 초청석, 맞은편 가운데 VIP 구역(1층 맨 앞줄은 VVIP)이 1층과 2층에 겹쳐 있음"></svg>
       <div class="legend" id="legend"></div>
     </div>
     <div class="side" id="zlist"></div>
@@ -665,15 +665,15 @@ $('#rf').innerHTML=[['공연 4일 전까지','0%','전액 환불',0],['2~3일 �
 
 /* zones & map */
 const Z={
-  prem:{name:'프리미엄석',price:80000000,seats:5,pre:'P',c:'#FFE08A',desc:'1층 가운데 구역 맨 앞 · 런웨이 바로 옆'},
-  vip1:{name:'VIP석 · 1층',price:20000000,seats:20,pre:'A',c:'#C9C2FF',desc:'1층 가운데 구역'},
-  vip2:{name:'VIP석 · 2층',price:30000000,seats:10,pre:'B',c:'#9E92F5',desc:'2층 가운데 구역 · 무대 전체가 한눈에'},
-  gen:{name:'일반석',price:0,seats:0,c:'#8FBBFF',desc:'2층 좌우 4개 구역 · 자유석'},
-  inv:{name:'초청석',price:null,seats:0,c:'#7479C2',desc:'1층 좌우 4개 구역 · 초대받은 분만 입장'}
+  prem:{name:'VVIP석',price:30000000,seats:5,pre:'P',c:'#FFE08A',desc:'1층 가운데 구역 맨 앞줄(1단) · 런웨이 정면'},
+  vip1:{name:'VIP석 · 1층',price:15000000,seats:20,pre:'A',c:'#C9C2FF',desc:'1층 가운데 구역 2·3단'},
+  vip2:{name:'VIP석 · 2층',price:15000000,seats:10,pre:'B',c:'#9E92F5',desc:'2층 가운데 구역 · 무대 전체가 한눈에'},
+  gen:{name:'자유석',price:0,seats:0,c:'#C99A6A',desc:'1·2층 무대 양옆 구역 · 무료 자유석'},
+  inv:{name:'초청석',price:null,seats:0,c:'#C66A7A',desc:'1·2층 좌우 안쪽 구역 · 초대받은 분만 입장'}
 };
-const S1=[['inv',166,210,'초청'],['inv',117,161,'초청'],['vip1',68,112,'VIP'],['inv',19,63,'초청'],['inv',-30,14,'초청']];
-const S2=[['gen',-30,22,'2층 E'],['gen',22,68,'2층 D'],['vip2',68,112,'VIP'],['gen',112,158,'2층 B'],['gen',158,210,'2층 A']];
-const FL={prem:1,vip1:1,inv:1,vip2:2,gen:2};
+const S1=[['gen',166,210,'자유'],['inv',117,161,'초청'],['inv',19,63,'초청'],['gen',-30,14,'자유']];
+const S2=[['gen',-30,22,'자유'],['inv',22,68,'초청'],['vip2',68,112,'VIP'],['inv',112,158,'초청'],['gen',158,210,'자유']];
+const FL={prem:1,vip1:1,inv:1,vip2:2,gen:1};
 const CX=500,CY=300,RX=470,RY=258;
 const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
 const sector=(r0,r1,a0,a1)=>{const p=[],n=24;for(let i=0;i<=n;i++)p.push(pt(r1,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)p.push(pt(r0,a0+(a1-a0)*i/n));return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'};
@@ -692,7 +692,7 @@ function drawMap(){
    const L=442,R=558,cy=345,rc=64,yj=(cy-Math.sqrt(rc*rc-58*58)).toFixed(1);
    let d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+`L${R} ${FY}L${R} ${yj}A${rc} ${rc} 0 1 1 ${L} ${yj}L${L} ${FY}Z`;
    s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="500" y="118" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="36" letter-spacing="16">STAGE</text><circle cx="500" cy="345" r="50" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5"/>`;}
-  let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.47,.585,68,112,'PREMIUM');
+  let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.6,.71,68,112,'VVIP')+zp('vip1',.72,1,68,112,'VIP');
   let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
   if(f1){
     s+=`<g class="${anim?'fl':''}">${g1}</g>`;
@@ -706,7 +706,7 @@ function drawMap(){
 }
 $('#ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){floor=+b.dataset.f;drawMap()}});
 $('#legend').innerHTML=Object.values(Z).map(z=>`<span style="--c:${z.c}">${z.name}</span>`).join('');
-$('#map').addEventListener('click',e=>{const p=e.target.closest('.zone');if(p){selZone=p.dataset.z;floor=FL[selZone];renderAll();$('#pick').scrollIntoView({block:'nearest'})}});
+$('#map').addEventListener('click',e=>{const p=e.target.closest('.zone');if(p){selZone=p.dataset.z;renderAll();$('#pick').scrollIntoView({block:'nearest'})}});
 
 /* data */
 const CFG=window.LUNA_CONFIG||{};
