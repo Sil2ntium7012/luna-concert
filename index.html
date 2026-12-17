@@ -314,7 +314,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
   <div class="seatwrap">
     <div class="card mapbox">
       <div class="ftabs" id="ftabs"><button class="btn on" data-f="1">1층</button><button class="btn" data-f="2">2층</button></div>
-      <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 1층 다섯 구역(가운데 VIP, 좌우 초청석)과 프리미엄석, 그 위로 같은 크기로 겹쳐진 2층 다섯 구역(가운데 VIP, 좌우 일반석)"></svg>
+      <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 1층 다섯 구역(가운데 VIP, 좌우 초청석)과 프리미엄석, 그 위로 겹쳐진 2층 다섯 구역(가운데 VIP, 좌우 일반석)"></svg>
       <div class="legend" id="legend"></div>
     </div>
     <div class="side" id="zlist"></div>
@@ -672,7 +672,7 @@ const Z={
   inv:{name:'초청석',price:null,seats:0,c:'#7479C2',desc:'1층 좌우 4개 구역 · 초대받은 분만 입장'}
 };
 const S1=[['inv',166,210,'초청'],['inv',117,161,'초청'],['vip1',68,112,'VIP'],['inv',19,63,'초청'],['inv',-30,14,'초청']];
-const S2=[['gen',166,210,'2층 A'],['gen',117,161,'2층 B'],['vip2',68,112,'VIP'],['gen',19,63,'2층 D'],['gen',-30,14,'2층 E']];
+const S2=[['gen',-30,22,'2층 E'],['gen',22,68,'2층 D'],['vip2',68,112,'VIP'],['gen',112,158,'2층 B'],['gen',158,210,'2층 A']];
 const FL={prem:1,vip1:1,inv:1,vip2:2,gen:2};
 const CX=500,CY=300,RX=470,RY=258;
 const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
@@ -693,10 +693,10 @@ function drawMap(){
    let d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+`L${R} ${FY}L${R} ${yj}A${rc} ${rc} 0 1 1 ${L} ${yj}L${L} ${FY}Z`;
    s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="500" y="118" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="36" letter-spacing="16">STAGE</text><circle cx="500" cy="345" r="50" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5"/>`;}
   let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.47,.585,68,112,'PREMIUM');
-  let g2=S2.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('');
+  let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
   if(f1){
     s+=`<g class="${anim?'fl':''}">${g1}</g>`;
-    s+=S2.map(r=>`<path d="${sector(.6,1,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
+    s+=S2.map(r=>`<path d="${sector(.78,1,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
   }else{
     s+=`<g opacity=".22" pointer-events="none">${g1}</g><g class="${anim?'fl':''}">${g2}</g>`;
   }
