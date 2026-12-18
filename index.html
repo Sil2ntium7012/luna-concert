@@ -685,7 +685,7 @@ $('#rf').innerHTML=[['공연 4일 전까지','0%','전액 환불',0],['2~3일 �
 /* zones & map */
 const Z={
   prem:{name:'VVIP석',price:30000000,seats:6,pre:'P',c:'#FFE08A',desc:'1층 가운데 구역 맨 앞줄(1단) · 런웨이 정면'},
-  vip1:{name:'VIP석 · 1층',price:15000000,seats:8,pre:'A',c:'#C9C2FF',desc:'1층 가운데 구역 2·3단'},
+  vip1:{name:'VIP석 · 1층',price:15000000,seats:8,pre:'A',c:'#C9C2FF',desc:'1층 가운데 구역 2단 (3단은 판매하지 않음)'},
   vip2:{name:'VIP석 · 2층',price:15000000,seats:8,pre:'B',c:'#9E92F5',desc:'2층 가운데 구역 · 무대 전체가 한눈에'},
   gen:{name:'자유석',price:0,seats:0,c:'#C99A6A',desc:'1·2층 무대 양옆 구역 · 무료 자유석'},
   inv:{name:'초청석',price:null,seats:0,c:'#C66A7A',desc:'1·2층 좌우 안쪽 구역 · 초대받은 분만 입장'}
@@ -711,7 +711,7 @@ function drawMap(){
    const L=442,R=558,cy=345,rc=64,yj=(cy-Math.sqrt(rc*rc-58*58)).toFixed(1);
    let d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+`L${R} ${FY}L${R} ${yj}A${rc} ${rc} 0 1 1 ${L} ${yj}L${L} ${FY}Z`;
    s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="500" y="118" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="36" letter-spacing="16">STAGE</text><circle cx="500" cy="345" r="50" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5"/>`;}
-  let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.6,.71,68,112,'VVIP')+zp('vip1',.72,1,68,112,'VIP');
+  let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.6,.71,68,112,'VVIP')+zp('vip1',.72,.85,68,112,'VIP')+`<path d="${sector(.86,1,68,112)}" fill="#3A3F7E" stroke="#8C88C8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
   let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
   if(f1){
     s+=`<g class="${anim?'fl':''}">${g1}</g>`;
