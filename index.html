@@ -715,7 +715,7 @@ function drawMap(){
   const f1=floor===1;
   let s=`<ellipse cx="${CX}" cy="${CY}" rx="${RX+8}" ry="${RY+8}" fill="#2E3378" stroke="#8C92E0" stroke-width="6"/>`;
   {const SW=150,FY=96,aL=180+Math.acos(SW/RX)*180/Math.PI,aR=360-Math.acos(SW/RX)*180/Math.PI,pts=[];for(let i=0;i<=40;i++)pts.push(pt(1,aL+(aR-aL)*i/40));
-   const L=462,R=538,rr=38,YE=CY-rr;
+   const L=462,R=538,rr=38,YE=CY+40-rr;
    let d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+`L${CX+SW} ${FY}L${R} ${FY}L${R} ${YE}A${rr} ${rr} 0 0 1 ${L} ${YE}L${L} ${FY}L${CX-SW} ${FY}Z`;
    s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="508" y="72" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="26" letter-spacing="12">STAGE</text>`;}
   let g1=S1.map(r=>zp(r[0],.34,.97,r[1],r[2],r[3])).join('')+zp('prem',.3,.5,58,122,'VVIP')+zp('vip1',.52,.72,58,122,'VIP')+`<path d="${sector(.74,.97,58,122)}" fill="#3A3F7E" stroke="#8C88C8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
