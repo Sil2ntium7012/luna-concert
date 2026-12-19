@@ -690,12 +690,19 @@ const Z={
   gen:{name:'자유석',price:0,seats:0,c:'#C99A6A',desc:'1·2층 무대 양옆 구역 · 무료 자유석'},
   inv:{name:'초청석',price:null,seats:0,c:'#C66A7A',desc:'1·2층 좌우 안쪽 구역 · 초대받은 분만 입장'}
 };
-const S1=[['gen',185,232,'자유'],['inv',146,176,'초청'],['inv',4,34,'초청'],['gen',-52,-5,'자유']];
-const S2=[['gen',-52,-5,'자유'],['inv',4,34,'초청'],['vip2',40,140,'VIP'],['inv',146,176,'초청'],['gen',185,232,'자유']];
+const S1=[['gen',180,232,'자유'],['inv',143,180,'초청'],['inv',0,37,'초청'],['gen',-52,0,'자유']];
+const S2=[['gen',-52,0,'자유'],['inv',0,37,'초청'],['vip2',37,143,'VIP'],['inv',143,180,'초청'],['gen',180,232,'자유']];
 const FL={prem:1,vip1:1,vip2:2,inv:1,gen:1};
 const CX=500,CY=300,RX=358,RY=268;
 const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
-const sector=(r0,r1,a0,a1)=>{const p=[],n=24;for(let i=0;i<=n;i++)p.push(pt(r1,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)p.push(pt(r0,a0+(a1-a0)*i/n));return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'};
+const AIS={0:14,180:14,37:12,143:12};
+const clipHalf=(poly,nx,ny,c)=>{const out=[],f=q=>nx*(q[0]-CX)+ny*(q[1]-CY)-c;for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length],fa=f(A),fb=f(B);if(fa>=0)out.push(A);if((fa>=0)!==(fb>=0)){const t=fa/(fa-fb);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t])}}return out};
+const sector=(r0,r1,a0,a1)=>{
+  const c0=AIS[((a0%360)+360)%360],c1=AIS[((a1%360)+360)%360];const b0=c0?a0-14:a0,b1=c1?a1+14:a1;
+  let p=[],n=32;for(let i=0;i<=n;i++)p.push(pt(r1,b0+(b1-b0)*i/n));for(let i=n;i>=0;i--)p.push(pt(r0,b0+(b1-b0)*i/n));
+  const cut=(ang,hw,sgn)=>{const q=pt(1,ang),dx=q[0]-CX,dy=q[1]-CY,L=Math.hypot(dx,dy);p=clipHalf(p,-dy/L*sgn,dx/L*sgn,hw)};
+  if(c0)cut(a0,c0,1);if(c1)cut(a1,c1,-1);
+  return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'};
 let selZone='prem',floor=1;
 function zp(z,r0,r1,a0,a1,lb){
   const zz=Z[z],on=z===selZone,m=pt((r0+r1)/2,(a0+a1)/2);
@@ -711,11 +718,11 @@ function drawMap(){
    const L=462,R=538,cy=282,rc=50,yj=(cy-Math.sqrt(rc*rc-38*38)).toFixed(1);
    let d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+`L${R} ${FY}L${R} ${yj}A${rc} ${rc} 0 1 1 ${L} ${yj}L${L} ${FY}Z`;
    s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="508" y="56" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="22" letter-spacing="10">STAGE</text><circle cx="500" cy="282" r="38" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5"/>`;}
-  let g1=S1.map(r=>zp(r[0],.34,.97,r[1],r[2],r[3])).join('')+zp('prem',.36,.48,40,140,'VVIP')+zp('vip1',.5,.64,40,140,'VIP')+`<path d="${sector(.66,.97,40,140)}" fill="#3A3F7E" stroke="#8C88C8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
-  let g2=S2.map(r=>zp(r[0],.8,.99,r[1],r[2],r[3])).join('');
+  let g1=S1.map(r=>zp(r[0],.34,.97,r[1],r[2],r[3])).join('')+zp('prem',.36,.55,37,143,'VVIP')+zp('vip1',.57,.76,37,143,'VIP')+`<path d="${sector(.78,.97,37,143)}" fill="#3A3F7E" stroke="#8C88C8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
+  let g2=S2.map(r=>zp(r[0],.7,.99,r[1],r[2],r[3])).join('');
   if(f1){
     s+=`<g class="${anim?'fl':''}">${g1}</g>`;
-    s+=S2.map(r=>`<path d="${sector(.8,.99,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
+    s+=S2.map(r=>`<path d="${sector(.7,.99,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
   }else{
     s+=`<g opacity=".22" pointer-events="none">${g1}</g><g class="${anim?'fl':''}">${g2}</g>`;
   }
