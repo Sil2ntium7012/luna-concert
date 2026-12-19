@@ -314,7 +314,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
   <div class="seatwrap">
     <div class="card mapbox">
       <div class="ftabs" id="ftabs"><button class="btn on" data-f="1">1층</button><button class="btn" data-f="2">2층</button></div>
-      <svg id="map" viewBox="0 0 1000 570" role="img" aria-label="옆으로 긴 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 무대 양옆 자유석, 그 안쪽 초청석, 맞은편 가운데 VIP 구역(1층 맨 앞줄은 VVIP)이 1층과 2층에 겹쳐 있음"></svg>
+      <svg id="map" viewBox="120 14 760 572" role="img" aria-label="원형에 가까운 타원형 공연장 좌석도: 위쪽 무대에서 가운데로 런웨이가 나오고, 벽을 따라 무대 양옆 자유석, 그 안쪽 초청석, 맞은편 가운데 VIP 구역(1층 맨 앞줄은 VVIP)이 1층과 2층에 겹쳐 있음"></svg>
       <div class="legend" id="legend"></div>
     </div>
     <div class="side" id="zlist"></div>
@@ -690,10 +690,10 @@ const Z={
   gen:{name:'자유석',price:0,seats:0,c:'#C99A6A',desc:'1·2층 무대 양옆 구역 · 무료 자유석'},
   inv:{name:'초청석',price:null,seats:0,c:'#C66A7A',desc:'1·2층 좌우 안쪽 구역 · 초대받은 분만 입장'}
 };
-const S1=[['gen',166,210,'자유'],['inv',117,161,'초청'],['inv',19,63,'초청'],['gen',-30,14,'자유']];
-const S2=[['gen',-30,22,'자유'],['inv',22,68,'초청'],['vip2',68,112,'VIP'],['inv',112,158,'초청'],['gen',158,210,'자유']];
+const S1=[['gen',185,232,'자유'],['inv',146,176,'초청'],['inv',4,34,'초청'],['gen',-52,-5,'자유']];
+const S2=[['gen',-52,-5,'자유'],['inv',4,34,'초청'],['vip2',40,140,'VIP'],['inv',146,176,'초청'],['gen',185,232,'자유']];
 const FL={prem:1,vip1:1,vip2:2,inv:1,gen:1};
-const CX=500,CY=300,RX=470,RY=258;
+const CX=500,CY=300,RX=358,RY=268;
 const pt=(r,a)=>[CX+r*RX*Math.cos(a*Math.PI/180),CY+r*RY*Math.sin(a*Math.PI/180)];
 const sector=(r0,r1,a0,a1)=>{const p=[],n=24;for(let i=0;i<=n;i++)p.push(pt(r1,a0+(a1-a0)*i/n));for(let i=n;i>=0;i--)p.push(pt(r0,a0+(a1-a0)*i/n));return'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z'};
 let selZone='prem',floor=1;
@@ -707,15 +707,15 @@ function drawMap(){
   const anim=lastFloor!==null;lastFloor=floor;
   const f1=floor===1;
   let s=`<ellipse cx="${CX}" cy="${CY}" rx="${RX+8}" ry="${RY+8}" fill="#2E3378" stroke="#8C92E0" stroke-width="6"/>`;
-  {const FY=160,a0=180+Math.asin((CY-FY)/RY)*180/Math.PI,a1=360-Math.asin((CY-FY)/RY)*180/Math.PI,pts=[];for(let i=0;i<=40;i++)pts.push(pt(1,a0+(a1-a0)*i/40));
-   const L=442,R=558,cy=345,rc=64,yj=(cy-Math.sqrt(rc*rc-58*58)).toFixed(1);
+  {const FY=64,a0=180+Math.asin((CY-FY)/RY)*180/Math.PI,a1=360-Math.asin((CY-FY)/RY)*180/Math.PI,pts=[];for(let i=0;i<=40;i++)pts.push(pt(1,a0+(a1-a0)*i/40));
+   const L=462,R=538,cy=282,rc=50,yj=(cy-Math.sqrt(rc*rc-38*38)).toFixed(1);
    let d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+`L${R} ${FY}L${R} ${yj}A${rc} ${rc} 0 1 1 ${L} ${yj}L${L} ${FY}Z`;
-   s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="500" y="118" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="36" letter-spacing="16">STAGE</text><circle cx="500" cy="345" r="50" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5"/>`;}
-  let g1=S1.map(r=>zp(r[0],.6,1,r[1],r[2],r[3])).join('')+zp('prem',.6,.71,68,112,'VVIP')+zp('vip1',.72,.85,68,112,'VIP')+`<path d="${sector(.86,1,68,112)}" fill="#3A3F7E" stroke="#8C88C8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
-  let g2=S2.map(r=>zp(r[0],.78,1,r[1],r[2],r[3])).join('');
+   s+=`<path d="${d}" fill="#3A4092" stroke="#D9D3FF" stroke-opacity=".8" stroke-width="2.5"/><text x="508" y="56" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond" font-size="22" letter-spacing="10">STAGE</text><circle cx="500" cy="282" r="38" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5"/>`;}
+  let g1=S1.map(r=>zp(r[0],.34,.97,r[1],r[2],r[3])).join('')+zp('prem',.36,.48,40,140,'VVIP')+zp('vip1',.5,.64,40,140,'VIP')+`<path d="${sector(.66,.97,40,140)}" fill="#3A3F7E" stroke="#8C88C8" stroke-opacity=".5" stroke-dasharray="4 4"/>`;
+  let g2=S2.map(r=>zp(r[0],.8,.99,r[1],r[2],r[3])).join('');
   if(f1){
     s+=`<g class="${anim?'fl':''}">${g1}</g>`;
-    s+=S2.map(r=>`<path d="${sector(.78,1,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
+    s+=S2.map(r=>`<path d="${sector(.8,.99,r[1],r[2])}" fill="none" stroke="#E9E5FF" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6" pointer-events="none"/>`).join('');
   }else{
     s+=`<g opacity=".22" pointer-events="none">${g1}</g><g class="${anim?'fl':''}">${g2}</g>`;
   }
