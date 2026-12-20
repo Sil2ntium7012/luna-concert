@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LUNA ENT">
 <meta property="og:title" content="☾ LUNA CONCERT : THE MOONLIGHT STAGE">
-<meta property="og:description" content="12월 27일 일요일 오후 8시, 너굴마을 루나섬에서 열리는 루나 엔터테인먼트 연말 콘서트입니다. 라인업은 12월 21일부터 순차 공개됩니다.">
+<meta property="og:description" content="12월 27일 일요일 오후 8시, 너굴마을 루나섬에서 열리는 루나 엔터테인먼트 연말 콘서트입니다. 라인업은 12월 24일부터 공연 당일까지 순차 공개됩니다.">
 <meta property="og:url" content="https://sil2ntium7012.github.io/luna-concert/">
 <meta property="og:image" content="https://sil2ntium7012.github.io/luna-concert/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -634,10 +634,10 @@ $('#dlgclose').onclick=()=>closeDlg($('#dlg'));
 /* lineup */
 const LINEUP=[
   {no:'MC',label:'MC',q:'',day:null,mc:true,names:'강하 · 무명'},
-  {no:'01',label:'LINEUP 01',q:'?',day:21,k:'7J207ZiE'},
-  {no:'02',label:'LINEUP 02',q:'?',day:22,k:'64KY7KeE'},
-  {no:'03',label:'LINEUP 03',q:'?',day:23,k:'7KeA67mI'},
-  {no:'04',label:'LINEUP 04',q:'?',day:24,k:'6rOg7J2A'}
+  {no:'01',label:'LINEUP 01',q:'?',day:24,k:'7J207ZiE'},
+  {no:'02',label:'LINEUP 02',q:'?',day:25,k:'64KY7KeE'},
+  {no:'03',label:'LINEUP 03',q:'?',day:26,k:'7KeA67mI'},
+  {no:'04',label:'LINEUP 04',q:'?',day:27,k:'6rOg7J2A'}
 ];
 const LREV=a=>!a.mc&&Date.now()>=Date.parse(`2026-12-${a.day}T00:00:00+09:00`);
 const LNAME=a=>{try{return new TextDecoder().decode(Uint8Array.from(atob(a.k),c=>c.charCodeAt(0)))}catch(e){return '?'}};
