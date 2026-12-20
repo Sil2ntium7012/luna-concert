@@ -634,12 +634,18 @@ $('#dlgclose').onclick=()=>closeDlg($('#dlg'));
 /* lineup */
 const LINEUP=[
   {no:'MC',label:'MC',q:'',day:null,mc:true,names:'강하 · 무명'},
-  {no:'01',label:'LINEUP 01',q:'?',day:21},
-  {no:'02',label:'LINEUP 02',q:'?',day:22},
-  {no:'03',label:'LINEUP 03',q:'?',day:23},
-  {no:'04',label:'LINEUP 04',q:'?',day:24}
+  {no:'01',label:'LINEUP 01',q:'?',day:21,k:'7J207ZiE'},
+  {no:'02',label:'LINEUP 02',q:'?',day:22,k:'64KY7KeE'},
+  {no:'03',label:'LINEUP 03',q:'?',day:23,k:'7KeA67mI'},
+  {no:'04',label:'LINEUP 04',q:'?',day:24,k:'6rOg7J2A'}
 ];
-$('#lgrid').innerHTML=LINEUP.map((a,i)=>a.mc?`<button class="lc mc" data-i="${i}" aria-label="MC 강하, 무명"><div class="o"><div class="mcbg"></div><div class="duo" id="duo"></div></div><div><div class="n">MC</div><div class="d">${a.names}<small>진행</small></div></div></button>`:`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`).join('');
+const LREV=a=>!a.mc&&Date.now()>=Date.parse(`2026-12-${a.day}T00:00:00+09:00`);
+const LNAME=a=>{try{return new TextDecoder().decode(Uint8Array.from(atob(a.k),c=>c.charCodeAt(0)))}catch(e){return '?'}};
+let lstate='';
+function renderLineup(){const st=LINEUP.map(LREV).join();if(st===lstate)return;const again=lstate!=='';lstate=st;
+$('#lgrid').innerHTML=LINEUP.map((a,i)=>a.mc?`<button class="lc mc" data-i="${i}" aria-label="MC 강하, 무명"><div class="o"><div class="mcbg"></div><div class="duo" id="duo"></div></div><div><div class="n">MC</div><div class="d">${a.names}<small>진행</small></div></div></button>`:(LREV(a)?`<button class="lc on" data-i="${i}" aria-label="${a.label}, ${LNAME(a)}"><div class="o" style="font:600 34px/1 var(--kser);letter-spacing:.04em">${LNAME(a)}</div><div><div class="n">${a.label}</div><div class="d">${LNAME(a)}<small>12.${a.day} 공개</small></div></div></button>`:`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`)).join('');
+if(again&&typeof renderDuo==='function')renderDuo($('#duo'),false)}
+renderLineup();setInterval(renderLineup,30000);
 $('#lgrid').addEventListener('click',e=>{
   const b=e.target.closest('.lc');if(!b)return;
   const a=LINEUP[+b.dataset.i];
@@ -648,6 +654,7 @@ $('#lgrid').addEventListener('click',e=>{
     $('#dlg').showModal();if(!RM)$('#motes').innerHTML=Array.from({length:14},(_,i)=>`<span class="mote" style="left:${(i*7.3+5)%100}%;--dx:${(i%2?1:-1)*(8+i*3)}px;animation-duration:${6+i%5*1.3}s;animation-delay:${i*.45}s"></span>`).join('');renderDuo($('#duobig'),true);return;
   }
   const today=new Date();today.setHours(0,0,0,0);
+  if(LREV(a)){$('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--kser);color:#fff;margin:18px 0">${LNAME(a)}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일 공개 · LUNA CONCERT 무대에 오릅니다.</p>`;$('#dlg').showModal();return}
   const left=a.day?Math.round((new Date(2026,11,a.day)-today)/864e5):null;
   $('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
   $('#dlg').showModal();
