@@ -380,6 +380,14 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
     </div>
   </div>
 </div></section>
+<dialog id="chgdlg" aria-label="좌석 변경">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="eb">SEAT CHANGE</div><b style="display:block;font-size:22px;color:#fff;margin-top:6px">좌석 변경</b></div><button class="btn" type="button" id="closechg" style="min-height:40px">닫기</button></div>
+  <div class="bkinfo" id="chginfo"></div>
+  <p style="margin:0 0 10px;font-size:15px">인게임 채팅에 아래 명령어를 그대로 붙여넣어 수수료를 보내 주십시오.</p>
+  <div id="chgcmd"></div>
+  <p class="small" style="margin:12px 0 0">수수료 입금이 확인되면 좌석이 자동으로 바뀝니다. 남은 시간 안에 입금하지 않으면 변경이 취소되고 원래 좌석이 그대로 유지됩니다.</p>
+  <button class="btn" type="button" id="cancelchg" style="margin-top:14px;min-height:38px;font-size:13px">변경 그만두기</button>
+</dialog>
 <dialog id="dcdlg" aria-label="디스코드 입장 확인" style="max-width:440px;text-align:center">
   <div class="eb">LUNA ENTERTAINMENT</div>
   <b style="display:block;font-size:22px;color:#fff;margin:10px 0 8px">디스코드에 입장하셨습니까?</b>
@@ -601,6 +609,16 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','u','p']
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
 })();
+let chgTick=null;
+function openChg(){
+  if(!my||!my.change)return;const z=Z[my.zone],need=Math.max(0,my.change.fee-my.change.paid);
+  $('#chginfo').innerHTML=`<span>닉네임</span><b>${esc(my.nick)}</b><span>좌석</span><b>${esc(z.name)} · ${esc(my.seat)} → ${esc(my.change.seat)}</b><span>수수료</span><b>${won(need)}</b><span>남은 시간</span><b class="timer" id="chgtimer"></b>`;
+  $('#chgcmd').innerHTML=cmdBox(need);
+  clearInterval(chgTick);const end=new Date(my.change.until).getTime();const up=()=>{const sec=Math.max(0,Math.ceil((end-now())/1000));const t=$('#chgtimer');if(t)t.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(sec<=0){clearInterval(chgTick);closeDlg($('#chgdlg'));refresh()}};up();chgTick=setInterval(up,1000);
+  if(!$('#chgdlg').open)$('#chgdlg').showModal();
+}
+$('#closechg').onclick=()=>{clearInterval(chgTick);closeDlg($('#chgdlg'))};
+$('#cancelchg').onclick=async()=>{try{await rpc('cancel_change',{p_token:token})}catch(e){}clearInterval(chgTick);closeDlg($('#chgdlg'));await refresh()};
 function askDiscord(){
   try{if(localStorage.getItem('luna-dc')==='1')return}catch(e){}
   if(document.documentElement.classList.contains('gated')||document.getElementById('gate')&&!document.getElementById('gate').hidden){setTimeout(askDiscord,1500);return}
@@ -747,7 +765,8 @@ const rpc=(fn,args)=>call('/api/rpc/'+fn,args||{});
 let session=null;try{session=sessionStorage.getItem('luna-admin-s')}catch(e){}
 const now=()=>Date.now();
 let openZones=[],tunnelUrl=null,saleOpen=null,taken=[],genCount=0,my=null,isAdmin=false,adminRows=[],adminInq=[],atab='book';
-const ERR={closed:'지금은 신청을 받지 않습니다.',taken:'다른 사람이 먼저 잡은 좌석입니다.',already:'이미 신청한 좌석이 있습니다.',expired:'잡아 둔 5분이 지났습니다. 좌석을 다시 골라 주십시오.',nick:'마크 닉네임은 영문·숫자·_ 3~16자로 적어 주십시오.',seat:'없는 좌석입니다.',zone:'신청할 수 없는 구역입니다.',invalid:'입력한 내용을 다시 확인해 주십시오.',toomany:'잠시 후 다시 보내 주십시오.'};
+const ERR={closed:'지금은 신청을 받지 않습니다.',taken:'다른 사람이 먼저 잡은 좌석입니다.',already:'이미 신청한 좌석이 있습니다.',expired:'잡아 둔 5분이 지났습니다. 좌석을 다시 골라 주십시오.',nick:'마크 닉네임은 영문·숫자·_ 3~16자로 적어 주십시오.',seat:'없는 좌석입니다.',zone:'신청할 수 없는 구역입니다.',invalid:'입력한 내용을 다시 확인해 주십시오.',toomany:'잠시 후 다시 보내 주십시오.',nochange:'승인된 좌석만 변경할 수 있습니다.'};
+const CHANGE_FEE=1000000;
 const mineHolding=()=>my&&my.stage==='hold'&&new Date(my.hold_until).getTime()>now();
 const usedCount=z=>taken.filter(t=>t.zone===z).length;
 const seatInfo=(z,s)=>taken.find(t=>t.zone===z&&t.seat===s);
@@ -781,9 +800,10 @@ function renderMy(){
   if(!my||my.stage!=='applied'){clearInterval(payTick);box.innerHTML=sb?`<div class="small" style="text-align:right"><button class="btn" type="button" id="loadcode" style="min-height:38px;font-size:13px">다른 기기에서 한 신청 불러오기</button></div>`:'';return}
   const z=Z[my.zone],gen=my.zone==='gen';
   const lab=gen?['참가 확정','#8FBBFF']:my.status==='approved'?['승인 완료','#9BE3B0']:['입금 대기','#FFE08A'];
-  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''}<span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div>${my.status==="approved"||gen?`<button class="btn" type="button" id="myrefund">취소 · 환불 문의</button>`:`<button class="btn" id="mycancel">신청 취소</button>`}</div>${!gen&&my.status!=='approved'?`<p style="margin:12px 0 10px;font-size:15px">인게임에서 아래 명령어로 <b>${won(z.price)}</b>을 보내 주십시오. 입금이 확인되면 승인으로 바뀝니다. <b>5분 안에 입금</b>하지 않으면 신청이 취소되고 좌석이 풀립니다.${my.pay_until?` <b>남은 시간 <span class="timer" id="paytimer"></span></b>`:''}</p>${cmdBox(my.pay_note&&my.pay_note.t==='short'?my.pay_note.need-my.pay_note.got:z.price)}<button class="btn" type="button" id="openpay" style="margin-top:10px;min-height:38px;font-size:13px">입금 안내 창 열기</button>${my.pay_note&&my.pay_note.t==='short'?`<p style="margin:8px 0 0;font-size:15px;color:#FFB4B4">보내신 금액이 부족합니다. 지금까지 <b>${won(my.pay_note.got)}</b> 받았고 <b>${won(my.pay_note.need-my.pay_note.got)}</b>이 더 필요합니다. 닉네임(<b>${esc(my.nick)}</b>)이 맞는지 확인하고 위 명령어로 모자란 금액을 더 보내 주십시오.</p>`:''}`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요합니다.</p></div>`;
+  box.innerHTML=`<div class="card my"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center"><div><span class="small">내 신청서</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#fff">${esc(z.name)}${my.seat?' · '+esc(my.seat):''}<span class="stat" style="--c:${lab[1]}">${lab[0]}</span></div><div class="small">${esc(my.nick)}${my.kr?' ('+esc(my.kr)+')':''} · ${won(z.price)}</div></div><div class="inl" style="flex-wrap:wrap;gap:8px">${my.status==="approved"&&my.seat&&!my.change?`<button class="btn" type="button" id="mychange">좌석 변경 (${won(CHANGE_FEE)})</button>`:''}${my.status==="approved"||gen?`<button class="btn" type="button" id="myrefund">취소 · 환불 문의</button>`:`<button class="btn" id="mycancel">신청 취소</button>`}</div></div>${my.change?`<p style="margin:12px 0 10px;font-size:15px"><b>${esc(my.seat)} → ${esc(my.change.seat)}</b> 좌석 변경을 기다리고 있습니다. 아래 명령어로 수수료 <b>${won(Math.max(0,my.change.fee-my.change.paid))}</b>을 보내 주십시오.</p>${cmdBox(Math.max(0,my.change.fee-my.change.paid))}<button class="btn" type="button" id="openchg2" style="margin-top:10px;min-height:38px;font-size:13px">입금 안내 창 열기</button>`:''}${!gen&&my.status!=='approved'?`<p style="margin:12px 0 10px;font-size:15px">인게임에서 아래 명령어로 <b>${won(z.price)}</b>을 보내 주십시오. 입금이 확인되면 승인으로 바뀝니다. <b>5분 안에 입금</b>하지 않으면 신청이 취소되고 좌석이 풀립니다.${my.pay_until?` <b>남은 시간 <span class="timer" id="paytimer"></span></b>`:''}</p>${cmdBox(my.pay_note&&my.pay_note.t==='short'?my.pay_note.need-my.pay_note.got:z.price)}<button class="btn" type="button" id="openpay" style="margin-top:10px;min-height:38px;font-size:13px">입금 안내 창 열기</button>${my.pay_note&&my.pay_note.t==='short'?`<p style="margin:8px 0 0;font-size:15px;color:#FFB4B4">보내신 금액이 부족합니다. 지금까지 <b>${won(my.pay_note.got)}</b> 받았고 <b>${won(my.pay_note.need-my.pay_note.got)}</b>이 더 필요합니다. 닉네임(<b>${esc(my.nick)}</b>)이 맞는지 확인하고 위 명령어로 모자란 금액을 더 보내 주십시오.</p>`:''}`:''}<p class="small" style="margin:12px 0 0">신청 코드 <code>${esc(token)}</code> <button class="btn" type="button" data-copy="${esc(token)}" style="min-height:34px;padding:0 12px;font-size:12px">복사</button> · 다른 기기에서 확인할 때 필요합니다.</p></div>`;
   clearInterval(payTick);
   if(my.status==='approved'&&$('#bookdlg').open)closeDlg($('#bookdlg'));
+  if(!my.change&&$('#chgdlg').open){clearInterval(chgTick);closeDlg($('#chgdlg'));flash('좌석이 '+my.seat+'(으)로 바뀌었습니다.')}
   if(my.pay_until&&my.status!=='approved'){const end=new Date(my.pay_until).getTime();const up=()=>{const sec=Math.max(0,Math.ceil((end-now())/1000));const v=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');const t=$('#paytimer');if(t)t.textContent=v;if(bkStep==='pay'){const b=$('#bktimer');if(b)b.textContent=v}if(sec<=0){clearInterval(payTick);closeDlg($('#bookdlg'));refresh()}};up();payTick=setInterval(up,1000)}
 }
 $('#mybook').addEventListener('click',async e=>{
@@ -792,6 +812,8 @@ $('#mybook').addEventListener('click',async e=>{
     if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='한 번 더 누르면 취소됩니다';return}
     try{await rpc('cancel_booking',{p_token:token});await refresh()}catch(err){t.textContent='취소 실패, 다시 시도'}
   }
+  if(t.id==='mychange'){selZone=my.zone;floor=FL[selZone];renderAll();$('#pick').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(t.id==='openchg2'){openChg();return}
   if(t.id==='myrefund'){
     $('#askmsg').textContent='';$('#qcat').value='취소 · 환불';
     if(!$('#qen').value)$('#qen').value=my.nick||'';
@@ -819,7 +841,13 @@ function renderPick(){
   clearInterval(tick);
   if(selZone==='inv'){el.innerHTML=h+'<p style="margin:14px 0 0">초청석은 따로 판매하지 않습니다. 초대받은 분께 개별로 안내드립니다.</p>';return}
   if(selZone==='gen'){el.innerHTML=h+'<p style="margin:14px 0 0">자유석은 따로 신청하지 않습니다. 루나 엔터테인먼트 디스코드에 입장해 주시면 공연 당일 자유석으로 관람하실 수 있습니다.</p><a class="btn pri" href="https://discord.gg/z8QaYh7uRx" target="_blank" rel="noopener" style="margin-top:14px">디스코드 입장하기</a>';return}
-  if(applied){el.innerHTML=h+'<p style="margin:14px 0 0">이미 신청한 좌석이 있습니다. 다른 좌석으로 바꾸려면 위의 내 신청서를 먼저 취소해 주십시오.</p>';return}
+  if(applied){
+    if(my.status==='approved'&&my.seat&&my.zone===selZone&&z.seats){
+      h+=`<p style="margin:14px 0 0">내 좌석은 <b>${esc(my.seat)}</b>입니다. ${my.change?`<b>${esc(my.change.seat)}</b>(으)로 변경을 기다리는 중입니다.`:`다른 좌석으로 바꾸려면 아래에서 새 좌석을 누르십시오. 좌석 변경 수수료는 <b>${won(CHANGE_FEE)}</b>입니다.`}</p>`;
+      h+=`<div class="sgrid">${Array.from({length:z.seats},(_,i)=>{const sn=z.pre+(i+1);const mine=my.seat===sn,nw=my.change&&my.change.seat===sn;const t=mine||nw?null:seatInfo(selZone,sn);return`<button class="st${mine?' sel':''}${nw?' sel':''}${t&&t.stage==='hold'?' hold':''}" data-c="${sn}" ${t||mine||my.change?'disabled':''} aria-label="${sn}${mine?' 내 좌석':nw?' 바꿀 좌석':t?' 판매됨':''}">${sn}</button>`}).join('')}</div>`;
+      if(my.change)h+=`<button class="btn pri" type="button" id="openchg" style="margin-top:6px">입금 안내 보기</button>`;
+      el.innerHTML=h;return}
+    el.innerHTML=h+(my.status==='approved'&&my.seat?'<p style="margin:14px 0 0">좌석 변경은 같은 구역 안에서만 할 수 있습니다. 위의 내 신청서에서 좌석 변경을 눌러 주십시오.</p>':'<p style="margin:14px 0 0">이미 신청한 좌석이 있습니다. 다른 좌석으로 바꾸려면 위의 내 신청서를 먼저 취소해 주십시오.</p>');return}
   if(!sb||!(saleOpen||openZones.includes(selZone))){el.innerHTML=h+`<p style="margin:14px 0 0;color:var(--mu)">좌석 신청이 열리면 여기서 고를 수 있습니다.</p>`;return}
   const holding=mineHolding()&&my.zone===selZone;
   if(z.seats){
@@ -832,6 +860,11 @@ function renderPick(){
   if(holding){const end=new Date(my.hold_until).getTime();const up=()=>{const s=Math.max(0,Math.ceil((end-now())/1000));const v=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');const t=$('#timer');if(t)t.textContent=v;if(bkStep==='nick'){const b=$('#bktimer');if(b)b.textContent=v}if(s<=0){clearInterval(tick);if(bkStep==='nick')closeDlg($('#bookdlg'));refresh()}};up();tick=setInterval(up,1000)}
 }
 $('#pick').addEventListener('click',async e=>{
+  if(e.target.closest('#openchg')){openChg();return}
+  const c=e.target.closest('[data-c]');
+  if(c){if(c.disabled)return;c.disabled=true;
+    try{const r=await rpc('request_change',{p_token:token,p_seat:c.dataset.c});await refresh();if(!r.ok){flash(ERR[r.err]||'다시 시도해 주십시오.');return}openChg()}catch(err){c.disabled=false;flash('연결이 불안정합니다. 다시 시도해 주십시오.')}
+    return}
   const s=e.target.closest('.st');if(!s||s.disabled)return;
   s.disabled=true;
   try{const r=await rpc('hold_seat',{p_token:token,p_zone:selZone,p_seat:s.dataset.s});await refresh();if(!r.ok){flash(ERR[r.err]||'다시 시도해 주십시오.');return}openNick()}catch(err){s.disabled=false;flash('연결이 불안정합니다. 다시 시도해 주십시오.')}
@@ -911,7 +944,7 @@ function renderAdmin(){
   <p class="small" style="margin:-6px 0 16px">PC 서버 바깥 주소 · ${tunnelUrl?`<code>${esc(tunnelUrl)}</code> <button class="btn" type="button" data-copy="${esc(tunnelUrl)}" style="min-height:30px;padding:0 10px;font-size:12px">복사</button>`:'연결 중이거나 꺼져 있습니다'}</p>
   <div class="atabs">${[['book','구매 목록'],['att','인원 체크'],['inq','문의']].map(t=>`<button class="btn ${atab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   if(atab==='book'){
-    h+=`<div class="scroll"><table><thead><tr><th>신청</th><th>닉네임</th><th>좌석</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${adminRows.map(b=>{const z=Z[b.zone];return`<tr><td>${fmt(b.created_at)}</td><td>${esc(b.nick)}${b.kr?'<br><span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(z.name)}${b.seat?' '+esc(b.seat):''}</td><td>${won(z.price)}</td><td>${b.status==='free'?'참가':b.status==='approved'?'승인':'입금 대기'}</td><td><div class="inl" style="flex-wrap:wrap">${b.status==='pending'?`<button class="btn pri" data-ap="${esc(b.id)}">승인</button>`:''}${b.status==='approved'?`<button class="btn" data-un="${esc(b.id)}">대기로</button>`:''}<button class="btn" data-del="${esc(b.id)}">취소</button><input placeholder="새 닉네임" data-nn="${esc(b.id)}" aria-label="양도할 닉네임"><button class="btn" data-tr="${esc(b.id)}">변경</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="small">아직 신청이 없습니다.</td></tr>'}</tbody></table></div>`;
+    h+=`<div class="scroll"><table><thead><tr><th>신청</th><th>닉네임</th><th>좌석</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${adminRows.map(b=>{const z=Z[b.zone];return`<tr><td>${fmt(b.created_at)}</td><td>${esc(b.nick)}${b.kr?'<br><span class="small">'+esc(b.kr)+'</span>':''}</td><td>${esc(z.name)}${b.seat?' '+esc(b.seat):''}${b.change?`<br><span class="small" style="color:#FFE08A">→ ${esc(b.change.seat)} 변경 대기 (${won(b.change.paid)} / ${won(CHANGE_FEE)})</span>`:''}${(b.history||[]).length?`<br><span class="small">변경: ${b.history.map(h=>esc(h.from)+'→'+esc(h.to)).join(', ')}</span>`:''}</td><td>${won(z.price)}</td><td>${b.status==='free'?'참가':b.status==='approved'?'승인':'입금 대기'}</td><td><div class="inl" style="flex-wrap:wrap">${b.status==='pending'?`<button class="btn pri" data-ap="${esc(b.id)}">승인</button>`:''}${b.status==='approved'?`<button class="btn" data-un="${esc(b.id)}">대기로</button>`:''}${b.change?`<button class="btn pri" data-cok="${esc(b.id)}">변경 승인</button><button class="btn" data-cno="${esc(b.id)}">변경 취소</button>`:''}<button class="btn" data-del="${esc(b.id)}">취소</button><input placeholder="새 닉네임" data-nn="${esc(b.id)}" aria-label="양도할 닉네임"><button class="btn" data-tr="${esc(b.id)}">변경</button></div></td></tr>`}).join('')||'<tr><td colspan="6" class="small">아직 신청이 없습니다.</td></tr>'}</tbody></table></div>`;
   }else if(atab==='att'){
     const list=adminRows.filter(b=>b.status!=='pending');
     const n=list.filter(b=>b.attended).length;
@@ -929,6 +962,8 @@ $('#adminbody').addEventListener('click',async e=>{
     else if(d.tab){atab=d.tab;renderAdmin();swap($('#adminbody'));return}
     else if(d.ap)await bk(d.ap,'approve');
     else if(d.un)await bk(d.un,'pending');
+    else if(d.cok)await bk(d.cok,'change_ok');
+    else if(d.cno)await bk(d.cno,'change_cancel');
     else if(d.del){if(d.sure!=='1'){d.sure='1';t.textContent='한 번 더';return}await bk(d.del,'delete')}
     else if(d.tr){const v=document.querySelector(`[data-nn="${CSS.escape(d.tr)}"]`).value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){t.textContent='닉네임 확인';return}await bk(d.tr,'nick',v)}
     else if(d.rs){const v=document.querySelector(`[data-rp="${CSS.escape(d.rs)}"]`).value;await call('/api/admin/reply',{id:d.rs,reply:v},session);t.textContent='저장됨'}
