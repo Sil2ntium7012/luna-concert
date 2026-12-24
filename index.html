@@ -235,8 +235,8 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .pbgbig::after{content:"";position:absolute;inset:12px;border:1px solid rgba(233,197,107,.45);border-radius:10px;pointer-events:none}
 .lc.art .o{position:relative;overflow:hidden;border:2px solid #E9C56B;box-shadow:0 0 0 8px var(--bg),0 0 26px rgba(233,197,107,.35)}
 .lc.art .d{color:#fff;font:600 22px var(--kser)}
-.duo.solo canvas{position:absolute;left:50%!important;right:auto!important;top:6%;transform:translateX(-50%);width:100%!important;height:100%!important}
-.solobig canvas{position:absolute;left:50%!important;right:auto!important;bottom:2%;transform:translateX(-50%);width:70%!important;height:100%!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.duo.solo canvas{position:absolute;left:50%!important;right:auto!important;top:6%;transform:translateX(-50%);width:auto!important;height:112%!important;filter:saturate(1.1) brightness(1.08)}
+.solobig canvas{position:absolute;left:50%!important;right:auto!important;bottom:2%;transform:translateX(-50%);width:auto!important;height:100%!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3)) brightness(1.08)}
 
 .duo canvas{position:absolute;top:6%;width:66.6%!important;height:100%!important;filter:saturate(1.18) contrast(1.06)}.duo canvas:first-child{left:-9%}.duo canvas:last-child{right:-9%}
 .duobig canvas{position:absolute;bottom:2%;width:60%!important;height:100%!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}.duobig canvas:first-child{left:0}.duobig canvas:last-child{right:0}
@@ -692,8 +692,8 @@ async function renderDuo(box,big,list=MCS){
     const c=document.createElement('canvas');box.appendChild(c);
     let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.78:1.4,fov:big?36:24,renderPaused:false})}catch(e){box.innerHTML=list.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
     v.controls.enableRotate=false;v.controls.enableZoom=false;v.controls.enablePan=false;
-    v.globalLight.intensity=big?1.25:2.7;v.cameraLight.intensity=big?.35:.55;
-    const key=v.cameraLight.clone();key.intensity=big?2.6:.9;key.position.set(m.ry>0?-45:45,35,30);v.scene.add(key);
+    const solo=list.length===1;v.globalLight.intensity=big?(solo?2.3:1.25):2.7;v.cameraLight.intensity=big?(solo?.7:.35):.55;
+    const key=v.cameraLight.clone();key.intensity=big?(solo?1.6:2.6):.9;key.position.set(m.ry>0?-45:45,35,30);v.scene.add(key);
     const rim=v.cameraLight.clone();rim.color.set(0xd8b8ff);rim.intensity=1.2;rim.position.set(m.ry>0?-40:40,20,-40);v.scene.add(rim);
     if(!big){v.controls.target.set(0,9,0);v.camera.position.y+=9;v.controls.update()}
     v.playerObject.rotation.y=big?m.ry*1.6:m.ry;
