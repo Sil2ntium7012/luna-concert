@@ -229,6 +229,15 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .lc.mc .o::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,transparent 62%,rgba(20,22,60,.35));pointer-events:none}
 .lc.mc .d{color:#fff;font:600 19px var(--kser)}
 .duo{position:absolute;inset:0;pointer-events:none}
+.pbg,.pbgbig{position:absolute;inset:0;background:radial-gradient(1.2px 1.2px at 18% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 32% 70%,#ffffffcc 60%,transparent),radial-gradient(1.4px 1.4px at 58% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 86% 60%,#ffffffcc 60%,transparent),radial-gradient(1px 1px at 44% 42%,#ffffffaa 60%,transparent),radial-gradient(1.2px 1.2px at 9% 78%,#ffffffbb 60%,transparent),radial-gradient(1px 1px at 72% 84%,#ffffff99 60%,transparent),radial-gradient(ellipse 70% 55% at 76% 18%,rgba(255,214,120,.16),transparent 65%),linear-gradient(180deg,#121640,#272a74 68%,#3a3990)}
+.pbg::before,.pbgbig::before{content:"";position:absolute;top:9%;right:11%;width:24%;aspect-ratio:1;border-radius:50%;box-shadow:inset -6px 3px 0 0 #FFD877;transform:rotate(-12deg);filter:drop-shadow(0 0 8px rgba(255,216,119,.45))}
+.pbgbig::before{width:16%;box-shadow:inset -12px 6px 0 0 #FFD877}
+.pbgbig::after{content:"";position:absolute;inset:12px;border:1px solid rgba(233,197,107,.45);border-radius:10px;pointer-events:none}
+.lc.art .o{position:relative;overflow:hidden;border:2px solid #E9C56B;box-shadow:0 0 0 8px var(--bg),0 0 26px rgba(233,197,107,.35)}
+.lc.art .d{color:#fff;font:600 22px var(--kser)}
+.duo.solo canvas{position:absolute;left:50%!important;right:auto!important;top:6%;transform:translateX(-50%);width:100%!important;height:100%!important}
+.solobig canvas{position:absolute;left:50%!important;right:auto!important;bottom:2%;transform:translateX(-50%);width:70%!important;height:100%!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
 .duo canvas{position:absolute;top:6%;width:66.6%!important;height:100%!important;filter:saturate(1.18) contrast(1.06)}.duo canvas:first-child{left:-9%}.duo canvas:last-child{right:-9%}
 .duobig canvas{position:absolute;bottom:2%;width:60%!important;height:100%!important;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}.duobig canvas:first-child{left:0}.duobig canvas:last-child{right:0}
 .duobig{border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(201,194,255,.35)}
@@ -634,7 +643,7 @@ $('#dlgclose').onclick=()=>closeDlg($('#dlg'));
 /* lineup */
 const LINEUP=[
   {no:'MC',label:'MC',q:'',day:null,mc:true,names:'강하 · 무명'},
-  {no:'01',label:'LINEUP 01',q:'?',day:24,k:'7J207ZiE'},
+  {no:'01',label:'LINEUP 01',q:'?',day:24,s:'lhyun2',k:'7J207ZiE'},
   {no:'02',label:'LINEUP 02',q:'?',day:25,k:'64KY7KeE'},
   {no:'03',label:'LINEUP 03',q:'?',day:26,k:'7J2067Cx66as'},
   {no:'04',label:'LINEUP 04',q:'?',day:27,k:'7Li16rCE7IaM7J2M67mM65+w'}
@@ -643,8 +652,9 @@ const LREV=a=>!a.mc&&Date.now()>=Date.parse(`2026-12-${a.day}T00:00:00+09:00`);
 const LNAME=a=>{try{return new TextDecoder().decode(Uint8Array.from(atob(a.k),c=>c.charCodeAt(0)))}catch(e){return '?'}};
 let lstate='';
 function renderLineup(){const st=LINEUP.map(LREV).join();if(st===lstate)return;const again=lstate!=='';lstate=st;
-$('#lgrid').innerHTML=LINEUP.map((a,i)=>a.mc?`<button class="lc mc" data-i="${i}" aria-label="MC 강하, 무명"><div class="o"><div class="mcbg"></div><div class="duo" id="duo"></div></div><div><div class="n">MC</div><div class="d">${a.names}<small>진행</small></div></div></button>`:(LREV(a)?`<button class="lc on" data-i="${i}" aria-label="${a.label}, ${LNAME(a)}"><div class="o" style="font:600 ${LNAME(a).length>4?15:34}px/1.25 var(--kser);letter-spacing:.02em;text-align:center;word-break:keep-all">${LNAME(a)}</div><div><div class="n">${a.label}</div><div class="d">${LNAME(a)}<small>12.${a.day} 공개</small></div></div></button>`:`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`)).join('');
-if(again&&typeof renderDuo==='function')renderDuo($('#duo'),false)}
+$('#lgrid').innerHTML=LINEUP.map((a,i)=>a.mc?`<button class="lc mc" data-i="${i}" aria-label="MC 강하, 무명"><div class="o"><div class="mcbg"></div><div class="duo" id="duo"></div></div><div><div class="n">MC</div><div class="d">${a.names}<small>진행</small></div></div></button>`:(LREV(a)&&a.s?`<button class="lc art on" data-i="${i}" aria-label="${a.label}, ${LNAME(a)}"><div class="o"><div class="pbg"></div><div class="duo solo" data-skin="${i}"></div></div><div><div class="n">${a.label}</div><div class="d">${LNAME(a)}<small>12.${a.day} 공개</small></div></div></button>`:LREV(a)?`<button class="lc on" data-i="${i}" aria-label="${a.label}, ${LNAME(a)}"><div class="o" style="font:600 ${LNAME(a).length>4?15:34}px/1.25 var(--kser);letter-spacing:.02em;text-align:center;word-break:keep-all">${LNAME(a)}</div><div><div class="n">${a.label}</div><div class="d">${LNAME(a)}<small>12.${a.day} 공개</small></div></div></button>`:`<button class="lc" data-i="${i}" aria-label="${a.label}, 12월 ${a.day}일 공개"><div class="o">${a.q}</div><div><div class="n">${a.label}</div><div class="d">12.${a.day}<small>공개 예정</small></div></div></button>`)).join('');
+if(again&&typeof renderDuo==='function')renderDuo($('#duo'),false);
+document.querySelectorAll('#lgrid [data-skin]').forEach(el=>{const a=LINEUP[+el.dataset.skin];const go=()=>typeof renderDuo==='function'?renderDuo(el,false,[{name:a.s,pose:'neat',ry:.22}]):setTimeout(go,300);setTimeout(go,0)})}
 renderLineup();setInterval(renderLineup,30000);
 $('#lgrid').addEventListener('click',e=>{
   const b=e.target.closest('.lc');if(!b)return;
@@ -654,6 +664,7 @@ $('#lgrid').addEventListener('click',e=>{
     $('#dlg').showModal();if(!RM)$('#motes').innerHTML=Array.from({length:14},(_,i)=>`<span class="mote" style="left:${(i*7.3+5)%100}%;--dx:${(i%2?1:-1)*(8+i*3)}px;animation-duration:${6+i%5*1.3}s;animation-delay:${i*.45}s"></span>`).join('');renderDuo($('#duobig'),true);return;
   }
   const today=new Date();today.setHours(0,0,0,0);
+  if(LREV(a)&&a.s){$('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div class="duobig"><div class="pbgbig"></div><div class="solobig" id="solobig" style="position:absolute;inset:0"></div></div><div style="text-align:center"><b style="font:600 30px var(--kser);color:#fff">${LNAME(a)}</b><div class="small" style="font-family:var(--num)">${esc(a.s)}</div></div><p style="margin:14px 0 0;font:400 17px/1.7 var(--kser);text-align:center">12월 ${a.day}일 공개 · LUNA CONCERT 무대에 오릅니다.</p>`;$('#dlg').showModal();renderDuo($('#solobig'),true,[{name:a.s,pose:'neat',ry:.22}]);return}
   if(LREV(a)){$('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--kser);color:#fff;margin:18px 0">${LNAME(a)}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일 공개 · LUNA CONCERT 무대에 오릅니다.</p>`;$('#dlg').showModal();return}
   const left=a.day?Math.round((new Date(2026,11,a.day)-today)/864e5):null;
   $('#dlgbody').innerHTML=`<div class="eb" style="font-family:var(--num);letter-spacing:.2em">${a.label}</div><div style="font:600 64px/1.1 var(--num);color:#fff;margin:18px 0">${a.q}</div><p style="margin:0;font:400 18px/1.7 var(--kser)">12월 ${a.day}일에 공개됩니다.</p><p class="small" style="margin:8px 0 0">${left>0?'공개까지 '+left+'일 남았습니다.':'곧 이곳에 소개가 올라옵니다.'}</p>`;
@@ -661,24 +672,25 @@ $('#lgrid').addEventListener('click',e=>{
 });
 
 /* MC skins (skinview3d) */
-const MCS=[{name:'nuburi8711',pose:'up',ry:.28},{name:'m00myoung',pose:'wave',ry:-.28}];
+const MCS=[{name:'nuburi8711',pose:'neat',ry:.28},{name:'m00myoung',pose:'neat',ry:-.28}];
 const skinUrls=n=>[`https://mc-heads.net/skin/${n}`,`https://minotar.net/skin/${n}`];
 let sv3=null;
 const loadSV=()=>sv3||(sv3=new Promise((ok,no)=>{if(window.skinview3d)return ok();const sc=document.createElement('script');sc.src='lib/skinview3d.bundle.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
 function pose(p,kind,t){
   const s=p.skin,b=Math.sin(t*2)*.05;
   s.leftLeg.rotation.z=-.12;s.rightLeg.rotation.z=.12;s.leftLeg.rotation.x=s.rightLeg.rotation.x=0;
+  if(kind==='neat'){s.leftLeg.rotation.z=-.03;s.rightLeg.rotation.z=.03;s.rightArm.rotation.x=s.leftArm.rotation.x=Math.sin(t*1.2)*.02;s.rightArm.rotation.z=.07;s.leftArm.rotation.z=-.07;s.head.rotation.x=0;s.head.rotation.y=0;s.head.rotation.z=0;p.position.y=Math.sin(t*1.2)*.06;return}
   if(kind==='up'){s.rightArm.rotation.x=-2.65+b;s.rightArm.rotation.z=.14;s.leftArm.rotation.x=.05;s.leftArm.rotation.z=-.28;s.head.rotation.y=.1;s.head.rotation.x=-.05}
   else{s.leftArm.rotation.x=-.05;s.leftArm.rotation.z=2.05+Math.sin(t*4)*.12;s.rightArm.rotation.x=.05;s.rightArm.rotation.z=.28;s.head.rotation.y=-.1;s.head.rotation.z=-.04}
   p.position.y=Math.sin(t*1.6)*.18;
 }
-async function renderDuo(box,big){
+async function renderDuo(box,big,list=MCS){
   if(!box||box.dataset.done)return;box.dataset.done='1';
-  try{await loadSV()}catch(e){box.innerHTML=MCS.map(m=>`<img alt="" src="https://mc-heads.net/body/${m.name}/240">`).join('');return}
+  try{await loadSV()}catch(e){box.innerHTML=list.map(m=>`<img alt="" src="https://mc-heads.net/body/${m.name}/240">`).join('');return}
   const W=big?Math.max(160,Math.round(box.clientWidth*.6)):120,H=big?(box.clientHeight||300):180;
-  for(const m of MCS){
+  for(const m of list){
     const c=document.createElement('canvas');box.appendChild(c);
-    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.78:1.4,fov:big?36:24,renderPaused:false})}catch(e){box.innerHTML=MCS.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
+    let v;try{v=new skinview3d.SkinViewer({canvas:c,width:W,height:H,zoom:big?.78:1.4,fov:big?36:24,renderPaused:false})}catch(e){box.innerHTML=list.map(x=>`<img alt="" src="https://mc-heads.net/body/${x.name}/240">`).join('');return}
     v.controls.enableRotate=false;v.controls.enableZoom=false;v.controls.enablePan=false;
     v.globalLight.intensity=big?1.25:2.7;v.cameraLight.intensity=big?.35:.55;
     const key=v.cameraLight.clone();key.intensity=big?2.6:.9;key.position.set(m.ry>0?-45:45,35,30);v.scene.add(key);
